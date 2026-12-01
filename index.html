@@ -325,6 +325,33 @@
 .vp-sig{display:flex;gap:3mm;margin-top:auto}
 .vp-sig div{flex:1;border-top:.3mm solid #14232A;text-align:center;font-size:7.6pt;font-weight:700;padding-top:.8mm;white-space:nowrap}
 .vp-sig small{display:block;font-size:6pt;color:#889;font-weight:600}
+/* v5.6: attendance */
+.attrow{padding:12px;margin-bottom:8px}
+.attrow.ch{box-shadow:0 0 0 2px var(--warn) inset}
+.attbs{display:flex;gap:6px;margin-top:8px}
+.attb{flex:1;min-width:0;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 13px var(--sans);cursor:pointer;padding:0 4px}
+.attb.ot{flex:0 0 auto;padding:0 10px;border:1.5px dashed #E67E22;color:#E67E22}
+.attb.ot.on{background:#E67E22;color:#fff;border-style:solid}
+.attnav{width:44px;height:44px;border-radius:12px;border:0;background:var(--chip);color:var(--brand-2);font-size:24px;cursor:pointer}
+#attPrint{display:none}
+@media print{
+  body.attmode > *:not(#attPrint){display:none!important}
+  html,body.attmode{background:#fff!important;margin:0!important}
+  body.attmode #attPrint{display:block}
+}
+.ap-page{width:297mm;min-height:209mm;padding:8mm 9mm;background:#fff;color:#111;font-family:'Segoe UI',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ap-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.5mm solid #111;padding-bottom:1.5mm}
+.ap-h{font-size:15pt;font-weight:800;letter-spacing:.04em}.ap-m{font-size:8.5pt;margin-top:.8mm}.ap-mo{text-align:right;font-size:8pt;white-space:nowrap}.ap-mo b{font-size:12pt}
+table.ap-t{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2.5mm;background:#fff;color:#111}
+.ap-t th{background:#F3E3E6;color:#111;font-size:7pt;border:.25mm solid #b9a3a8;padding:.6mm 0;font-weight:700;line-height:1.1}
+.ap-t td{border:.2mm solid #c9c2c4;height:7.6mm;text-align:center;font-size:7.4pt;font-weight:700;padding:.6mm 0 0;vertical-align:top;line-height:1.15;font-family:'Segoe UI',Arial,sans-serif}
+.ap-t td.nm{text-align:left;font-size:8pt;font-weight:600;padding:0 1.2mm;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-t td.c{vertical-align:middle;padding:0;font-weight:500;font-size:7.5pt}
+.ap-t td.tot{vertical-align:middle;padding:0;font-size:9pt;background:#f6f3f4}
+.ap-t thead{display:table-header-group}.ap-t tr{page-break-inside:avoid;break-inside:avoid}
+.ap-ot{display:block;color:#E67E22}
+.ap-key{font-size:7.5pt;color:var(--muted);margin-top:2mm;line-height:1.5}.ap-page .ap-key{color:#444}
+.ap-sg{display:flex;gap:14mm;margin-top:14mm}.ap-sg div{flex:1;border-top:.3mm solid #111;text-align:center;font-size:8pt;font-weight:700;padding-top:1mm}
 /* v5.5: desktop layout — only on wide screens (office PC). The phone look is not touched. */
 @media screen and (min-width:1100px){
   .app{max-width:none;margin:0 0 0 228px;padding-bottom:40px}
@@ -439,6 +466,7 @@ var I = {
   well:'<path d="M5 9h14M7 9v11h10V9M6 9l6-5 6 5"/><path d="M12 9v6"/>',
   motor:'<rect x="4" y="7" width="12" height="10" rx="2"/><path d="M16 10h3v4h-3M7 7V5h6v2M7 17v2M13 17v2"/>',
   grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  att:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12.5l2 2 4-4.5"/>',
   vch:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   rupee:'<path d="M7 4h11M7 8h11M7 4c6 0 6 8 0 8h0l8 8"/>'
 };
@@ -845,6 +873,7 @@ function renderAdmin(){
       '<button class="action" onclick="S.adm=null;wgo(\'amc\')"><span class="ico">'+svg('doc')+'</span>AMC &amp; vendors</button>'+
       '<button class="action" onclick="S.wm=null;S.wmv=\'home\';S.wmCat=\'stopped\';S.wmBlk=\'All\';S.av=\'wm\';renderAdmin()"><span class="ico">'+svg('meter')+'</span>Flat water meters</button>'+
       '<button class="action" onclick="S.vch=null;S.av=\'vch\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('vch')+'</span>Payment vouchers</button>'+
+      '<button class="action" onclick="openAtt()"><span class="ico">'+svg('att')+'</span>Attendance register</button>'+
       '<button class="action" onclick="S.av=\'events\';renderAdmin()"><span class="ico">'+svg('star')+'</span>Events</button>'+
       '<button class="action" onclick="S.av=\'recent\';renderAdmin()"><span class="ico">'+svg('list')+'</span>Recent entries</button>'+
       '<button class="action" onclick="refresh()"><span class="ico">'+svg('recycle')+'</span>Refresh data</button></div>'+
@@ -1271,7 +1300,8 @@ function problemsBanner(){ var r=V().openReports; if(!isMgr()||!r.length) return
   return '<button class="soon" style="border-left-color:var(--bad)" onclick="wgo(\'problems\')"><span class="ico" style="background:var(--bad-soft);color:var(--bad)">'+svg('alert')+'</span><div class="rmain"><b>'+r.length+' problem'+(r.length>1?'s':'')+' reported</b><div class="rsub">'+
     r.slice(0,3).map(function(x){return esc(x.aid+' '+x.problem.toLowerCase())}).join(' · ')+'</div></div></button>'; }
 function quickActions(){ var a=[['bulb','Report common-area work',"wgo('workForm')"],['box','Request material',"wgo('reqForm')"],['tank','Tanker entry',"wgo('tank')"],['alert','Report a problem',"wgo('report')"]];
-  return '<div class="qa">'+a.map(function(x){ return '<button class="action" onclick="'+x[2]+'"><span class="ico">'+svg(x[0])+'</span>'+x[1]+'</button>'; }).join('')+'</div>'; }
+  return '<div class="qa">'+a.map(function(x){ return '<button class="action" onclick="'+x[2]+'"><span class="ico">'+svg(x[0])+'</span>'+x[1]+'</button>'; }).join('')+
+    (attCanAny()?'<button class="action" style="grid-column:1/-1" onclick="openAtt()"><span class="ico">'+svg('att')+'</span>Attendance register</button>':'')+'</div>'; }
 
 /* ------------------------------------------------------------ low / out of stock list */
 function openLow(mode){ S.lowMode=mode||'all'; toTab('entry'); S.tab='low'; render(); window.scrollTo(0,0); }
@@ -1295,7 +1325,7 @@ function shareLow(){ var all=lowItems(); if(!all.length) return toast('Nothing l
 function renderWork(){
   var map={work:renderWorkList, workForm:renderWorkForm, req:renderReqList, reqForm:renderReqForm, tank:renderTankEntry, tankAdmin:renderTankAdmin,
     amc:renderAmc, venForm:renderVenForm, report:renderReport, problems:renderProblems, fire:renderFire, fireCheck:renderFireCheck, fex:renderFexCheck,
-    fexAdmin:renderFexAdmin, fexForm:renderFexForm, fcAdmin:renderFireDefs, fcForm:renderFireDefForm, fireLog:renderFireLog, meter:renderMeterEntry, meterRep:renderMeterRep, dg:renderDg, dgRep:renderDgRep, dgSetup:renderDgSetup, reqRecv:renderReqRecv};
+    fexAdmin:renderFexAdmin, fexForm:renderFexForm, fcAdmin:renderFireDefs, fcForm:renderFireDefForm, fireLog:renderFireLog, meter:renderMeterEntry, meterRep:renderMeterRep, dg:renderDg, dgRep:renderDgRep, dgSetup:renderDgSetup, reqRecv:renderReqRecv, att:renderAtt};
   var f=map[S.wv]; if (f) return f();
   var v=V(), t=S.data.todayIso, mgr=isMgr();
   var open=v.work.filter(function(w){return w.status!=='Done'}), mine=open.filter(function(w){return w.to===S.who});
@@ -2215,7 +2245,7 @@ function vcWords(n){ n=Math.round((Number(n)||0)*100)/100; if(!(n>0)) return '';
   var r=Math.floor(n), ps=Math.round((n-r)*100);
   return 'Rupees '+(r?w(r):'Zero')+(ps?' and '+two(ps)+' Paise':'')+' Only.'; }
 function vcSigsDefault(){ return {fm:true,tr:true,pr:false,se:false}; }   // every new voucher starts with Facilities Manager + Treasurer
-function vcBlank(kind,no){ return {kind:kind,no:no,date:S.data.todayIso,lines:[{h:'',d:'',a:''}],chq:'',chqDate:'',bank:'',bill:'',to:'',acc:'',accEd:false,words:'',wordsEd:false,sig:vcSigsDefault()}; }
+function vcBlank(kind,no){ return {kind:kind,no:no,date:S.data.todayIso,lines:[{h:'',d:'',a:''}],chq:'',chqDate:'',bank:'',bill:'',to:'',acc:'',accEd:false,words:'',wordsEd:false,sig:vcSigsDefault(),pay:true}; }
 function vcNextNo(kind){ var n=(S.vch&&S.vch.next&&S.vch.next[kind])||1; (S.vq||[]).forEach(function(v){ if(v.kind===kind && v.no>=n) n=v.no+1; }); return n; }
 function renderVch(){
   vcFont(); if(!S.vcImg){ S.vcImg=new Image(); S.vcImg.src=VCH_LOGO; }
@@ -2249,6 +2279,7 @@ function renderVch(){
     '<div class="label" style="margin-top:14px">Bill / Invoice No. &amp; date <span class="rsub" style="text-transform:none;letter-spacing:0">(optional)</span></div>'+inp('vc_bill',v.bill,'e.g. INV-2231 · 28-11-2026','maxlength="50"')+
     '<div class="label" style="margin-top:16px">Signatures on this voucher</div><div class="rsub" style="margin:-4px 2px 6px">Prepared By and Received By are always there.</div>'+
     VCH_SIGS.map(function(x){ return '<button class="req" style="width:100%;text-align:left" onclick="vcSig(\''+x[0]+'\')"><span class="cbox'+(v.sig[x[0]]?' on':'')+'">'+svg('check',2.4)+'</span><span class="rname">'+x[1]+'</span></button>'; }).join('')+
+    (B?'<div class="label" style="margin-top:16px">Vendor payments</div><button class="req" style="width:100%;text-align:left" onclick="vcRead();S.vc.pay=S.vc.pay===false;renderVch()"><span class="cbox'+(v.pay!==false?' on':'')+'">'+svg('check',2.4)+'</span><span class="rmain"><span class="rname" style="display:block">Add to Vendor payments</span><span class="rsub">as Pending, when you print — then just mark it Paid there</span></span></button>':'')+
     '</div>'+
     (q.length?'<div class="h2">On this print · '+(q[0].kind==='B'?'Bank':'Cash')+' only</div><div class="list">'+q.map(function(x,i){ return '<div class="row"><div class="rmain"><div class="rname">'+x.kind+'-'+x.no+' · ₹ '+vcMoney(vcTotal(x))+'</div><div class="rsub">'+esc(x.to)+' · '+esc(vcDmy(x.date))+'</div></div><button class="chip" style="font-size:12px" onclick="vcEditQ('+i+')">Edit</button><button class="chip" style="font-size:12px;color:var(--bad)" onclick="vcDelQ('+i+')">Remove</button></div>'; }).join('')+'</div>':'')+
     '<button class="btn2" style="width:100%;margin-top:14px;height:52px;border:1.5px solid var(--brand-2);background:transparent;font-weight:600" onclick="vcAdd()">＋ Add to print &amp; fill next</button>'+
@@ -2306,11 +2337,14 @@ function vcPrint(again){ vcRead(); var list=S.vq.slice();
   var k=list[0].kind, mx=Math.max.apply(null,list.map(function(v){return v.no;}));
   if(!again){ if(mx+1>S.vch.next[k]) S.vch.next[k]=mx+1;
     call('vchUsed',[S.pin,S.apin,k,mx], function(r){ S.vch.next=r.next; }, function(){});
+    if(k==='B'){ var pl=list.filter(function(v){ return v.pay!==false; }).map(function(v){ return {no:'B-'+v.no, vendor:v.to, amount:vcTotal(v), what:String(v.acc||vcAccAuto(v)).slice(0,60)}; });
+      if(pl.length) call('vchToPay',[S.pin,S.apin,pl], function(r){ S.adm=null; if(r.msg) toast(r.msg); }, function(){ toast('Printed, but not added to Vendor payments — add it there by hand'); }); }
     S.vq=[]; S.vcLast=list.slice(); S.vcDone=list.map(function(v){ return v.kind+'-'+v.no; }).join(', ');
     S.vc=vcBlank(k,vcNextNo(k)); }
   var el=$('vchPrint'); if(el) el.remove(); el=document.createElement('div'); el.id='vchPrint';
   var pages=''; for(var i=0;i<list.length;i+=2) pages+='<div class="vp-page"><div class="vp-half">'+vcHtml(list[i])+'</div><div class="vp-cut"><span>✂ cut here</span></div><i class="vp-tk" style="left:0"></i><i class="vp-tk" style="right:0"></i><div class="vp-half vp-h2">'+(list[i+1]?vcHtml(list[i+1]):'')+'</div></div>';
-  el.innerHTML=pages; document.body.appendChild(el); document.body.classList.add('vchmode');
+  var ap=$('attPrint'); if(ap) ap.remove(); document.body.classList.remove('attmode');
+  el.innerHTML=pages; document.body.appendChild(el); document.body.classList.add('vchmode'); setPage('portrait');
   renderVch(); window.scrollTo(0,0);
   // wait until the logo is ready, so it is never missing on paper
   var imgs=[].slice.call(el.querySelectorAll('img')), done=false, go=function(){ if(done) return; done=true; window.print(); };
@@ -2336,12 +2370,155 @@ function vcHtml(v){ var B=v.kind==='B', col=B?'#1D2F9E':'#2E7D52', soft=B?'#EEF0
     '<div class="vp-sig">'+sig.map(function(s){ return '<div>'+s+'</div>'; }).join('')+'<div>Received By'+(B?'':'<small>revenue stamp if above ₹5,000</small>')+'</div></div>'+
     '</div></div>'; }
 
+/* ============================================================ ATTENDANCE REGISTERS (v5.6) — Security, Housekeeping & Maintenance */
+var ATT_M={P:['P','#1E8449'],AB:['A/B','#C0392B'],WO:['W/O','#1F5FBF'],HF:['H/F','#6B4FA0']}, ATT_OT='#E67E22', ATT_DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var ATT_MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function attRegsLocal(){ if(S.isAdmin) return ['SEC','HKM']; var w=V().attWho||{}; return ['SEC','HKM'].filter(function(r){ return (w[r]||[]).indexOf(S.who)>=0; }); }
+function attCanAny(){ return attRegsLocal().length>0; }
+function attMonthName(m){ return m?ATT_MN[+m.slice(5,7)-1]+' '+m.slice(0,4):''; }
+function attWd(iso){ return dObj(iso).getUTCDay(); }
+function attOn(s,iso){ return (!s.joined||s.joined<=iso)&&(!s.left||s.left>=iso); }
+function openAtt(){ var r=attRegsLocal(); if(!r.length) return toast('Ask the Facility Manager to give you access');
+  var h=new Date().getHours(), keep=S.at&&r.indexOf(S.at.reg)>=0;
+  S.at={reg:keep?S.at.reg:r[0], view:'mark', date:S.data.todayIso, month:S.data.todayIso.slice(0,7), d:null, draft:{}, shift:(h>=7&&h<19)?'Day':'Night', done:''};
+  wgo('att'); }
+function attNeedMonth(){ var a=S.at; return a.view==='mark'?a.date.slice(0,7):a.month; }
+function attLoad(){ var a=S.at, m=attNeedMonth();
+  call('attGet',[S.pin,S.who,S.isAdmin?S.apin:'',a.reg,m], function(d){ if(S.at!==a) return; a.d=d; if(a.view!=='mark') a.month=d.month; renderAtt(); },
+    function(e){ onErr(e); a.err=1; renderAtt(); }); }
+function attDirty(){ return Object.keys(S.at.draft).length; }
+function attLeave(){ if(attDirty()&&!confirm('You have marks that are not saved. Leave without saving?')) return false; S.at.draft={}; return true; }
+function renderAtt(){
+  var a=S.at; if(!a) return openAtt();
+  var back=crumbBtn('Home',"if(attLeave()){S.at=null;go('entry')}");
+  if(a.err){ a.err=0; $('view').innerHTML=back+'<div class="card empty">Could not open the register. <button class="more" onclick="renderAtt()">Try again</button></div>'; return; }
+  if(!a.d || a.d.reg!==a.reg || a.d.month!==attNeedMonth()){ $('view').innerHTML=back+'<div class="card loading"><div class="spin"></div>Loading…</div>'; return attLoad(); }
+  var d=a.d, regs=d.regs.length?d.regs:[a.reg];
+  var head='<div class="card"><div class="tname" style="font-size:19px">Attendance register</div><div class="rsub">Bradman Security Force · '+esc(d.regName)+'</div>'+
+    (regs.length>1?'<div class="seg2" style="margin-top:12px">'+regs.map(function(r){ return '<button class="'+(r===a.reg?'on':'')+'" onclick="attReg(\''+r+'\')">'+(r==='SEC'?'Security':'Housekeeping &amp; Maint.')+'</button>'; }).join('')+'</div>':'')+
+    '<div class="seg" style="margin-top:12px">'+[['mark','Mark attendance'],['reg','Register &amp; PDF']].concat(d.isAdmin?[['staff','Staff &amp; access']]:[]).map(function(x){ return '<button class="chip'+(a.view===x[0]?' on':'')+'" onclick="attView(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div></div>';
+  $('view').innerHTML=back+head+(a.view==='reg'?attRegView():a.view==='staff'?attStaffView():attMarkView());
+}
+function attReg(r){ if(S.at.reg===r||!attLeave()) return; S.at.reg=r; S.at.d=null; S.at.done=''; S.at.whoSel=null; S.at.month=S.data.todayIso.slice(0,7); renderAtt(); }
+function attView(v){ if(S.at.view===v) return; if(v!=='mark'&&!attLeave()) return; var a=S.at; a.view=v; a.whoSel=null; if(v!=='mark') a.month=a.month||a.date.slice(0,7); renderAtt(); window.scrollTo(0,0); }
+/* --- daily marking --- */
+function attSaved(id){ var a=S.at; return (a.d.marks[a.date]||{})[id]||null; }
+function attEff(id){ var x=S.at.draft[id]||attSaved(id); return x?{m:x.m||'',ot:!!x.ot,sh:x.sh||'',osh:x.osh||''}:{m:'',ot:false,sh:'',osh:''}; }
+function attLbl(m){ return ATT_M[m]?ATT_M[m][0]:''; }
+function attMarkView(){
+  var a=S.at, d=a.d, date=a.date, wd=attWd(date), SEC=a.reg==='SEC';
+  var staff=d.staff.filter(function(s){ return attOn(s,date); });
+  if(!d.staff.length) return '<div class="card empty">No staff in this register yet.'+(d.isAdmin?' Open <b>Staff &amp; access</b> to add names.':' Ask the Facility Manager to add the names.')+'</div>';
+  var cnt={P:0,AB:0,WO:0,HF:0,OT:0,none:0}; staff.forEach(function(s){ var e=attEff(s.id); if(e.m) cnt[e.m]++; else cnt.none++; if(e.ot) cnt.OT++; });
+  var dirty=attDirty(), canPrev=date>d.editFrom, canNext=date<d.today;
+  var row=function(s){ var e=attEff(s.id), sv=attSaved(s.id), off=s.off>=0&&s.off===wd, ch=!!a.draft[s.id];
+    var tag=sv&&!sv.auto?'<span class="rsub" style="font-size:11.5px">'+(sv.sh?esc(sv.sh)+' · ':'')+attLbl(sv.m)+(sv.ot?' · '+(sv.osh?esc(sv.osh)+' · ':'')+'OT':'')+(sv.by?' — '+esc(sv.by):'')+'</span>':'';
+    var b=function(m){ var on=e.m===m, c=ATT_M[m][1]; return '<button class="attb" style="'+(on?'background:'+c+';border-color:'+c+';color:#fff':'')+'" onclick="attSet(\''+jsq(s.id)+'\',\''+m+'\')">'+ATT_M[m][0]+'</button>'; };
+    var ot='<button class="attb ot'+(e.ot?' on':'')+'" onclick="attOT(\''+jsq(s.id)+'\')">+OT</button>';
+    var btns=off?'<button class="attb" style="flex:1;'+(!e.ot?'background:#1F5FBF;border-color:#1F5FBF;color:#fff':'')+'" onclick="attOff(\''+jsq(s.id)+'\',0)">W/O</button><button class="attb ot'+(e.ot?' on':'')+'" style="flex:2" onclick="attOff(\''+jsq(s.id)+'\',1)">Came to work (+OT)</button>'
+                :b('P')+b('AB')+b('WO')+b('HF')+ot;
+    return '<div class="card attrow'+(ch?' ch':'')+'"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:15px">'+esc(s.name)+'</b><span class="rsub">'+esc(s.role||'')+'</span></div>'+
+      (off?'<div class="rsub" style="color:#1F5FBF;font-weight:600">Weekly off — '+ATT_DN[s.off]+'</div>':'')+(tag?'<div>'+tag+'</div>':'')+
+      '<div class="attbs">'+btns+'</div></div>'; };
+  return '<div class="card" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'+
+      '<button class="attnav" style="opacity:'+(canPrev?1:.25)+'" '+(canPrev?'':'disabled')+' onclick="attDate(-1)">‹</button>'+
+      '<div style="text-align:center"><b style="font-size:16px">'+esc(fmtD(date))+' '+date.slice(0,4)+'</b><div class="rsub">'+(date===d.today?'Today':'Past day — you can still change it')+'</div></div>'+
+      '<button class="attnav" style="opacity:'+(canNext?1:.25)+'" '+(canNext?'':'disabled')+' onclick="attDate(1)">›</button></div>'+
+    (SEC?'<div class="seg2" style="margin:10px 0 0">'+['Day','Night'].map(function(x){ return '<button class="'+(a.shift===x?'on':'')+'" onclick="S.at.shift=\''+x+'\';renderAtt()">'+x+' shift</button>'; }).join('')+'</div>':'')+
+    '<div class="rsub" style="margin:10px 4px 8px">'+['P','AB','WO','HF'].map(function(m){ return '<b style="color:'+ATT_M[m][1]+'">'+ATT_M[m][0]+'</b> '+cnt[m]; }).join(' · ')+' · <b style="color:'+ATT_OT+'">OT</b> '+cnt.OT+
+      (cnt.none?' · <b style="color:var(--bad)">'+cnt.none+' not marked yet</b>':' · all marked ✓')+(dirty?' · <b style="color:var(--warn)">'+dirty+' not saved</b>':'')+'</div>'+
+    (!SEC&&cnt.none?'<button class="btn2" style="width:100%;margin-bottom:10px;background:var(--ok-soft);color:var(--ok);font-weight:600" onclick="attAllP()">✓ Mark everyone Present</button>':'')+
+    (SEC?'<div class="rsub" style="margin:0 4px 8px">Marking the <b>'+a.shift+' shift</b>. A guard doing a second shift: tap <b>+OT</b>.</div>':'')+
+    staff.map(row).join('')+(staff.length<d.staff.length?'<div class="rsub" style="margin:4px">'+(d.staff.length-staff.length)+' not working here on this day (joined later / left).</div>':'')+
+    '<button class="save" id="attSaveBtn" onclick="attSaveDay()">Save attendance'+(dirty?' ('+dirty+')':'')+'</button>'+
+    '<div class="hint" style="text-align:center">Marks can be changed any time this month and last month.</div>';
+}
+function attDate(n){ var a=S.at, nd=isoAdd(a.date,n); if(nd<a.d.editFrom||nd>a.d.today) return; if(!attLeave()) return; a.date=nd; renderAtt(); }
+function attPut(id,n){ var a=S.at, sv=attSaved(id);
+  var same=sv?(n.m===(sv.m||'')&&n.ot===!!sv.ot&&(n.m===''||a.reg!=='SEC'||((n.sh||'')===(sv.sh||'')&&(n.osh||'')===(sv.osh||'')))):n.m==='';
+  if(same) delete a.draft[id]; else a.draft[id]=n; renderAtt(); }
+function attSet(id,m){ var a=S.at, e=attEff(id), n={m:e.m,ot:e.ot,sh:e.sh,osh:e.osh};
+  if(n.m===m){ n.m=''; n.ot=false; n.osh=''; n.sh=''; } else { n.m=m; if(a.reg==='SEC') n.sh=a.shift; if(m==='AB'||m==='HF'){ n.ot=false; n.osh=''; } }
+  attPut(id,n); }
+function attOT(id){ var a=S.at, e=attEff(id), n={m:e.m,ot:e.ot,sh:e.sh,osh:e.osh};
+  if(n.m!=='P'&&n.m!=='WO') return toast('Mark P first, then +OT');
+  n.ot=!n.ot; n.osh=n.ot&&a.reg==='SEC'?a.shift:''; attPut(id,n); }
+function attOff(id,work){ attPut(id,{m:'WO',ot:!!work,sh:'',osh:''}); }
+function attAllP(){ var a=S.at, wd=attWd(a.date), n=0;
+  a.d.staff.forEach(function(s){ if(!attOn(s,a.date)||(s.off>=0&&s.off===wd)) return; var e=attEff(s.id); if(!e.m){ a.draft[s.id]={m:'P',ot:false,sh:'',osh:''}; n++; } });
+  toast(n?n+' marked Present — tap Save':'Everyone is already marked'); renderAtt(); }
+function attSaveDay(){ var a=S.at, ids=Object.keys(a.draft); if(!ids.length) return toast('No changes to save');
+  var ent=ids.map(function(id){ var x=a.draft[id]; return {id:id,m:x.m,ot:x.ot,sh:x.sh,osh:x.osh}; });
+  btnBusy('attSaveBtn'); call('attSave',[S.pin,S.who,S.isAdmin?S.apin:'',a.reg,a.date,ent], function(d){ if(S.at!==a) return; a.d=d; a.draft={}; toast(d.msg); renderAtt(); }, failBtn('attSaveBtn','Save attendance')); }
+/* --- register, PDF, keep / delete --- */
+function attTotal(d,s){ var t=0; Object.keys(d.marks).forEach(function(day){ var e=d.marks[day][s.id]; if(!e) return; t+=e.m==='P'||e.m==='WO'?1:e.m==='HF'?0.5:0; if(e.ot) t+=1; }); return t; }
+function attTable(d){ var n=+d.to.slice(8,10), days=[]; for(var i=1;i<=n;i++) days.push(d.month+'-'+('0'+i).slice(-2));
+  var col='<colgroup><col style="width:7mm"><col style="width:10mm"><col style="width:36mm">'+days.map(function(){ return '<col>'; }).join('')+'<col style="width:13mm"></colgroup>';
+  var th='<thead><tr><th>Sl.</th><th>Role</th><th>Names</th>'+days.map(function(x,i){ return '<th>'+(i+1)+'</th>'; }).join('')+'<th>No. of days present</th></tr></thead>';
+  var rows=d.staff.map(function(s,k){ return '<tr><td class="c">'+('0'+(k+1)).slice(-2)+'</td><td class="c">'+esc(s.role||'')+'</td><td class="nm">'+esc(s.name)+'</td>'+
+      days.map(function(x){ if(!attOn(s,x)) return '<td style="color:#bbb">–</td>'; if(x>d.today) return '<td></td>';
+        var e=(d.marks[x]||{})[s.id]; if(!e) return '<td></td>';
+        return '<td><span style="color:'+(ATT_M[e.m]||['',''])[1]+'">'+attLbl(e.m)+'</span>'+(e.ot?'<span class="ap-ot">P</span>':'')+'</td>'; }).join('')+
+      '<td class="tot">'+String(attTotal(d,s))+'</td></tr>'; }).join('');
+  for(var b=0;b<2;b++) rows+='<tr><td class="c">&nbsp;</td><td></td><td class="nm"></td>'+days.map(function(){ return '<td></td>'; }).join('')+'<td class="tot"></td></tr>';
+  return '<table class="ap-t">'+col+th+'<tbody>'+rows+'</tbody></table>'; }
+function attKey(){ return '<div class="ap-key">'+['P','AB','WO','HF'].map(function(m){ return '<b style="color:'+ATT_M[m][1]+'">'+ATT_M[m][0]+'</b> = '+{P:'Present',AB:'Absent',WO:'Week off',HF:'Half day'}[m]; }).join(' · ')+
+  ' · <b style="color:'+ATT_OT+'">orange P</b> below = Overtime (extra duty) &nbsp;|&nbsp; Days present = P + W/O + Overtime + ½ for each H/F</div>'; }
+function attRegView(){ var a=S.at, d=a.d, cur=d.today.slice(0,7), past=d.month<cur;
+  return '<div class="filters">'+d.months.map(function(m){ return '<button class="chip'+(m===d.month?' on':'')+'" onclick="S.at.month=\''+m+'\';S.at.done=\'\';renderAtt()">'+attMonthName(m)+'</button>'; }).join('')+'</div>'+
+    (a.done===d.month&&past?'<div class="card" style="margin-bottom:12px;border-left:4px solid var(--ok)"><b style="color:var(--ok)">PDF made for '+attMonthName(d.month)+'</b><div class="rsub">Sent it to the agency? Now keep this month in the app, or delete it.</div><div class="btns" style="margin-top:10px"><button class="btn2" onclick="S.at.done=\'\';renderAtt();toast(\'Kept\')">Keep</button><button class="btn2 danger" onclick="attDelMonth()">Delete '+esc(attMonthName(d.month))+'</button></div></div>':'')+
+    '<div class="card" style="padding:10px;overflow-x:auto"><div style="min-width:880px"><div class="tname" style="margin:2px 2px 6px">'+esc(d.regName)+' · '+attMonthName(d.month)+(d.month===cur?' <span class="rsub">(so far — up to today)</span>':'')+'</div>'+attTable(d)+attKey()+'</div></div>'+
+    '<button class="save" onclick="attPrint()">Make PDF — '+attMonthName(d.month)+'</button>'+
+    '<div class="hint" style="text-align:center">Opens the print screen: choose “Save as PDF”, then share it on WhatsApp to the agency. On the 1st, pick last month here.</div>'+
+    (past?'<button class="btn2 danger" style="width:100%;margin-top:12px" onclick="attDelMonth()">Delete '+esc(attMonthName(d.month))+' data from the app</button>':''); }
+function setPage(o){ var el=$('pgStyle'); if(!el){ el=document.createElement('style'); el.id='pgStyle'; document.head.appendChild(el); } el.textContent='@media print{@page{size:A4 '+o+';margin:0}}'; }
+function attPrint(){ var a=S.at, d=a.d;
+  var old=$('vchPrint'); if(old) old.remove(); document.body.classList.remove('vchmode');
+  var el=$('attPrint'); if(el) el.remove(); el=document.createElement('div'); el.id='attPrint';
+  el.innerHTML='<div class="ap-page"><div class="ap-hd"><div><div class="ap-h">REGISTER OF ATTENDANCE</div><div class="ap-m">Name of the Institute: <b>Bradman Security Force</b> &nbsp;·&nbsp; Section: <b>Sethna Power Tower</b> &nbsp;·&nbsp; Place: <b>Babusapalya</b> &nbsp;·&nbsp; Register: <b>'+esc(d.regName)+'</b></div></div>'+
+    '<div class="ap-mo">FOR THE MONTH OF<br><b>'+attMonthName(d.month).toUpperCase()+'</b></div></div>'+attTable(d)+attKey()+
+    '<div class="ap-sg"><div>'+esc(d.sup)+'</div><div>Facility Manager</div><div>Bradman Security Force</div></div></div>';
+  document.body.appendChild(el); document.body.classList.add('attmode'); setPage('landscape');
+  if(d.month<d.today.slice(0,7)) a.done=d.month; renderAtt();
+  window.print(); }
+window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('attPrint'); if(el) el.remove(); document.body.classList.remove('attmode'); }, 1500); });
+function attDelMonth(){ var a=S.at, m=a.d.month, nm=attMonthName(m);
+  if(!confirm('Delete all '+a.d.regName+' attendance for '+nm+' from the app?\n\nMake sure the PDF is saved and sent first. This cannot be undone.')) return;
+  if(String(prompt('Type DELETE to confirm')||'').trim().toUpperCase()!=='DELETE') return toast('Not deleted');
+  call('attDeleteMonth',[S.pin,S.who,S.isAdmin?S.apin:'',a.reg,m], function(d){ a.d=d; a.month=d.month; a.done=''; toast(d.msg); renderAtt(); }); }
+/* --- staff list + who can mark (admin) --- */
+function attStaffView(){ var a=S.at, d=a.d, list=d.allStaff||[], w=(d.who||{})[a.reg]||[], sel=a.whoSel||(a.whoSel=w.slice());
+  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="tname">Staff — '+esc(d.regName)+'</div><button class="pill gold" style="padding:8px 12px" onclick="attStaffForm()">+ Add staff</button></div>'+
+    '<div class="rsub" style="margin-top:4px">The order here is the order in the register.</div></div>'+
+    (list.length?'<div class="list">'+list.map(function(s){ var gone=s.left&&s.left<d.today;
+      return '<button class="row" style="width:100%;text-align:left;'+(gone?'opacity:.55':'')+'" onclick="attStaffForm(\''+jsq(s.id)+'\')"><div class="rmain"><div class="rname">'+esc(s.name)+(s.role?' <span class="rsub">· '+esc(s.role)+'</span>':'')+'</div><div class="rsub">'+
+        (s.off>=0?'Weekly off: '+ATT_DN[s.off]+' · ':'')+(s.joined?'joined '+esc(fmtDN(s.joined)):'')+(s.left?' · left '+esc(fmtDN(s.left)):'')+(s.off<0&&!s.joined&&!s.left?'Tap to edit':'')+'</div></div><span class="chev">›</span></button>'; }).join('')+'</div>':'<div class="card empty">No names yet. Tap <b>+ Add staff</b>.</div>')+
+    '<div class="h2">Who can mark this register</div><div class="card"><div class="rsub" style="margin-bottom:6px">You (Facility Manager) can always mark. Tick the staff whose app link can mark '+esc(d.regName)+':</div>'+
+    (d.names||[]).map(function(n){ var on=sel.indexOf(n)>=0; return '<button class="req" style="width:100%;text-align:left" onclick="attWhoT(\''+jsq(n)+'\')"><span class="cbox'+(on?' on':'')+'">'+svg('check',2.4)+'</span><span class="rname">'+esc(n)+'</span></button>'; }).join('')+
+    '<button class="save" id="attWhoBtn" onclick="attWhoSave()">Save who can mark</button></div>'; }
+function attWhoT(n){ var s=S.at.whoSel, i=s.indexOf(n); if(i>=0) s.splice(i,1); else s.push(n); renderAtt(); }
+function attWhoSave(){ var a=S.at; btnBusy('attWhoBtn'); call('attSetWho',[S.pin,S.apin,a.reg,a.whoSel], function(d){ a.d=d; a.whoSel=null; if(S.data&&S.data.v4) S.data.v4.attWho=d.who; toast(d.msg); renderAtt(); }, failBtn('attWhoBtn','Save who can mark')); }
+function attStaffForm(id){ var a=S.at, s=id?(a.d.allStaff||[]).filter(function(x){ return x.id===id; })[0]:{id:'',name:'',role:a.reg==='SEC'?'S/G':'H/K',off:a.reg==='HKM'?-1:-1,joined:'',left:''}; if(!s) return;
+  S.atF={id:s.id,off:s.off}; var HK=a.reg==='HKM';
+  openSheet('<div class="tname" style="font-size:19px">'+(s.id?esc(s.name):'Add staff')+'</div><div class="rsub">'+esc(a.d.regName)+'</div>'+
+    '<div class="field"><div class="label">Name</div><input class="inp" id="af_name" maxlength="50" value="'+esc(s.name)+'"></div>'+
+    '<div class="field"><div class="label">Role code</div><input class="inp" id="af_role" maxlength="10" value="'+esc(s.role)+'" placeholder="'+(HK?'H/K, E/L, P/L, G/R…':'S/G')+'"></div>'+
+    (HK?'<div class="field"><div class="label">Weekly off (fills W/O by itself)</div><div class="seg" id="af_off">'+[[-1,'None']].concat(ATT_DN.map(function(n,i){ return [i,n.slice(0,3)]; })).map(function(x){ return '<button class="chip'+(x[0]===s.off?' on':'')+'" onclick="S.atF.off='+x[0]+';this.parentNode.querySelectorAll(\'.chip\').forEach(function(b){b.classList.remove(\'on\')});this.classList.add(\'on\')">'+x[1]+'</button>'; }).join('')+'</div></div>':'')+
+    '<div class="field"><div class="label">Joined on (optional)</div><input type="date" class="inp" id="af_joined" value="'+esc(s.joined)+'"></div>'+
+    '<div class="field"><div class="label">Left on — fill only when they leave</div><input type="date" class="inp" id="af_left" value="'+esc(s.left)+'"></div>'+
+    '<div class="btns"><button class="btn2 pri full" id="afSave" onclick="attStaffSave()">Save</button>'+(s.id?'<button class="btn2 danger" onclick="attStaffDel()">Delete</button>':'')+'<button class="btn2'+(s.id?'':' full')+'" onclick="closeSheet()">Cancel</button></div>', true); }
+function attStaffSave(){ var a=S.at, o={id:S.atF.id,reg:a.reg,name:$('af_name').value,role:$('af_role').value,off:S.atF.off,joined:$('af_joined').value,left:$('af_left').value};
+  if(!o.name.trim()) return toast('Type the name');
+  btnBusy('afSave'); call('attStaffSave',[S.pin,S.apin,o], function(d){ closeSheet(); a.d=d; a.month=d.month; toast(d.msg); renderAtt(); }, failBtn('afSave','Save')); }
+function attStaffDel(){ var a=S.at; if(!confirm('Delete this name from the list?\n\nIf they worked this month, fill “Left on” instead — then the register stays right.')) return;
+  call('attStaffDel',[S.pin,S.apin,S.atF.id], function(d){ closeSheet(); a.d=d; a.month=d.month; toast(d.msg); renderAtt(); }); }
+
 /* ============================================================ DESIGN: date + weather sky + festivals + splash */
 var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='5.5.1';
+var APP_VER='5.6';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
