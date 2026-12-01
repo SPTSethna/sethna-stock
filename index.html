@@ -281,6 +281,76 @@
   .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin-top:10px} .kv b{font-weight:500;color:var(--muted)}
   .msgbox{margin-top:14px;background:var(--msg,#E7F6E2);border-radius:14px 14px 14px 4px;padding:14px;font-size:13.5px;line-height:1.55;color:#17252B;white-space:pre-wrap;max-height:46vh;overflow:auto}
 .dots i.fi{background:#D9822B}
+/* v5.5: home columns (plain blocks on the phone — look unchanged) */
+.hcolR > .h2:first-child{margin-top:24px}
+/* v5.5: payment voucher print (only while printing vouchers) */
+#vchPrint{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body.vchmode > *:not(#vchPrint){display:none!important}
+  html,body.vchmode{background:#fff!important;margin:0!important}
+  body.vchmode #vchPrint{display:block}
+}
+.vp-page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:#fff;color:#14232A;font-family:'Nunito','Segoe UI',Arial,sans-serif;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vp-page:last-child{page-break-after:auto;break-after:auto}
+.vp-half{position:absolute;left:0;right:0;top:0;height:148.5mm;padding:9mm 12mm 8mm}
+.vp-h2{top:148.5mm}
+.vp-cut{position:absolute;left:0;right:0;top:148.5mm;border-top:.3mm dashed #888}
+.vp-cut span{position:absolute;left:50%;top:-2.3mm;transform:translateX(-50%);background:#fff;padding:0 3mm;font-size:7pt;color:#777}
+.vp-tk{position:absolute;top:146mm;width:.4mm;height:5mm;background:#333}
+.vp-v{display:flex;height:100%}
+.vp-strip{width:2mm;border-radius:1mm;margin-right:4.5mm;flex:none}
+.vp-in{flex:1;display:flex;flex-direction:column;min-width:0}
+.vp-top{display:flex;align-items:center;gap:3mm;padding-bottom:2.2mm;border-bottom:.4mm solid #14232A}
+.vp-top img{height:12mm;width:auto}
+.vp-org{font-weight:800;font-size:10pt;line-height:1.25}
+.vp-sub{font-size:7.5pt;color:#667}
+.vp-rt{margin-left:auto;text-align:right}
+.vp-vt{font-weight:800;font-size:14pt;letter-spacing:.04em;white-space:nowrap}
+.vp-chips{display:flex;gap:1.5mm;justify-content:flex-end;margin-top:1mm}
+.vp-chips span{font-size:8.5pt;border:.25mm solid #bbc;border-radius:1.5mm;padding:.4mm 2mm;white-space:nowrap}
+.vp-chips b{font-size:9.5pt}
+.vp-big{display:flex;gap:4mm;margin:2.6mm 0 2mm;align-items:stretch}
+.vp-pt{flex:1;min-width:0;font-size:10pt}
+.vp-pt b{display:block;font-size:12.5pt;margin-bottom:.8mm}
+.vp-k{display:block;font-size:6.8pt;color:#667;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.vp-amt{border-radius:2.5mm;padding:2mm 4mm;text-align:right;min-width:52mm;display:flex;flex-direction:column;justify-content:center}
+.vp-amt b{font-size:18pt;white-space:nowrap}
+.vp-t{width:100%;border-collapse:collapse}
+.vp-t th{font-size:6.8pt;color:#667;text-align:left;text-transform:uppercase;letter-spacing:.08em;padding:1mm 1.5mm;border-bottom:.35mm solid #14232A;font-weight:700}
+.vp-t td{padding:1mm 1.5mm;font-size:9.5pt;border-bottom:.25mm solid #dde1ea;height:6.6mm;vertical-align:top}
+.vp-w{margin-top:2mm;border-radius:2mm;padding:1.5mm 3mm;font-size:9.5pt}
+.vp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:2mm;font-size:9pt}
+.vp-g div{border-bottom:.25mm solid #b8bfcc;min-height:8mm}
+.vp-sig{display:flex;gap:3mm;margin-top:auto}
+.vp-sig div{flex:1;border-top:.3mm solid #14232A;text-align:center;font-size:7.6pt;font-weight:700;padding-top:.8mm;white-space:nowrap}
+.vp-sig small{display:block;font-size:6pt;color:#889;font-weight:600}
+/* v5.5: desktop layout — only on wide screens (office PC). The phone look is not touched. */
+@media screen and (min-width:1100px){
+  .app{max-width:none;margin:0 0 0 228px;padding-bottom:40px}
+  .top{margin:16px 28px 0;border-radius:26px;padding:26px 34px 72px}
+  .hello{max-width:60%}
+  .sheet{margin:-46px 52px 0;max-width:1240px}
+  .nav{top:0;bottom:0;right:auto;width:228px;border-top:0;padding:26px 14px;background:linear-gradient(180deg,var(--brand) 0%,var(--brand-2) 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav .in{max-width:none;display:flex;flex-direction:column;gap:4px}
+  .nav .in:before{content:'SPT  ·  MENU';font:600 11px var(--sans);letter-spacing:2.4px;color:var(--gold-2);padding:0 14px 14px}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14.5px;padding:12px 14px;border-radius:12px;color:#CFE0E3}
+  .nav button:hover{background:rgba(255,255,255,.07)}
+  .nav button.on{color:var(--gold)!important;background:rgba(201,162,76,.16)}
+  .nav button.on:after{display:none}
+  .nav .cnt{position:static;margin-left:auto}
+  .nav .dotn{position:static;margin-left:auto}
+  #homeBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:0 34px;align-items:start}
+  .hcolL > :first-child,.hcolR > :first-child{margin-top:18px}
+  .hcolL > .h2:first-child,.hcolR > .h2:first-child{margin-top:22px}
+  .grid,.wgrid{grid-template-columns:repeat(3,1fr)}
+  .actions{grid-template-columns:repeat(3,1fr)}
+  .overlay{align-items:center}
+  .done{border-radius:26px;max-width:600px;max-height:86vh;margin-left:228px}
+  .fab{bottom:28px;right:34px}
+  .wmg{height:110px}
+  .toast{bottom:32px;left:calc(50% + 114px)}
+}
 </style>
 </head>
 <body>
@@ -369,6 +439,7 @@ var I = {
   well:'<path d="M5 9h14M7 9v11h10V9M6 9l6-5 6 5"/><path d="M12 9v6"/>',
   motor:'<rect x="4" y="7" width="12" height="10" rx="2"/><path d="M16 10h3v4h-3M7 7V5h6v2M7 17v2M13 17v2"/>',
   grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  vch:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   rupee:'<path d="M7 4h11M7 8h11M7 4c6 0 6 8 0 8h0l8 8"/>'
 };
 function drawTower(){ var s='', L=function(d){ s+='<path pathLength="1" d="'+d+'"/>'; }, x, y;
@@ -518,7 +589,7 @@ function renderHome(){
   var usual = ((S.data.usualBy||{})[S.who]||[]).filter(function(u){ var c=catObj(u.cat); return c && c.items.some(function(it){return it.n===u.n}); });
   $('view').innerHTML =
     '<div class="gsearch">'+svg('search',1.8).replace('<svg','<svg width="20" height="20"')+'<input id="gq" placeholder="Search any item…" oninput="S.gq=this.value;drawGlobal()" value="'+esc(S.gq||'')+'"></div>'+
-    '<div id="gres"></div><div id="homeBody">'+
+    '<div id="gres"></div><div id="homeBody"><div class="hcolL">'+
     soonHtml()+
     (usual.length ? '<div class="h2">Your usual</div><div class="uchips">'+usual.map(function(u){
         return '<button class="uchip" onclick="openItem(\''+jsq(u.cat)+'\',\''+jsq(u.n)+'\')"><i></i>'+esc(u.n)+'</button>'; }).join('')+'</div>' : '')+
@@ -527,8 +598,8 @@ function renderHome(){
     '<div class="h2">Today</div><div class="stats"><button class="stat '+(out?'bad':'ok')+'" style="text-align:left" onclick="openLow(\'out\')"><b>'+out+'</b><span>Out of stock ›</span></button>'+
     '<button class="stat '+(low?'warn':'ok')+'" style="text-align:left" onclick="openLow(\'low\')"><b>'+low+'</b><span>Running low ›</span></button>'+
     '<button class="stat '+((S.data.out||[]).length?'warn':'ok')+'" style="text-align:left" onclick="go(\'out\')"><b>'+(S.data.out||[]).length+'</b><span>Given out ›</span></button></div>'+
-    '<div class="h2">Material</div>'+tiles(mat)+
-    '<div class="h2">Tools &amp; equipment</div>'+tiles(ast)+'</div>';
+    '</div><div class="hcolR"><div class="h2">Material</div>'+tiles(mat)+
+    '<div class="h2">Tools &amp; equipment</div>'+tiles(ast)+'</div></div>';
   if (S.gq) drawGlobal();
 }
 function jsq(t){ return String(t).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
@@ -748,6 +819,7 @@ function renderAdmin(){
   if (S.av==='bw') return S.adm?renderBw():loadAdm(renderBw);
   if (S.av==='mp') return S.adm?renderMp():loadAdm(renderMp);
   if (S.av==='wm') return renderWm();
+  if (S.av==='vch') return renderVch();
   var low=[], due=[], attn=[], t=S.data.todayIso, soon=isoAdd(t,30);
   S.data.cats.forEach(function(c){ c.items.forEach(function(it){
     if (!c.asset && (it.st==='LOW'||it.st==='OUT')) low.push({c:c,it:it});
@@ -772,6 +844,7 @@ function renderAdmin(){
       '<button class="action" onclick="S.adm=null;S.av=\'assets\';renderAdmin()"><span class="ico">'+svg('cam')+'</span>Assets</button>'+
       '<button class="action" onclick="S.adm=null;wgo(\'amc\')"><span class="ico">'+svg('doc')+'</span>AMC &amp; vendors</button>'+
       '<button class="action" onclick="S.wm=null;S.wmv=\'home\';S.wmCat=\'stopped\';S.wmBlk=\'All\';S.av=\'wm\';renderAdmin()"><span class="ico">'+svg('meter')+'</span>Flat water meters</button>'+
+      '<button class="action" onclick="S.vch=null;S.av=\'vch\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('vch')+'</span>Payment vouchers</button>'+
       '<button class="action" onclick="S.av=\'events\';renderAdmin()"><span class="ico">'+svg('star')+'</span>Events</button>'+
       '<button class="action" onclick="S.av=\'recent\';renderAdmin()"><span class="ico">'+svg('list')+'</span>Recent entries</button>'+
       '<button class="action" onclick="refresh()"><span class="ico">'+svg('recycle')+'</span>Refresh data</button></div>'+
@@ -1986,10 +2059,12 @@ function wmFile(inp){ var file=inp.files&&inp.files[0]; inp.value=''; if(!file) 
     }).catch(function(e){ toast((e&&e.message)||'Could not read the file'); renderWm(); }); };
   rd.readAsArrayBuffer(file); }
 /* --- screens --- */
-var WM_ST={ok:['Working','ok'],stopped:['Stopped','bad'],zero:['Zero all month','warn'],vacant:['Vacant flat','neutral'],niu:['Not in use','neutral']};
+var WM_ST={ok:['Working','ok'],stopped:['Stopped','bad'],zero:['Zero all month','warn'],vacant:['Vacant flat','neutral'],niu:['Not in use','neutral'],nw:['Not working','gold']};
 function wmAll(){ var out=[]; (S.wm.flats||[]).forEach(function(f){ f.meters.forEach(function(m){ out.push({f:f,m:m}); }); }); return out; }
 function wmGo(v,x){ S.wmv=v; if(v==='flat') S.wmFlat=x; if(v==='cluster') S.wmClu=x; renderWm(); window.scrollTo(0,0); }
 function wmUpBtn(label){ return '<label class="pill gold" id="wmUp" style="padding:8px 12px;white-space:nowrap;cursor:pointer">'+label+'<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="wmFile(this)"></label>'; }
+function wmGroup(items){ var by={}, out=[]; items.forEach(function(x){ var g=by[x.f.apt]; if(!g){ g=by[x.f.apt]={f:x.f,ms:[]}; out.push(g); } g.ms.push(x.m); }); return out; }
+function wmL(n){ return (Number(n)||0).toLocaleString('en-IN'); }
 function renderWm(){
   if(!S.wm){ $('view').innerHTML=crumbBtn('Admin',"S.av='home';renderAdmin()")+'<div class="card loading"><div class="spin"></div>Loading…</div>';
     return call('wmGet',[S.pin,S.apin], function(r){ S.wm=r; renderWm(); }); }
@@ -1999,63 +2074,269 @@ function renderWm(){
   if(!w.flats.length){ $('view').innerHTML=back+'<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div class="tname" style="font-size:18px">Flat water meters</div>'+wmUpBtn('Upload Excel')+'</div>'+
       '<div class="rsub" style="margin-top:8px">Shows which Wateron meters have stopped. To start:</div><ol style="margin:10px 0 0 18px;padding:0;color:var(--ink);font-size:14px;line-height:1.6">'+
       '<li>Open <b>fm.wateron.cc</b> → Apartments → Monthly Consumptions → <b>Download Excel</b></li><li>Tap <b>Upload Excel</b> here and pick that file</li></ol></div>'; return; }
-  var c=w.counts, cat=S.wmCat||'stopped', blk=S.wmBlk||'All', th=mt.th;
+  var c=w.counts, cat=S.wmCat||'stopped', blk=S.wmBlk||'All', th=mt.th, nwN=c.nw||0;
   var list=wmAll().filter(function(x){ return x.m.status===cat && (blk==='All'||x.f.block===blk); });
   if(cat==='stopped') list.sort(function(a,b){ return b.m.days-a.m.days; });
+  var groups=wmGroup(list);
+  S.wmList=list;
   var blocks=['All'].concat(['A','B','C','D','E','Club'].filter(function(b){ return w.flats.some(function(f){return f.block===b}); }));
   var stat=function(k,n,l,cls){ return '<button class="stat '+cls+'" style="box-shadow:none;text-align:left'+(cat===k?';outline:2px solid var(--brand-2)':'')+'" onclick="S.wmCat=\''+k+'\';renderWm()"><b>'+n+'</b><span>'+l+'</span></button>'; };
-  var row=function(x){ var m=x.m;
-    return '<div class="row" onclick="wmGo(\'flat\',\''+jsq(x.f.apt)+'\')" style="cursor:pointer"><div class="rmain"><div class="rname">'+esc(x.f.apt)+' · '+esc(wmLoc(m.loc))+'</div><div class="rsub">Meter '+esc(m.no)+' · '+wmWhy(m)+'</div></div>'+
-      (cat==='vacant'?'':'<button class="chip" style="font-size:12px;white-space:nowrap" onclick="event.stopPropagation();wmNiu(\''+jsq(m.no)+'\','+(m.status!=='niu')+',\''+jsq(x.f.apt)+'\',\''+jsq(m.loc)+'\')">'+(m.status==='niu'?'In use again':'Not in use')+'</button>')+'</div>'; };
+  var row=function(g){ var one=g.ms.length===1, m=g.ms[0];
+    return '<div class="row" onclick="wmGo(\'flat\',\''+jsq(g.f.apt)+'\')" style="cursor:pointer"><div class="rmain"><div class="rname">'+esc(g.f.apt)+(one?' · '+esc(wmLoc(m.loc)):' <span class="pill gold" style="font-size:10.5px;padding:2px 8px;vertical-align:1px">'+g.ms.length+' meters</span>')+'</div>'+
+      (one?'<div class="rsub">Meter '+esc(m.no)+' · '+wmWhy(m)+'</div>':g.ms.map(function(x){ return '<div class="rsub">'+esc(wmLoc(x.loc))+' · '+wmWhy(x)+'</div>'; }).join(''))+'</div>'+
+      (one&&cat!=='nw'?'<button class="chip" style="font-size:12px;white-space:nowrap" onclick="event.stopPropagation();wmNiu(\''+jsq(m.no)+'\','+(m.status!=='niu')+',\''+jsq(g.f.apt)+'\',\''+jsq(m.loc)+'\')">'+(m.status==='niu'?'In use again':'Not in use')+'</button>':'<span class="chev">›</span>')+'</div>'; };
   var vac=w.flats.filter(function(f){ return f.vacant && (blk==='All'||f.block===blk); });
   var body = cat==='vacant'
     ? (vac.length?'<div class="list">'+vac.map(function(f){ var md=Math.min.apply(null,f.meters.filter(function(m){return m.status==='vacant'}).map(function(m){return m.days})); return '<div class="row" onclick="wmGo(\'flat\',\''+jsq(f.apt)+'\')" style="cursor:pointer"><div class="rmain"><div class="rname">'+esc(f.apt)+'</div><div class="rsub">All '+f.meters.length+' meter'+(f.meters.length>1?'s':'')+' at 0 for '+md+'+ days</div></div><span class="chev">›</span></div>'; }).join('')+'</div>':'<div class="card empty">None</div>')
-    : (list.length?'<div class="list">'+list.map(row).join('')+'</div>':'<div class="card empty">'+(cat==='stopped'?'No stopped meters ✓':'None')+'</div>');
-  var hints={stopped:'Used earlier, then 0 for '+th+'+ days while the rest of the flat still uses water — likely a fault.',zero:'0 every day — a dead meter, or a bathroom nobody uses. Tap <b>Not in use</b> for unused ones.',vacant:'Every meter in the flat is 0 for '+th+'+ days — not counted as faulty.',niu:'Meters you marked as not in use. They are not counted as faulty.'};
+    : (groups.length?'<div class="rsub" style="margin:0 4px 6px">'+list.length+' meter'+(list.length===1?'':'s')+' in '+groups.length+' flat'+(groups.length===1?'':'s')+'</div><div class="list">'+groups.map(row).join('')+'</div>':'<div class="card empty">'+(cat==='stopped'?'No stopped meters ✓':'None')+'</div>');
+  var hints={stopped:'Used earlier, then 0 for '+th+'+ days while the rest of the flat still uses water — likely a fault.',zero:'0 every day — a dead meter, or a bathroom nobody uses. Tap <b>Not in use</b> for unused ones.',vacant:'Every meter in the flat is 0 for '+th+'+ days — not counted as faulty.',niu:'Meters you marked as not in use. They are not counted as faulty.',
+    nw:'Meters you marked not working (reported to Wateron). They stay here, even after a new upload, until you tap <b>Fixed — working again</b>.'};
+  var nBack=wmAll().filter(function(x){ return x.m.status==='nw' && x.m.back; }).length;
   $('view').innerHTML=back+
     '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><div class="tname" style="font-size:18px">Flat water meters</div><div class="rsub">Wateron · '+esc(mt.label)+' · '+wmRange(mt.from,mt.to)+(mt.ignoredToday?' (today left out)':'')+'<br>uploaded '+esc(mt.uploadedAt)+'</div></div>'+wmUpBtn('Upload Excel')+'</div>'+
     '<div class="stats" style="margin-top:14px">'+stat('stopped',c.stopped,'Stopped recently','bad')+stat('zero',c.zero,'Zero all month','warn')+stat('ok',c.ok,'Working','ok')+'</div>'+
-    '<div class="rsub" style="margin-top:8px">'+w.flatCount+' flats · '+w.meterCount+' meters · '+w.vacantFlats+' vacant flat'+(w.vacantFlats===1?'':'s')+' ('+c.vacant+' meters) and '+c.niu+' not in use are not counted</div>'+
-    '<div class="label" style="margin-top:12px">Stopped = 0 for</div><div class="seg">'+[2,3,5,7].map(function(n){ return '<button class="chip'+(n===th?' on':'')+'" onclick="wmTh('+n+')">'+n+' days</button>'; }).join('')+'</div></div>'+
+    '<div class="rsub" style="margin-top:8px">'+w.flatCount+' flats · '+w.meterCount+' meters · '+w.vacantFlats+' vacant flat'+(w.vacantFlats===1?'':'s')+' ('+c.vacant+' meters) and '+c.niu+' not in use are not counted'+(nwN?' · '+nwN+' marked not working':'')+'</div>'+
+    '<div class="label" style="margin-top:12px">Stopped = 0 for</div><div class="seg">'+[2,3,5,7].map(function(n){ return '<button class="chip'+(n===th?' on':'')+'" onclick="wmTh('+n+')">'+n+' days</button>'; }).join('')+'</div>'+
+    '<button class="btn2 pri" style="width:100%;margin-top:14px" onclick="wmReport()">Share full report (WhatsApp)</button></div>'+
+    (nBack?'<button class="card" style="display:block;width:100%;text-align:left;margin-top:10px;border:0;background:var(--ok-soft);border-left:4px solid var(--ok);cursor:pointer" onclick="S.wmCat=\'nw\';S.wmBlk=\'All\';renderWm()"><b style="color:var(--ok)">'+nBack+' marked meter'+(nBack===1?' is':'s are')+' reading again — fixed? ›</b><div class="rsub">Open each one and tap <b>Fixed — working again</b> if Wateron repaired it.</div></button>':'')+
     (w.clusters.length?'<div class="h2">Alerts</div>'+w.clusters.map(function(k,i){ return '<button class="card" style="display:block;width:100%;text-align:left;margin-top:10px;border:0;background:var(--bad-soft);border-left:4px solid var(--bad);cursor:pointer" onclick="wmGo(\'cluster\','+i+')"><b style="color:var(--bad);font-size:15.5px">'+(k.block==='Club'?'Club':k.block+' block')+' · '+k.n+' meters stopped '+wmRange(k.from,k.to)+' ›</b><div class="rsub">Many in one block at the same time — likely gateway / network issue, not the meters. Tap to see them.</div></button>'; }).join(''):'')+
-    '<div class="filters" style="margin-top:16px">'+[['stopped','Stopped '+c.stopped],['zero','Zero all month '+c.zero],['vacant','Vacant '+w.vacantFlats],['niu','Not in use '+c.niu],['ok','Working '+c.ok]].map(function(x){ return '<button class="chip'+(cat===x[0]?' on':'')+'" onclick="S.wmCat=\''+x[0]+'\';renderWm()">'+x[1]+'</button>'; }).join('')+'</div>'+
+    '<div class="filters" style="margin-top:16px">'+[['stopped','Stopped '+c.stopped],['zero','Zero all month '+c.zero],['nw','Not working '+nwN],['vacant','Vacant '+w.vacantFlats],['niu','Not in use '+c.niu],['ok','Working '+c.ok]].map(function(x){ return '<button class="chip'+(cat===x[0]?' on':'')+'" onclick="S.wmCat=\''+x[0]+'\';renderWm()">'+x[1]+'</button>'; }).join('')+'</div>'+
     '<div class="filters" style="margin-top:-4px">'+blocks.map(function(b){ return '<button class="chip'+(blk===b?' on':'')+'" onclick="S.wmBlk=\''+b+'\';renderWm()">'+b+'</button>'; }).join('')+'</div>'+
     (hints[cat]?'<div class="rsub" style="margin:0 4px 10px">'+hints[cat]+'</div>':'')+body+
-    ((cat==='stopped'||cat==='zero')&&list.length?'<button class="btn2 pri" style="width:100%;margin-top:12px" onclick="wmShare()">Share this list (WhatsApp)</button>':'');
+    ((cat==='stopped'||cat==='zero'||cat==='nw')&&list.length?'<button class="btn2 pri" style="width:100%;margin-top:12px" onclick="wmShare()">Share this list (WhatsApp)</button>':'')+
+    ((cat==='stopped'||cat==='zero')&&list.length?'<button class="btn2 danger" style="width:100%;margin-top:10px" onclick="wmMarkMany(S.wmList)">Mark all '+list.length+' shown as not working</button>':'');
 }
-function wmWhy(m){ return m.status==='stopped'||m.status==='vacant' ? (m.since?'0 since '+wmDay(m.since)+' ('+m.days+' days)':'0 for '+m.days+' days') : m.status==='zero' ? '0 all month' : m.status==='niu' ? 'marked not in use' : 'working'; }
-function wmShareText(title,items){ return 'Sethna Power Tower — Wateron meters\n'+title+'\n\n'+items.map(function(x){ return '• '+x.f.apt+' · '+wmLoc(x.m.loc)+' · meter '+x.m.no+' · '+wmWhy(x.m); }).join('\n')+'\n\nTotal: '+items.length; }
+function wmWhy(m){ if(m.status==='nw'){ var n=m.nw||{}; return 'not working · reported '+(n.on?wmDay(n.on):'')+(m.since?' · 0 since '+wmDay(m.since):'')+(m.back?' · <b style="color:var(--ok)">reading again?</b>':''); }
+  return m.status==='stopped'||m.status==='vacant' ? (m.since?'0 since '+wmDay(m.since)+' ('+m.days+' days)':'0 for '+m.days+' days') : m.status==='zero' ? '0 all month' : m.status==='niu' ? 'marked not in use' : 'working'; }
+function wmTxt(m){ return String(wmWhy(m)).replace(/<[^>]+>/g,''); }
+function wmShareText(title,items){ return 'Sethna Power Tower — Wateron meters\n'+title+'\n\n'+items.map(function(x){ return '• '+x.f.apt+' · '+wmLoc(x.m.loc)+' · meter '+x.m.no+' · '+wmTxt(x.m); }).join('\n')+'\n\nTotal: '+items.length; }
 function wmShare(){ var cat=S.wmCat||'stopped', blk=S.wmBlk||'All', items=wmAll().filter(function(x){ return x.m.status===cat && (blk==='All'||x.f.block===blk); });
-  shareSheet('Share list', wmShareText((cat==='stopped'?'Meters showing 0 (stopped)':'Meters at 0 all month')+(blk!=='All'?' · '+blk+' block':'')+' · '+S.wm.meta.label, items)); }
+  shareSheet('Share list', wmShareText((cat==='stopped'?'Meters showing 0 (stopped)':cat==='nw'?'Meters still not working (reported earlier)':'Meters at 0 all month')+(blk!=='All'?' · '+blk+' block':'')+' · '+S.wm.meta.label, items)); }
 function renderWmCluster(){ var k=S.wm.clusters[S.wmClu]; if(!k) return wmGo('home');
   var items=wmAll().filter(function(x){ return k.meters.indexOf(x.m.no)>=0 && x.f.block===k.block; });
   var title=(k.block==='Club'?'Club':k.block+' block')+' · '+k.n+' meters stopped '+wmRange(k.from,k.to);
-  S.wmShareNow=wmShareText(title+' — please check the gateway',items);
+  S.wmShareNow=wmShareText(title+' — please check the gateway',items); S.wmList=items;
+  var also=function(x){ var o=x.f.meters.filter(function(m){ return m.no!==x.m.no && (m.status==='stopped'||m.status==='zero'||m.status==='nw') && k.meters.indexOf(m.no)<0; });
+    return o.map(function(m){ return '<div class="rsub" style="color:var(--bad)">Also: '+esc(wmLoc(m.loc))+' · '+wmWhy(m)+'</div>'; }).join(''); };
   $('view').innerHTML=crumbBtn('Flat water meters',"wmGo('home')")+'<div class="card" style="border:0;background:var(--bad-soft);border-left:4px solid var(--bad)"><b style="color:var(--bad);font-size:17px">'+esc(title)+'</b><div class="rsub">Likely gateway / network issue. Ask Wateron to check the '+(k.block==='Club'?'club':k.block+' block')+' gateway.</div></div>'+
     '<div class="rsub" style="margin:12px 4px 6px">'+items.length+' meters in '+items.map(function(x){return x.f.apt}).filter(function(a,i,arr){return arr.indexOf(a)===i}).length+' flats · tap a flat to see all its meters</div><div class="list">'+
-    items.map(function(x){ return '<div class="row" onclick="wmGo(\'flat\',\''+jsq(x.f.apt)+'\')" style="cursor:pointer"><div class="rmain"><div class="rname">'+esc(x.f.apt)+' · '+esc(wmLoc(x.m.loc))+'</div><div class="rsub">Meter '+esc(x.m.no)+' · '+wmWhy(x.m)+'</div></div><span class="chev">›</span></div>'; }).join('')+'</div>'+
-    '<button class="btn2 pri" style="width:100%;margin-top:12px" onclick="shareSheet(\'Share with Wateron\',S.wmShareNow)">Share this list with Wateron (WhatsApp)</button>';
+    items.map(function(x){ return '<div class="row" onclick="wmGo(\'flat\',\''+jsq(x.f.apt)+'\')" style="cursor:pointer"><div class="rmain"><div class="rname">'+esc(x.f.apt)+' · '+esc(wmLoc(x.m.loc))+'</div><div class="rsub">Meter '+esc(x.m.no)+' · '+wmWhy(x.m)+'</div>'+also(x)+'</div><span class="chev">›</span></div>'; }).join('')+'</div>'+
+    '<button class="btn2 pri" style="width:100%;margin-top:12px" onclick="shareSheet(\'Share with Wateron\',S.wmShareNow)">Share this list with Wateron (WhatsApp)</button>'+
+    (items.length?'<button class="btn2 danger" style="width:100%;margin-top:10px" onclick="wmMarkMany(S.wmList)">Mark all '+items.length+' not working</button>':'');
 }
+function wmGraph(m,k,from,iso){ var d=m.d.slice(from), n=d.length, w=300/Math.max(n,1);
+  var nz=d.filter(function(v){return v>0}).sort(function(a,b){return a-b}), mx=Math.max.apply(null,d.concat([1])), cap=mx, high=[];
+  if(nz.length>=4){ var p=nz[Math.floor(0.75*(nz.length-1))], lim=Math.max(8*p,p+50), rest=nz.filter(function(v){return v<=lim});
+    if(rest.length && rest.length<nz.length){ cap=rest[rest.length-1]*1.15; d.forEach(function(v,i){ if(v>cap) high.push(i); }); } }
+  S.wmG[k]={d:d,iso:iso.slice(from)};
+  var bars=d.map(function(v,i){ var x=(i*w+1).toFixed(1), bw=Math.max(1.5,w-2).toFixed(1), h=v?Math.max(2,36*Math.min(v,cap)/cap):1.5;
+    return '<rect id="wb_'+k+'_'+i+'" x="'+x+'" y="'+(50-h).toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="1.5" fill="'+(v?'var(--info)':'var(--bad)')+'"></rect>'+
+      (v>cap?'<text x="'+(i*w+w/2).toFixed(1)+'" y="11" font-size="8" text-anchor="middle" fill="var(--warn)">▲</text>':'')+
+      '<rect x="'+(i*w).toFixed(1)+'" y="0" width="'+w.toFixed(2)+'" height="52" fill="transparent" style="cursor:pointer" onclick="wmTap('+k+','+i+')"><title>'+wmDay(iso[from+i])+': '+wmL(v)+' L</title></rect>'; }).join('');
+  return '<svg class="wmg" width="100%" viewBox="0 0 300 52" preserveAspectRatio="none" style="margin-top:6px;display:block">'+bars+'</svg>'+
+    '<div class="rsub" style="display:flex;justify-content:space-between"><span>'+wmDay(iso[from])+'</span><span>'+wmDay(iso[iso.length-1])+'</span></div>'+
+    '<div id="wr_'+k+'" class="pill neutral" style="display:inline-block;margin-top:6px;font-weight:500">👆 Tap a bar to see the litres</div>'+
+    (high.length?'<div class="rsub" style="color:var(--warn);margin-top:6px">▲ Very high: '+high.slice(0,3).map(function(i){ return wmDay(iso[from+i])+' · '+wmL(d[i])+' L'; }).join(', ')+' (bar cut so the normal days show)</div>':''); }
+function wmTap(k,i){ var g=S.wmG[k]; if(!g) return; if(g.sel!=null){ var o=$('wb_'+k+'_'+g.sel); if(o) o.setAttribute('fill',g.d[g.sel]?'var(--info)':'var(--bad)'); }
+  g.sel=i; var b=$('wb_'+k+'_'+i); if(b) b.setAttribute('fill','var(--gold)'); var v=g.d[i], r=$('wr_'+k);
+  if(r){ r.className='pill '+(v?'gold':'bad'); r.innerHTML=esc(wmDay(g.iso[i]))+' · <b>'+wmL(v)+' L</b>'+(v?'':' (no reading)'); } }
 function renderWmFlat(){ var f=(S.wm.flats||[]).filter(function(x){return x.apt===S.wmFlat})[0]; if(!f) return wmGo('home');
-  var iso=S.wm.meta.isoAll||[], from=Math.max(0,iso.length-31);
+  var iso=S.wm.meta.isoAll||[], from=Math.max(0,iso.length-31); S.wmG={};
   $('view').innerHTML=crumbBtn('Flat water meters',"wmGo('home')")+'<div class="card"><div class="tname" style="font-size:19px">'+esc(f.apt)+'</div><div class="rsub">'+esc(f.owner||'')+' · '+f.meters.length+' meter'+(f.meters.length>1?'s':'')+(f.vacant?' · <b>looks vacant</b>':'')+'</div>'+
-    f.meters.map(function(m){ var d=m.d.slice(from), mx=Math.max.apply(null,d.concat([1])), w=300/Math.max(d.length,1), st=WM_ST[m.status];
+    f.meters.map(function(m,k){ var st=WM_ST[m.status]||['',''], nw=m.nw||{}, a='\''+jsq(m.no)+'\',\''+jsq(f.apt)+'\',\''+jsq(m.loc)+'\'';
       return '<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(wmLoc(m.loc))+'</b><span class="pill '+st[1]+'">'+st[0]+'</span></div>'+
-        '<div class="rsub">Meter '+esc(m.no)+' · '+wmWhy(m)+' · '+fmtN(m.total)+' L this period</div>'+
-        '<svg width="100%" viewBox="0 0 300 40" style="margin-top:6px">'+d.map(function(v,i){ var hgt=v?Math.max(2,34*v/mx):1.5; return '<rect x="'+(i*w+1).toFixed(1)+'" y="'+(38-hgt).toFixed(1)+'" width="'+Math.max(1.5,w-2).toFixed(1)+'" height="'+hgt.toFixed(1)+'" rx="1.5" fill="'+(v?'var(--info)':'var(--bad)')+'"><title>'+wmDay(iso[from+i])+': '+v+' L</title></rect>'; }).join('')+'</svg>'+
-        '<div class="rsub" style="display:flex;justify-content:space-between"><span>'+wmDay(iso[from])+'</span><span>'+wmDay(iso[iso.length-1])+'</span></div>'+
-        '<button class="chip" style="margin-top:8px;font-size:12px" onclick="wmNiu(\''+jsq(m.no)+'\','+(m.status!=='niu')+',\''+jsq(f.apt)+'\',\''+jsq(m.loc)+'\')">'+(m.status==='niu'?'Back in use':'Mark not in use')+'</button></div>'; }).join('')+'</div>';
+        '<div class="rsub">Meter '+esc(m.no)+' · '+(m.status==='nw'?(m.since?'0 since '+wmDay(m.since)+' · ':''):wmWhy(m)+' · ')+wmL(m.total)+' L this period</div>'+
+        (m.status==='nw'?'<div class="rsub" style="margin-top:4px">Marked '+(nw.on?wmDay(nw.on):'')+(nw.by?' by '+esc(nw.by):'')+' · '+esc(nw.prob||'No reading')+(nw.note?'<br>“'+esc(nw.note)+'”':'')+'</div>'+
+          (m.back?'<div class="rsub" style="color:var(--ok);font-weight:600;margin-top:4px">This upload shows it reading again — fixed?</div>':''):'')+
+        wmGraph(m,k,from,iso)+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+
+        (m.status==='nw'?'<button class="chip" style="font-size:12px" onclick="wmFixed('+a+')">✓ Fixed — working again</button>':
+          (m.status!=='niu'?'<button class="chip" style="font-size:12px;color:var(--bad)" onclick="wmMarkSheet('+k+')">⚠ Mark not working</button>':'')+
+          '<button class="chip" style="font-size:12px" onclick="wmNiu(\''+jsq(m.no)+'\','+(m.status!=='niu')+',\''+jsq(f.apt)+'\',\''+jsq(m.loc)+'\')">'+(m.status==='niu'?'Back in use':'Mark not in use')+'</button>')+
+        '</div></div>'; }).join('')+'</div>';
 }
 function wmNiu(no,on,apt,loc){ if(on&&!confirm('Mark meter '+no+' ('+apt+' · '+wmLoc(loc)+') as not in use? It will stop showing as faulty.')) return;
   call('wmSetNotInUse',[S.pin,S.apin,no,on,apt,loc], function(r){ S.wm=r; toast(r.msg); renderWm(); }); }
 function wmTh(n){ if(S.wm.meta.th===n) return; call('wmSetThreshold',[S.pin,S.apin,n], function(r){ S.wm=r; toast(r.msg); renderWm(); }); }
+/* --- not working (No reading) --- */
+function wmMarkSheet(k){ var f=(S.wm.flats||[]).filter(function(x){return x.apt===S.wmFlat})[0]; if(!f) return; var m=f.meters[k]; if(!m) return;
+  var others=f.meters.filter(function(x){ return x.no!==m.no && (x.status==='stopped'||x.status==='zero'||x.status==='vacant'); });
+  S.wmMk={f:f,m:m,sel:{}}; others.forEach(function(x){ S.wmMk.sel[x.no]=true; });
+  openSheet('<div class="tname" style="font-size:19px">Mark meter not working</div><div class="rsub">'+esc(f.apt)+' · '+esc(wmLoc(m.loc))+' · Meter '+esc(m.no)+'</div>'+
+    '<div class="field"><div class="label">Problem</div><span class="pill bad">No reading</span></div>'+
+    '<div class="field"><div class="label">Note (optional)</div><input class="inp" id="wmn_note" maxlength="120" placeholder="e.g. complaint no. given to Wateron"></div>'+
+    (others.length?'<div class="field"><div class="label">Same flat, also at 0 — mark these too?</div>'+others.map(function(x){ return '<button class="req" style="width:100%;text-align:left" onclick="wmMkT(\''+jsq(x.no)+'\',this)"><span class="cbox on">'+svg('check',2.4)+'</span><span class="rmain"><span class="rname" style="display:block">'+esc(wmLoc(x.loc))+'</span><span class="rsub">Meter '+esc(x.no)+' · '+wmWhy(x)+'</span></span></button>'; }).join('')+'</div>':'')+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="wmnSave" onclick="wmMarkSave()">Save</button></div>', true); }
+function wmMkT(no,el){ var s=S.wmMk.sel; s[no]=!s[no]; var b=el.querySelector('.cbox'); if(b) b.classList.toggle('on',s[no]); }
+function wmMarkSave(){ var k=S.wmMk, f=k.f, list=[{no:k.m.no,flat:f.apt,loc:k.m.loc}];
+  f.meters.forEach(function(x){ if(k.sel[x.no]) list.push({no:x.no,flat:f.apt,loc:x.loc}); });
+  btnBusy('wmnSave'); call('wmSetNotWorking',[S.pin,S.apin,list,true,$('wmn_note').value], function(r){ closeSheet(); S.wm=r; toast(r.msg); renderWm(); }, failBtn('wmnSave','Save')); }
+function wmFixed(no,apt,loc){ if(!confirm('Meter '+no+' ('+apt+' · '+wmLoc(loc)+') is fixed and working again?')) return;
+  call('wmSetNotWorking',[S.pin,S.apin,[{no:no,flat:apt,loc:loc}],false,''], function(r){ S.wm=r; toast(r.msg); renderWm(); }); }
+function wmMarkMany(items){ items=(items||[]).filter(function(x){ return x.m.status!=='nw' && x.m.status!=='niu'; }); if(!items.length) return toast('Nothing to mark');
+  if(!confirm('Mark all '+items.length+' meters as not working (No reading)?\n\nThey move to the "Not working" list until you tap Fixed on each one.')) return;
+  call('wmSetNotWorking',[S.pin,S.apin,items.map(function(x){ return {no:x.m.no,flat:x.f.apt,loc:x.m.loc}; }),true,''], function(r){ S.wm=r; toast(r.msg); renderWm(); }); }
+/* --- one combined report for WhatsApp --- */
+function wmReport(){ S.wmRep=S.wmRep||{s:true,p:true,z:false}; var o=S.wmRep, t=wmReportText(); S.shareText=t;
+  var ch=function(k,l,n){ return '<button class="chip'+(o[k]?' on':'')+'" onclick="S.wmRep.'+k+'=!S.wmRep.'+k+';wmReport()">'+(o[k]?'✓ ':'')+l+' ('+n+')</button>'; }, c=S.wm.counts;
+  openSheet('<div class="tname" style="font-size:19px">Share full report</div><div class="rsub">All blocks in one message. Pick what to include:</div>'+
+    '<div class="seg" style="margin-top:12px">'+ch('s','New stopped',c.stopped)+ch('p','Still not working',c.nw||0)+ch('z','Zero all month',c.zero)+'</div>'+
+    '<div class="msgbox">'+esc(t)+'</div>'+(t.length>5000?'<div class="hint">Long message — if WhatsApp does not open with it, tap Copy and paste it in the chat.</div>':'')+
+    '<div class="btns"><button class="btn2" onclick="copyShare()">Copy</button><a class="btn2 pri" style="display:grid;place-items:center;text-decoration:none" target="_blank" href="'+waLink(t)+'">Open WhatsApp</a>'+
+    '<button class="btn2 full" onclick="closeSheet()">Close</button></div>', true); }
+function wmReportText(){ var w=S.wm, o=S.wmRep||{s:true,p:true,z:false}, all=wmAll(), B=['A','B','C','D','E','Club'], out=['Sethna Power Tower — Wateron meters', w.meta.label+' ('+wmRange(w.meta.from,w.meta.to)+')'], tot=[];
+  var bname=function(b){ return b==='Club'?'Club house':b+' block'; };
+  var sect=function(head,st,line,withClusters){ var items=all.filter(function(x){ return x.m.status===st; }); if(!items.length) return 0;
+    out.push('',head+' ('+items.length+')');
+    B.forEach(function(b){ var g=wmGroup(items.filter(function(x){ return x.f.block===b; })); if(!g.length) return;
+      out.push('', '*'+bname(b)+'*');
+      if(withClusters) w.clusters.forEach(function(k){ if(k.block===b) out.push('⚠ '+k.n+' meters stopped '+wmRange(k.from,k.to)+' — please check the gateway'); });
+      g.forEach(function(x){ out.push('• '+x.f.apt+' · '+x.ms.map(line).join('; ')); }); });
+    return items.length; };
+  if(o.s){ var n1=sect('🆕 NEW — stopped, please check','stopped',function(m){ return wmLoc(m.loc)+' ('+m.no+') 0 since '+wmDay(m.since); },true); if(n1) tot.push(n1+' new'); }
+  if(o.p){ var n2=sect('⏳ STILL NOT WORKING — reported earlier','nw',function(m){ return wmLoc(m.loc)+' ('+m.no+') reported '+wmDay((m.nw||{}).on); },false); if(n2) tot.push(n2+' pending'); }
+  if(o.z){ var n3=sect('⭕ ZERO ALL MONTH','zero',function(m){ return wmLoc(m.loc)+' ('+m.no+')'; },false); if(n3) tot.push(n3+' zero all month'); }
+  out.push('', tot.length?'Total: '+tot.join(' · '):'Nothing to report ✓');
+  return out.join('\n'); }
+
+/* ============================================================ PAYMENT VOUCHERS (admin) — fill, print 2 per A4. Nothing is saved; only the next B-/C- numbers are kept. */
+var VCH_LOGO='data:image/jpeg;base64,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';
+var VCH_SIGS=[['fm','Facilities Manager'],['tr','Treasurer'],['pr','President'],['se','Secretary']];
+function vcFont(){ if(S.vcFont) return; S.vcFont=1; var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap'; document.head.appendChild(l); }
+function vcMoney(n){ return (Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function vcNum(s){ var n=parseFloat(String(s==null?'':s).replace(/[^\d.]/g,'')); return isNaN(n)?0:Math.round(n*100)/100; }
+function vcDmy(iso){ return iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso)?iso.slice(8,10)+'-'+iso.slice(5,7)+'-'+iso.slice(0,4):''; }
+function vcWords(n){ n=Math.round((Number(n)||0)*100)/100; if(!(n>0)) return '';
+  var O=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'], T=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  var two=function(x){ return x<20?O[x]:T[Math.floor(x/10)]+(x%10?'-'+O[x%10]:''); };
+  var three=function(x){ var h=Math.floor(x/100), r=x%100; return (h?O[h]+' Hundred'+(r?' ':''):'')+(r?two(r):''); };
+  var w=function(x){ var p=[], cr=Math.floor(x/1e7); x%=1e7; var la=Math.floor(x/1e5); x%=1e5; var th=Math.floor(x/1e3); x%=1e3;
+    if(cr) p.push(w(cr)+' Crore'); if(la) p.push(two(la)+' Lakh'); if(th) p.push(two(th)+' Thousand'); if(x) p.push(three(x)); return p.join(' '); };
+  var r=Math.floor(n), ps=Math.round((n-r)*100);
+  return 'Rupees '+(r?w(r):'Zero')+(ps?' and '+two(ps)+' Paise':'')+' Only.'; }
+function vcSigsDefault(){ return {fm:true,tr:true,pr:false,se:false}; }   // every new voucher starts with Facilities Manager + Treasurer
+function vcBlank(kind,no){ return {kind:kind,no:no,date:S.data.todayIso,lines:[{h:'',d:'',a:''}],chq:'',chqDate:'',bank:'',bill:'',to:'',acc:'',accEd:false,words:'',wordsEd:false,sig:vcSigsDefault()}; }
+function vcNextNo(kind){ var n=(S.vch&&S.vch.next&&S.vch.next[kind])||1; (S.vq||[]).forEach(function(v){ if(v.kind===kind && v.no>=n) n=v.no+1; }); return n; }
+function renderVch(){
+  vcFont();
+  if(!S.vch){ $('view').innerHTML=crumbBtn('Admin',"S.av='home';renderAdmin()")+'<div class="card loading"><div class="spin"></div>Loading…</div>';
+    if(!S.adm) call('getAdmin',[S.pin,S.apin], function(r){ S.adm=admClean(r); vcVendors(); }, function(){});
+    return call('vchGet',[S.pin,S.apin], function(r){ S.vch=r; S.vq=S.vq||[]; renderVch(); }); }
+  S.vq=S.vq||[];
+  if(!S.vc) S.vc=vcBlank(S.vq.length?S.vq[0].kind:'B', vcNextNo(S.vq.length?S.vq[0].kind:'B'));
+  var v=S.vc, B=v.kind==='B', col=B?'#1D2F9E':'#2E7D52', q=S.vq, nx=S.vch.next;
+  var inp=function(id,val,ph,ex){ return '<input class="inp" id="'+id+'" value="'+esc(val)+'" placeholder="'+esc(ph||'')+'" '+(ex||'')+' oninput="vcRead()">'; };
+  var lines=v.lines.map(function(l,i){ return '<div class="card" style="box-shadow:none;margin-top:10px;padding:12px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><div class="label" style="margin:0">Line '+(i+1)+'</div>'+(v.lines.length>1?'<button class="more" style="margin:0;color:var(--bad)" onclick="vcDelLine('+i+')">Remove</button>':'')+'</div>'+
+      '<div class="label" style="margin-top:10px">Head of Account</div>'+inp('vc_h'+i,l.h,'e.g. STP Maint','maxlength="40"')+
+      '<div class="label" style="margin-top:10px">Description of Payment</div><textarea class="inp" id="vc_d'+i+'" maxlength="110" style="min-height:58px" placeholder="e.g. Charges towards maintaining the STP for the Month Nov-2026" oninput="vcRead()">'+esc(l.d)+'</textarea>'+
+      '<div class="label" style="margin-top:10px">Amount (₹)</div>'+inp('vc_a'+i,l.a,'0.00','inputmode="decimal" maxlength="14"')+'</div>'; }).join('');
+  var tot=vcTotal(v);
+  $('view').innerHTML=crumbBtn('Admin',"S.av='home';renderAdmin()")+
+    (S.vcDone?'<div class="card" style="margin-bottom:12px;border-left:4px solid var(--ok)"><b style="color:var(--ok)">Sent to print: '+esc(S.vcDone)+'</b><div class="rsub">The form is ready for the next voucher ('+S.vc.kind+'-'+esc(S.vc.no)+'). Did not print? Tap Print again.</div><div class="btns" style="margin-top:10px"><button class="btn2" onclick="vcPrint(true)">Print again</button><button class="btn2 pri" onclick="S.vcDone=\'\';renderVch()">OK</button></div></div>':'')+
+    '<div class="card"><div class="tname" style="font-size:19px">Payment voucher</div><div class="rsub">Fill and print — 2 vouchers on one A4, cut in the middle. Nothing is saved in the app.</div>'+
+    '<div class="label" style="margin-top:14px">Voucher type</div><div class="seg2" style="margin:0"><button class="'+(B?'on':'')+'" style="'+(B?'background:#1D2F9E;color:#fff':'')+'" onclick="vcKind(\'B\')">Bank</button><button class="'+(!B?'on':'')+'" style="'+(!B?'background:#2E7D52;color:#fff':'')+'" onclick="vcKind(\'C\')">Cash</button></div>'+
+    '<div class="two" style="margin-top:14px"><div><div class="label">Voucher No.</div><div style="display:flex;align-items:center;gap:6px"><b style="font-size:16px;color:'+col+'">'+v.kind+'-</b>'+inp('vc_no',v.no,'','inputmode="numeric" maxlength="7"')+'</div></div>'+
+      '<div><div class="label">Date</div><input type="date" class="inp" id="vc_date" value="'+esc(v.date)+'" onchange="vcRead()"></div></div>'+
+    '<div class="label" style="margin-top:14px">Paid To</div>'+inp('vc_to',v.to,'Vendor or person','maxlength="60" list="vcVen"')+'<datalist id="vcVen"></datalist>'+
+    lines+(v.lines.length<3?'<button class="more" onclick="vcAddLine()">＋ Add another line (up to 3)</button>':'')+
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:12px 14px;border-radius:14px;background:'+(B?'#EEF0FA':'#E8F4EC')+';color:#14232A"><span style="font-weight:600">Total</span><b id="vc_tot" style="font:600 22px var(--serif);color:'+col+'">₹ '+vcMoney(tot)+'</b></div>'+
+    '<div class="label" style="margin-top:14px">Amount in words <span class="rsub" style="text-transform:none;letter-spacing:0">(fills by itself — you can change it)</span></div>'+inp('vc_words',v.wordsEd?v.words:vcWords(tot),'','maxlength="160"')+
+    '<div class="label" style="margin-top:14px">On Account of <span class="rsub" style="text-transform:none;letter-spacing:0">(same as head — you can change it)</span></div>'+inp('vc_acc',v.accEd?v.acc:vcAccAuto(v),'','maxlength="70"')+
+    (B?'<div class="label" style="margin-top:14px">Cheque / UTR No. · Cheque date · Bank <span class="rsub" style="text-transform:none;letter-spacing:0">(leave blank to write by hand)</span></div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+inp('vc_chq',v.chq,'Cheque / UTR No.','maxlength="30"')+'<input type="date" class="inp" id="vc_chqDate" value="'+esc(v.chqDate)+'" onchange="vcRead()"></div>'+
+      '<div style="margin-top:8px">'+inp('vc_bank',v.bank,'Bank','maxlength="40"')+'</div>':'')+
+    '<div class="label" style="margin-top:14px">Bill / Invoice No. &amp; date <span class="rsub" style="text-transform:none;letter-spacing:0">(optional)</span></div>'+inp('vc_bill',v.bill,'e.g. INV-2231 · 28-11-2026','maxlength="50"')+
+    '<div class="label" style="margin-top:16px">Signatures on this voucher</div><div class="rsub" style="margin:-4px 2px 6px">Prepared By and Received By are always there.</div>'+
+    VCH_SIGS.map(function(x){ return '<button class="req" style="width:100%;text-align:left" onclick="vcSig(\''+x[0]+'\')"><span class="cbox'+(v.sig[x[0]]?' on':'')+'">'+svg('check',2.4)+'</span><span class="rname">'+x[1]+'</span></button>'; }).join('')+
+    '</div>'+
+    (q.length?'<div class="h2">On this print · '+(q[0].kind==='B'?'Bank':'Cash')+' only</div><div class="list">'+q.map(function(x,i){ return '<div class="row"><div class="rmain"><div class="rname">'+x.kind+'-'+x.no+' · ₹ '+vcMoney(vcTotal(x))+'</div><div class="rsub">'+esc(x.to)+' · '+esc(vcDmy(x.date))+'</div></div><button class="chip" style="font-size:12px" onclick="vcEditQ('+i+')">Edit</button><button class="chip" style="font-size:12px;color:var(--bad)" onclick="vcDelQ('+i+')">Remove</button></div>'; }).join('')+'</div>':'')+
+    '<button class="btn2" style="width:100%;margin-top:14px;height:52px;border:1.5px solid var(--brand-2);background:transparent;font-weight:600" onclick="vcAdd()">＋ Add to print &amp; fill next</button>'+
+    '<button class="save" id="vcPrintBtn" onclick="vcPrint()">🖨 Print / Save PDF</button>'+
+    '<div class="hint" style="text-align:center">'+vcPrintHint()+'</div>'+
+    '<div class="lock">Next numbers: Bank B-'+nx.B+' · Cash C-'+nx.C+' <button class="more" style="margin:0 0 0 6px" onclick="vcSetNext()">Change</button></div>';
+  vcVendors();
+}
+function vcPrintHint(){ var n=S.vq.length+(vcFilled(S.vc)?1:0); if(!n) return 'Fill the voucher, then Print. On a PC it goes to your printer; choose “Save as PDF” to keep a file.';
+  return n+' voucher'+(n>1?'s':'')+' · '+Math.ceil(n/2)+' A4 page'+(n>2?'s':'')+' · on a PC it goes to your printer; choose “Save as PDF” to keep a file'; }
+function vcVendors(){ var dl=$('vcVen'); if(!dl||!S.adm) return; var seen={}, names=[];
+  (S.adm.vendors||[]).forEach(function(v){ if(v.name&&!seen[v.name]){ seen[v.name]=1; names.push(v.name); } });
+  (S.adm.payments||[]).forEach(function(p){ if(p.vendor&&!seen[p.vendor]){ seen[p.vendor]=1; names.push(p.vendor); } });
+  dl.innerHTML=names.map(function(n){ return '<option value="'+esc(n)+'">'; }).join(''); }
+function vcTotal(v){ return Math.round(v.lines.reduce(function(s,l){ return s+vcNum(l.a); },0)*100)/100; }
+function vcAccAuto(v){ return v.lines.map(function(l){ return l.h.trim(); }).filter(function(h,i,a){ return h && a.indexOf(h)===i; }).join(' & '); }
+function vcFilled(v){ return !!(v && (vcTotal(v)>0 || v.to.trim() || v.lines.some(function(l){ return l.h.trim()||l.d.trim(); }))); }
+function vcRead(){ var v=S.vc; if(!v||!$('vc_no')) return; var g=function(id){ var e=$(id); return e?e.value:''; };
+  v.no=parseInt(g('vc_no').replace(/\D/g,''),10)||''; v.date=g('vc_date')||v.date; v.to=g('vc_to');
+  v.lines.forEach(function(l,i){ l.h=g('vc_h'+i); l.d=g('vc_d'+i); l.a=g('vc_a'+i); });
+  if(v.kind==='B'){ v.chq=g('vc_chq'); v.chqDate=g('vc_chqDate'); v.bank=g('vc_bank'); }
+  v.bill=g('vc_bill');
+  var tot=vcTotal(v), autoW=vcWords(tot), autoA=vcAccAuto(v), we=$('vc_words'), ae=$('vc_acc');
+  if(we){ if(document.activeElement===we){ v.words=we.value; v.wordsEd=we.value!==autoW; } else if(!v.wordsEd){ we.value=autoW; v.words=autoW; } else v.words=we.value; }
+  if(ae){ if(document.activeElement===ae){ v.acc=ae.value; v.accEd=ae.value!==autoA; } else if(!v.accEd){ ae.value=autoA; v.acc=autoA; } else v.acc=ae.value; }
+  var t=$('vc_tot'); if(t) t.textContent='₹ '+vcMoney(tot);
+}
+function vcKind(k){ vcRead(); if(S.vc.kind===k) return;
+  if(S.vq.length && S.vq[0].kind!==k){ if(!confirm('The print list has '+S.vq.length+' '+(S.vq[0].kind==='B'?'Bank':'Cash')+' voucher'+(S.vq.length>1?'s':'')+'. Bank and Cash are never on one page.\n\nClear that list and start '+(k==='B'?'Bank':'Cash')+'?')) return renderVch(); S.vq=[]; S.vcDone=''; }
+  S.vc.kind=k; S.vc.no=vcNextNo(k); if(k==='C'){ S.vc.chq=''; S.vc.chqDate=''; S.vc.bank=''; } renderVch(); }
+function vcAddLine(){ vcRead(); if(S.vc.lines.length<3) S.vc.lines.push({h:'',d:'',a:''}); renderVch(); }
+function vcDelLine(i){ vcRead(); S.vc.lines.splice(i,1); renderVch(); }
+function vcSig(k){ vcRead(); S.vc.sig[k]=!S.vc.sig[k]; renderVch(); }
+function vcCheck(v){ if(!(v.no>0)) return 'Type the voucher number';
+  if(!v.to.trim()) return 'Type who it is paid to';
+  if(!(vcTotal(v)>0)) return 'Type the amount';
+  for(var i=0;i<v.lines.length;i++){ var l=v.lines[i]; if((l.h.trim()||l.d.trim())&&!(vcNum(l.a)>0)) return 'Line '+(i+1)+': type the amount'; if(vcNum(l.a)>0&&!l.h.trim()) return 'Line '+(i+1)+': type the Head of Account'; }
+  if(S.vq.some(function(x){ return x!==v && x.kind===v.kind && x.no===v.no; })) return v.kind+'-'+v.no+' is already on this print';
+  return ''; }
+function vcClean(v){ var c=JSON.parse(JSON.stringify(v)); c.lines=c.lines.filter(function(l){ return l.h.trim()||l.d.trim()||vcNum(l.a)>0; }); if(!c.words) c.words=vcWords(vcTotal(c)); if(!c.acc) c.acc=vcAccAuto(c); return c; }
+function vcAdd(){ vcRead(); var v=S.vc, e=vcCheck(v); if(e) return toast(e);
+  S.vq.push(vcClean(v)); S.vq.sort(function(a,b){ return a.no-b.no; }); S.vcDone='';
+  var k=v.kind; S.vc=vcBlank(k,vcNextNo(k)); toast(k+'-'+S.vq[S.vq.length-1].no+' added · fill the next one'); renderVch(); window.scrollTo(0,0); }
+function vcEditQ(i){ vcRead(); if(vcFilled(S.vc) && !confirm('Put the voucher you are filling aside? It will be cleared.')) return; S.vc=S.vq.splice(i,1)[0]; S.vc.accEd=true; S.vc.wordsEd=true; S.vc.lines=S.vc.lines.length?S.vc.lines:[{h:'',d:'',a:''}]; S.vcDone=''; renderVch(); window.scrollTo(0,0); }
+function vcDelQ(i){ if(!confirm('Remove '+S.vq[i].kind+'-'+S.vq[i].no+' from this print?')) return; vcRead(); S.vq.splice(i,1); S.vcDone=''; renderVch(); }
+function vcSetNext(){ var nx=S.vch.next, b=prompt('Next BANK voucher number (B-…):',nx.B); if(b===null) return; var c=prompt('Next CASH voucher number (C-…):',nx.C); if(c===null) return;
+  b=parseInt(String(b).replace(/\D/g,''),10); c=parseInt(String(c).replace(/\D/g,''),10); if(!(b>0)||!(c>0)) return toast('Type numbers only');
+  call('vchSetNext',[S.pin,S.apin,'B',b], function(){ call('vchSetNext',[S.pin,S.apin,'C',c], function(r){ S.vch.next=r.next; toast('Next: B-'+r.next.B+' · C-'+r.next.C);
+    if(!S.vq.length && !vcFilled(S.vc)) S.vc.no=vcNextNo(S.vc.kind); renderVch(); }); }); }
+function vcPrint(again){ vcRead(); var list=S.vq.slice();
+  if(again){ list=(S.vcLast||[]).slice(); }
+  else { if(vcFilled(S.vc)){ var e=vcCheck(S.vc); if(e) return toast(e); list.push(vcClean(S.vc)); } }
+  if(!list.length) return toast(S.vcLast&&S.vcLast.length?'Fill the next voucher, or tap Print again':'Fill the voucher first');
+  list.sort(function(a,b){ return a.no-b.no; });
+  var k=list[0].kind, mx=Math.max.apply(null,list.map(function(v){return v.no;}));
+  if(!again){ if(mx+1>S.vch.next[k]) S.vch.next[k]=mx+1;
+    call('vchUsed',[S.pin,S.apin,k,mx], function(r){ S.vch.next=r.next; }, function(){});
+    S.vq=[]; S.vcLast=list.slice(); S.vcDone=list.map(function(v){ return v.kind+'-'+v.no; }).join(', ');
+    S.vc=vcBlank(k,vcNextNo(k)); }
+  var el=$('vchPrint'); if(el) el.remove(); el=document.createElement('div'); el.id='vchPrint';
+  var pages=''; for(var i=0;i<list.length;i+=2) pages+='<div class="vp-page"><div class="vp-half">'+vcHtml(list[i])+'</div><div class="vp-cut"><span>✂ cut here</span></div><i class="vp-tk" style="left:0"></i><i class="vp-tk" style="right:0"></i><div class="vp-half vp-h2">'+(list[i+1]?vcHtml(list[i+1]):'')+'</div></div>';
+  el.innerHTML=pages; document.body.appendChild(el); document.body.classList.add('vchmode');
+  renderVch(); window.scrollTo(0,0);
+  window.print();
+}
+window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('vchPrint'); if(el) el.remove(); document.body.classList.remove('vchmode'); }, 1500); });
+function vcHtml(v){ var B=v.kind==='B', col=B?'#1D2F9E':'#2E7D52', soft=B?'#EEF0FA':'#E8F4EC', tot=vcTotal(v);
+  var L=v.lines.slice(0,3); while(L.length<3) L.push({h:'',d:'',a:''});
+  var sig=['Prepared By'].concat(VCH_SIGS.filter(function(x){ return v.sig[x[0]]; }).map(function(x){ return x[1]; }));
+  var pay=B?'<div><span class="vp-k">Cheque / UTR No.</span>'+esc(v.chq)+'</div><div><span class="vp-k">Cheque date</span>'+esc(vcDmy(v.chqDate))+'</div><div><span class="vp-k">Bank</span>'+esc(v.bank)+'</div><div><span class="vp-k">Bill No. &amp; date</span>'+esc(v.bill)+'</div>'
+           :'<div style="grid-column:span 3"><span class="vp-k">Bill No. &amp; date</span>'+esc(v.bill)+'</div><div><span class="vp-k">Mode</span>Cash</div>';
+  return '<div class="vp-v"><div class="vp-strip" style="background:'+col+'"></div><div class="vp-in">'+
+    '<div class="vp-top"><img src="'+VCH_LOGO+'" alt=""><div><div class="vp-org">SETHNA POWER TOWER OWNERS’<br>WELFARE ASSOCIATION</div><div class="vp-sub">Horamavu Agara Main Road, Bengaluru</div></div>'+
+      '<div class="vp-rt"><div class="vp-vt" style="color:'+col+'">'+(B?'BANK':'CASH')+' PAYMENT VOUCHER</div><div class="vp-chips"><span>No. <b>'+v.kind+'-'+esc(v.no)+'</b></span><span>Date <b>'+esc(vcDmy(v.date))+'</b></span></div></div></div>'+
+    '<div class="vp-big"><div class="vp-pt"><span class="vp-k">Paid To</span><b>'+esc(v.to)+'</b><span class="vp-k">On Account of</span>'+esc(v.acc)+'</div><div class="vp-amt" style="background:'+soft+'"><span class="vp-k">Total amount</span><b style="color:'+col+'">₹ '+vcMoney(tot)+'</b></div></div>'+
+    '<table class="vp-t"><tr><th style="width:27%">Head of Account</th><th>Description of Payment</th><th style="width:19%;text-align:right">Amount</th></tr>'+
+      L.map(function(l){ var a=vcNum(l.a); return '<tr><td>'+esc(l.h)+'</td><td>'+esc(l.d)+'</td><td style="text-align:right">'+(a>0?'₹ '+vcMoney(a):'')+'</td></tr>'; }).join('')+'</table>'+
+    '<div class="vp-w" style="background:'+soft+'"><span class="vp-k">Amount in words</span><b>'+esc(v.words)+'</b></div>'+
+    '<div class="vp-g">'+pay+'</div>'+
+    '<div class="vp-sig">'+sig.map(function(s){ return '<div>'+s+'</div>'; }).join('')+'<div>Received By'+(B?'':'<small>revenue stamp if above ₹5,000</small>')+'</div></div>'+
+    '</div></div>'; }
 
 /* ============================================================ DESIGN: date + weather sky + festivals + splash */
 var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='5.4';
+var APP_VER='5.5';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
