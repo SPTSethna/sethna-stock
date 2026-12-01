@@ -2456,14 +2456,14 @@ function attTable(d){ var n=+d.to.slice(8,10), days=[]; for(var i=1;i<=n;i++) da
   var col='<colgroup><col style="width:7mm"><col style="width:10mm"><col style="width:36mm">'+days.map(function(){ return '<col>'; }).join('')+'<col style="width:13mm"></colgroup>';
   var th='<thead><tr><th>Sl.</th><th>Role</th><th>Names</th>'+days.map(function(x,i){ return '<th>'+(i+1)+'</th>'; }).join('')+'<th>No. of days present</th></tr></thead>';
   var rows=d.staff.map(function(s,k){ return '<tr><td class="c">'+('0'+(k+1)).slice(-2)+'</td><td class="c">'+esc(s.role||'')+'</td><td class="nm">'+esc(s.name)+'</td>'+
-      days.map(function(x){ if(!attOn(s,x)) return '<td style="color:#bbb">–</td>'; if(x>d.today) return '<td></td>';
+      days.map(function(x){ if(!attOn(s,x)) return '<td style="color:#bbb">–</td>'; if(x>d.today) return s.off>=0&&attWd(x)===s.off?'<td><span style="color:#9DB8E6">W/O</span></td>':'<td></td>';
         var e=(d.marks[x]||{})[s.id]; if(!e) return '<td></td>';
         return '<td><span style="color:'+(ATT_M[e.m]||['',''])[1]+'">'+attLbl(e.m)+'</span>'+(e.ot?'<span class="ap-ot">P</span>':'')+'</td>'; }).join('')+
       '<td class="tot">'+String(attTotal(d,s))+'</td></tr>'; }).join('');
   for(var b=0;b<2;b++) rows+='<tr><td class="c">&nbsp;</td><td></td><td class="nm"></td>'+days.map(function(){ return '<td></td>'; }).join('')+'<td class="tot"></td></tr>';
   return '<table class="ap-t">'+col+th+'<tbody>'+rows+'</tbody></table>'; }
 function attKey(){ return '<div class="ap-key">'+['P','AB','WO','HF'].map(function(m){ return '<b style="color:'+ATT_M[m][1]+'">'+ATT_M[m][0]+'</b> = '+{P:'Present',AB:'Absent',WO:'Week off',HF:'Half day'}[m]; }).join(' · ')+
-  ' · <b style="color:'+ATT_OT+'">orange P</b> below = Overtime (extra duty) &nbsp;|&nbsp; Days present = P + W/O + Overtime + ½ for each H/F</div>'; }
+  ' · <b style="color:'+ATT_OT+'">orange P</b> below = Overtime (extra duty) · <b style="color:#9DB8E6">light blue W/O</b> = week off still to come &nbsp;|&nbsp; Days present = P + W/O + Overtime + ½ for each H/F</div>'; }
 function attRegView(){ var a=S.at, d=a.d, cur=d.today.slice(0,7), past=d.month<cur;
   return '<div class="filters">'+d.months.map(function(m){ return '<button class="chip'+(m===d.month?' on':'')+'" onclick="S.at.month=\''+m+'\';S.at.done=\'\';renderAtt()">'+attMonthName(m)+'</button>'; }).join('')+'</div>'+
     (a.done===d.month&&past?'<div class="card" style="margin-bottom:12px;border-left:4px solid var(--ok)"><b style="color:var(--ok)">PDF made for '+attMonthName(d.month)+'</b><div class="rsub">Sent it to the agency? Now keep this month in the app, or delete it.</div><div class="btns" style="margin-top:10px"><button class="btn2" onclick="S.at.done=\'\';renderAtt();toast(\'Kept\')">Keep</button><button class="btn2 danger" onclick="attDelMonth()">Delete '+esc(attMonthName(d.month))+'</button></div></div>':'')+
@@ -2518,7 +2518,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='5.6';
+var APP_VER='5.6.1';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
