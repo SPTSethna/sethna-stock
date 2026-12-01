@@ -2218,7 +2218,7 @@ function vcSigsDefault(){ return {fm:true,tr:true,pr:false,se:false}; }   // eve
 function vcBlank(kind,no){ return {kind:kind,no:no,date:S.data.todayIso,lines:[{h:'',d:'',a:''}],chq:'',chqDate:'',bank:'',bill:'',to:'',acc:'',accEd:false,words:'',wordsEd:false,sig:vcSigsDefault()}; }
 function vcNextNo(kind){ var n=(S.vch&&S.vch.next&&S.vch.next[kind])||1; (S.vq||[]).forEach(function(v){ if(v.kind===kind && v.no>=n) n=v.no+1; }); return n; }
 function renderVch(){
-  vcFont();
+  vcFont(); if(!S.vcImg){ S.vcImg=new Image(); S.vcImg.src=VCH_LOGO; }
   if(!S.vch){ $('view').innerHTML=crumbBtn('Admin',"S.av='home';renderAdmin()")+'<div class="card loading"><div class="spin"></div>Loading…</div>';
     if(!S.adm) call('getAdmin',[S.pin,S.apin], function(r){ S.adm=admClean(r); vcVendors(); }, function(){});
     return call('vchGet',[S.pin,S.apin], function(r){ S.vch=r; S.vq=S.vq||[]; renderVch(); }); }
@@ -2312,7 +2312,12 @@ function vcPrint(again){ vcRead(); var list=S.vq.slice();
   var pages=''; for(var i=0;i<list.length;i+=2) pages+='<div class="vp-page"><div class="vp-half">'+vcHtml(list[i])+'</div><div class="vp-cut"><span>✂ cut here</span></div><i class="vp-tk" style="left:0"></i><i class="vp-tk" style="right:0"></i><div class="vp-half vp-h2">'+(list[i+1]?vcHtml(list[i+1]):'')+'</div></div>';
   el.innerHTML=pages; document.body.appendChild(el); document.body.classList.add('vchmode');
   renderVch(); window.scrollTo(0,0);
-  window.print();
+  // wait until the logo is ready, so it is never missing on paper
+  var imgs=[].slice.call(el.querySelectorAll('img')), done=false, go=function(){ if(done) return; done=true; window.print(); };
+  Promise.all(imgs.map(function(i){ return (i.complete&&i.naturalWidth)?Promise.resolve():new Promise(function(r){ i.onload=i.onerror=r; }); }))
+    .then(function(){ return Promise.all(imgs.map(function(i){ return i.decode?i.decode().catch(function(){}):0; })); })
+    .then(function(){ setTimeout(go,200); }, function(){ setTimeout(go,200); });
+  setTimeout(go,2500);
 }
 window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('vchPrint'); if(el) el.remove(); document.body.classList.remove('vchmode'); }, 1500); });
 function vcHtml(v){ var B=v.kind==='B', col=B?'#1D2F9E':'#2E7D52', soft=B?'#EEF0FA':'#E8F4EC', tot=vcTotal(v);
@@ -2336,7 +2341,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='5.5';
+var APP_VER='5.5.1';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
