@@ -352,6 +352,42 @@ table.ap-t{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2.5
 .ap-ot{display:block;color:#E67E22}
 .ap-key{font-size:7.5pt;color:var(--muted);margin-top:2mm;line-height:1.5}.ap-page .ap-key{color:#444}
 .ap-sg{display:flex;gap:14mm;margin-top:14mm}.ap-sg div{flex:1;border-top:.3mm solid #111;text-align:center;font-size:8pt;font-weight:700;padding-top:1mm}
+/* v5.7: vendor payments print + category tag */
+.paytag{display:inline-block;font-size:10.5px;font-weight:600;background:var(--blue-soft);color:var(--info);border-radius:6px;padding:1px 6px;margin-right:2px}
+#payPrint{display:none}
+@media print{
+  body.paymode > *:not(#payPrint){display:none!important}
+  html,body.paymode{background:#fff!important;margin:0!important}
+  body.paymode #payPrint{display:block}
+}
+.pp-page{width:297mm;min-height:209mm;padding:9mm 10mm;background:#fff;color:#14232A;font-family:'Segoe UI',Arial,sans-serif;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pp-page:last-child{page-break-after:auto;break-after:auto}
+.pp-hd{display:flex;align-items:center;gap:3mm}.pp-hd img{height:12mm;width:auto}.pp-org{font-weight:800;font-size:11pt}.pp-ad{font-size:8pt;color:#667}
+.pp-fy{margin-left:auto;text-align:right;font-size:8pt;color:#556}.pp-fy b{display:block;font-size:10.5pt;color:#14232A}
+.pp-band{background:#14285A;color:#fff;text-align:center;font-weight:800;font-size:12.5pt;letter-spacing:.06em;padding:1.6mm;margin-top:3mm}
+.pp-sec{background:#3B5FA8;color:#fff;text-align:center;font-weight:700;font-size:8.5pt;letter-spacing:.08em;padding:1mm;margin-top:3mm}
+table.pp-t{width:100%;border-collapse:collapse;font-size:8.5pt;background:#fff;color:#14232A}
+.pp-t th{background:#14285A;color:#fff;padding:1.3mm 1.6mm;font-size:7.6pt;text-align:left;font-weight:700}
+.pp-t td{padding:1.3mm 1.6mm;border-bottom:.25mm solid #d9dde8;vertical-align:top}
+.pp-t .c{text-align:center}.pp-t .r{text-align:right}.pp-t tbody tr:nth-child(even) td{background:#f5f7fc}
+.pp-t tr{page-break-inside:avoid;break-inside:avoid}.pp-t thead{display:table-header-group}
+.pp-t .pp-tot td{font-weight:800;background:#E7ECF7!important;border-top:.4mm solid #14285A}
+.pp-d{color:#667;font-size:7.6pt}
+.pp-gt{margin-top:4mm;border:.4mm solid #14285A;border-radius:1.5mm;overflow:hidden}.pp-gtl{background:#14285A;color:#fff;font-weight:800;font-size:9pt;letter-spacing:.06em;padding:1.4mm 3mm}
+.pp-gtb{display:flex;flex-wrap:wrap;gap:2mm 6mm;padding:1.8mm 3mm;font-size:8.5pt;color:#445}.pp-gtb b{color:#14232A}
+.pp-sm{display:flex;gap:3mm;margin-top:3.5mm}.pp-sm div{flex:1;border:.25mm solid #d9dde8;border-radius:1.5mm;padding:1.6mm 2.6mm;font-size:7.6pt;color:#667}.pp-sm b{display:block;font-size:11pt;color:#14232A}
+/* v5.7: item icons */
+.iic{width:40px;height:40px;border-radius:12px;background:var(--gold-soft);color:#9A7A2E;display:grid;place-items:center;flex:none}
+@media (prefers-color-scheme: dark){ .iic,.icpick{color:#E2BE6A!important} }
+.iic .f{fill:var(--gold);fill-opacity:.32;stroke:none}
+.iic.sm{width:auto;height:auto;background:none;border-radius:0}
+
+.icgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+.icpick{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:#9A7A2E;font:500 10.5px var(--sans);cursor:pointer}
+.icpick span{color:var(--ink);text-align:center;line-height:1.2}
+.icpick .f{fill:var(--gold);fill-opacity:.32;stroke:none}
+.icpick.on{border-color:var(--gold);background:var(--gold-soft)}
+.ico .f{fill:var(--gold);fill-opacity:.32;stroke:none}
 /* v5.5: desktop layout — only on wide screens (office PC). The phone look is not touched. */
 @media screen and (min-width:1100px){
   .app{max-width:none;margin:0 0 0 228px;padding-bottom:40px}
@@ -620,7 +656,7 @@ function renderHome(){
     '<div id="gres"></div><div id="homeBody"><div class="hcolL">'+
     soonHtml()+
     (usual.length ? '<div class="h2">Your usual</div><div class="uchips">'+usual.map(function(u){
-        return '<button class="uchip" onclick="openItem(\''+jsq(u.cat)+'\',\''+jsq(u.n)+'\')"><i></i>'+esc(u.n)+'</button>'; }).join('')+'</div>' : '')+
+        return '<button class="uchip" onclick="openItem(\''+jsq(u.cat)+'\',\''+jsq(u.n)+'\')">'+itemIco(u.cat,u.n,15)+esc(u.n)+'</button>'; }).join('')+'</div>' : '')+
     problemsBanner()+
     '<div class="h2">Quick actions</div>'+quickActions()+
     '<div class="h2">Today</div><div class="stats"><button class="stat '+(out?'bad':'ok')+'" style="text-align:left" onclick="openLow(\'out\')"><b>'+out+'</b><span>Out of stock ›</span></button>'+
@@ -637,7 +673,7 @@ function drawGlobal(){
   var hits=[]; S.data.cats.forEach(function(c){ c.items.forEach(function(it){ if((it.n+' '+(it.spec||'')).toLowerCase().indexOf(q)>=0) hits.push({c:c,it:it}); }); });
   body.style.display='none';
   box.innerHTML = '<div class="h2">'+hits.length+' found</div>'+(hits.length ? '<div class="list">'+hits.slice(0,40).map(function(x){
-    return '<button class="row" onclick="openItem(\''+jsq(x.c.name)+'\',\''+jsq(x.it.n)+'\')"><div class="rmain"><div class="rname">'+esc(x.it.n)+'</div><div class="rsub">'+esc(x.c.name)+(x.it.loc?' · '+esc(x.it.loc):'')+'</div></div>'+stockPill(x.c,x.it)+'</button>'; }).join('')+'</div>'
+    return '<button class="row" onclick="openItem(\''+jsq(x.c.name)+'\',\''+jsq(x.it.n)+'\')">'+itemIco(x.c.name,x.it.n)+'<div class="rmain"><div class="rname">'+esc(x.it.n)+'</div><div class="rsub">'+esc(x.c.name)+(x.it.loc?' · '+esc(x.it.loc):'')+'</div></div>'+stockPill(x.c,x.it)+'</button>'; }).join('')+'</div>'
     : '<div class="card empty">No item matches “'+esc(S.gq)+'”.</div>');
 }
 function openItem(cat,name){ var c=catObj(cat); if(!c) return; var i=-1; c.items.forEach(function(it,k){ if(it.n===name) i=k; }); if(i<0) return;
@@ -677,7 +713,7 @@ function drawItems(){
     var i = c.items.indexOf(it);
     var sub = c.asset ? (it.out?it.out+' given out'+(it.who?' · '+esc(it.who):''):it.rep?it.rep+' in repair':(it.cond||esc(it.spec)||'In place'))
                       : (it.spec?esc(it.spec)+' · ':'')+'used: '+fmtN(it.mUsed)+' this month · '+fmtN(it.lUsed)+' last month';
-    return '<button class="row" onclick="pickItem('+i+')"><div class="rmain"><div class="rname">'+esc(it.n)+'</div><div class="rsub">'+sub+'</div>'+levelBar(c,it)+'</div>'+stockPill(c,it)+'</button>';
+    return '<button class="row" onclick="pickItem('+i+')">'+itemIco(c.name,it.n)+'<div class="rmain"><div class="rname">'+esc(it.n)+'</div><div class="rsub">'+sub+'</div>'+levelBar(c,it)+'</div>'+stockPill(c,it)+'</button>';
   }).join('') : '<div class="empty">No items. Add them in the Google Sheet, then tap Refresh.</div>';
 }
 function allowedTypes(c){
@@ -701,7 +737,7 @@ function renderEntry(){
   $('view').innerHTML =
     '<div class="crumbs"><button class="back" onclick="S.item=null;render()">'+svg('back',2.2).replace('<svg','<svg width="16" height="16"')+esc(c.name)+'</button></div>'+
     '<div class="card">'+
-      '<div class="itemhead"><span class="ico">'+svg(CAT_ICON[c.name])+'</span><div class="rmain"><div class="rname">'+esc(it.n)+'</div><div class="rsub">'+now+'</div></div></div>'+
+      '<div class="itemhead"><span class="ico"'+(S.isAdmin?' style="cursor:pointer" title="Change icon" onclick="iconPick(\''+jsq(c.name)+'\',\''+jsq(it.n)+'\')"':'')+'>'+iicSvg(itemIconKey(c.name,it.n),24)+'</span><div class="rmain"><div class="rname">'+esc(it.n)+'</div><div class="rsub">'+now+'</div></div></div>'+
       '<div class="field"><div class="label">What happened?</div><div class="seg">'+types.map(function(t){
          return '<button class="chip '+t.toLowerCase().replace(/\s/g,'')+(t===S.type?' on':'')+'" onclick="setType(\''+t+'\')">'+t+'</button>'; }).join('')+'</div></div>'+
       '<div class="field"><div class="label">Quantity</div><div class="stepper"><button onclick="step(-1)">−</button>'+
@@ -783,7 +819,7 @@ function drawStock(){
                             : esc(S.data.thisMonth)+': opened '+fmtN(it.mOpen)+' · in '+fmtN(it.mIn)+' · <b>used '+fmtN(it.mUsed)+'</b>'+(it.min!==''?' · min '+fmtN(it.min):''));
       if (c.asset) sub += ((S.mv||'this')==='last' ? (it.lOut?' · given out '+it.lOut+'× in '+esc(S.data.lastMonth):'') : (it.tOut?' · given out '+it.tOut+'× this month':''));
       var pill = (!c.asset && (S.mv||'this')==='last') ? '<span class="pill neutral">'+fmtN(it.lUsed)+' '+esc(it.u)+' used</span>' : stockPill(c,it);
-      return '<div class="row"><div class="rmain"><div class="rname">'+esc(it.n)+'</div><div class="rsub">'+sub+'</div></div>'+pill+'</div>'; }).join('')+'</div>';
+      return '<div class="row">'+itemIco(c.name,it.n)+'<div class="rmain"><div class="rname">'+esc(it.n)+'</div><div class="rsub">'+sub+'</div></div>'+pill+'</div>'; }).join('')+'</div>';
   });
   $('slist').innerHTML = html || '<div class="card empty">Nothing to show.</div>';
 }
@@ -794,7 +830,7 @@ function renderOut(){
   var o = S.data.out||[];
   $('view').innerHTML = '<div class="card"><div class="tname">Given out right now</div><div class="rsub">Tap an item to record its return.</div></div>'+
     (o.length ? '<div class="list" style="margin-top:12px">'+o.map(function(x,i){
-      return '<button class="row" onclick="returnItem('+i+')"><div class="rmain"><div class="rname">'+esc(x.n)+' <span class="rsub">· '+esc(x.cat)+'</span></div>'+
+      return '<button class="row" onclick="returnItem('+i+')">'+itemIco(x.cat,x.n)+'<div class="rmain"><div class="rname">'+esc(x.n)+' <span class="rsub">· '+esc(x.cat)+'</span></div>'+
         '<div class="rsub">'+esc(x.who||'—')+'</div><div class="rsub '+(x.late?'late':'')+'">since '+esc(x.since)+(x.late?' · not returned yet':'')+'</div></div>'+
         '<span class="pill '+(x.late?'bad':'warn')+'">'+fmtN(x.qty)+' '+esc(x.u)+'</span></button>'; }).join('')+'</div>'
       : '<div class="card empty" style="margin-top:12px">Everything is in place ✓</div>');
@@ -842,6 +878,7 @@ function renderAdmin(){
   if (S.av==='recent') return renderRecent(true);
   if (S.av==='edit') return renderEditItem();
   if (S.av==='pay') return renderPay();
+  if (S.av==='payLast') return renderPayLast();
   if (S.av==='assets') return renderAssets();
   if (S.av==='cctv') return S.adm?renderCctv():loadAdm(renderCctv);
   if (S.av==='bw') return S.adm?renderBw():loadAdm(renderBw);
@@ -1659,39 +1696,116 @@ function renderFireLog(){
 }
 
 /* ============================================================ ADMIN: payments & assets */
+var PAY_SECS=['Main Vendor','Running Cost','Water Charges','Subscription'];
+function payVno(x){ return x.voucher||''; }
+function payDetail(x){ var w=String(x.what||''), v=payVno(x); if(v&&w.toUpperCase().indexOf(v)===0) w=w.slice(v.length).replace(/^\s*[·:\-]\s*/,''); return w; }
 function renderPay(){
   if (!S.adm) { $('view').innerHTML=crumbBtn('Admin',"S.av='home';renderAdmin()")+'<div class="card loading"><div class="spin"></div>Loading…</div>'; return loadAdm(renderPay); }
-  var p=S.adm.payments, f=S.payF||'all', sum=function(st){ return p.filter(function(x){return !st||x.status===st}).reduce(function(a,b){return a+b.amount},0); }, cnt=function(st){ return p.filter(function(x){return x.status===st}).length; };
+  var p=S.adm.payments, f=S.payF||'all', sf=S.paySec||'all', sum=function(st){ return p.filter(function(x){return !st||x.status===st}).reduce(function(a,b){return a+b.amount},0); }, cnt=function(st){ return p.filter(function(x){return x.status===st}).length; };
   var tot=sum(), P=sum('Paid'), L=sum('Loaded'), N=sum('Pending'), seg=function(v,c){ return v?'<div style="flex:'+v+';background:'+c+';height:100%"></div>':''; };
-  var list=p.filter(function(x){return f==='all'||x.status===f});
+  var inSec=function(x){ return sf==='all'||sf==='cat'||x.section===sf; };
+  var list=p.filter(function(x){return (f==='all'||x.status===f)&&inSec(x)}), pl=S.adm.payLast||{};
+  var row=function(x){ var i=p.indexOf(x), d=payDetail(x);
+    return '<button class="row" onclick="payForm('+i+')"><div class="rmain"><div class="rname">'+esc(x.vendor)+'</div><div class="rsub">'+
+      (x.category?'<span class="paytag">'+esc(x.category)+'</span> ':'')+(payVno(x)?esc(payVno(x))+(d?' · ':''):'')+esc(d||(payVno(x)||x.category?'':'—'))+'</div></div><div style="text-align:right"><div style="font:600 15px var(--serif)">'+inr(x.amount)+'</div><span class="pill '+pillCls(x.status)+'" style="font-size:11px">'+x.status+'</span></div></button>'; };
+  var catView=function(){ var by={}, order=[]; list.forEach(function(x){ var c=x.category||'No category'; if(!by[c]){ by[c]={n:0,t:0}; order.push(c); } by[c].n++; by[c].t+=x.amount; });
+    order.sort(function(a,b){ return by[b].t-by[a].t; });
+    return order.length?'<div class="list">'+order.map(function(c){ return '<div class="row"><div class="rmain"><div class="rname">'+esc(c)+'</div><div class="rsub">'+by[c].n+' bill'+(by[c].n>1?'s':'')+'</div></div><div style="font:600 15px var(--serif)">'+inr(by[c].t)+'</div></div>'; }).join('')+'</div>':'<div class="card empty">No bills here.</div>'; };
   $('view').innerHTML=crumbBtn('Admin',"S.av='home';renderAdmin()")+'<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="label" style="margin:0">Vendor payments · only you</div><div class="tname" style="font-size:19px;margin-top:4px">'+esc(S.adm.month)+'</div></div>'+
     '<div style="text-align:right"><div class="money">'+inr(tot)+'</div><div class="rsub">'+p.length+' bills</div></div></div>'+
     (tot?'<div style="display:flex;gap:2px;height:10px;border-radius:6px;overflow:hidden;margin-top:12px">'+seg(P,'var(--ok)')+seg(L,'var(--info)')+seg(N,'var(--warn)')+'</div>':'')+
     '<div class="stats" style="margin-top:12px"><div class="stat" style="box-shadow:none"><b style="font-size:17px;color:var(--ok)">'+inr(P)+'</b><span>Paid · '+cnt('Paid')+'</span></div><div class="stat" style="box-shadow:none"><b style="font-size:17px;color:var(--info)">'+inr(L)+'</b><span>Loaded · '+cnt('Loaded')+'</span></div>'+
     '<div class="stat" style="box-shadow:none"><b style="font-size:17px;color:var(--warn)">'+inr(N)+'</b><span>Pending · '+cnt('Pending')+'</span></div></div>'+
     '<div class="btns" style="margin-top:14px"><button class="btn2" onclick="payForm(-1)">+ Add bill</button><button class="btn2 pri" onclick="sharePay()">Share summary</button></div></div>'+
-    '<div class="filters" style="margin-top:12px">'+[['all','All '+p.length],['Pending','Pending '+cnt('Pending')],['Loaded','Loaded '+cnt('Loaded')],['Paid','Paid '+cnt('Paid')]].map(function(x){return '<button class="chip'+(f===x[0]?' on':'')+'" onclick="S.payF=\''+x[0]+'\';renderPay()">'+x[1]+'</button>'}).join('')+'</div>'+
-    (list.length?'<div class="list">'+list.map(function(x){ var i=p.indexOf(x); return '<button class="row" onclick="payForm('+i+')"><div class="rmain"><div class="rname">'+esc(x.vendor)+'</div><div class="rsub">'+esc(x.what||'—')+'</div></div><div style="text-align:right"><div style="font:600 15px var(--serif)">'+inr(x.amount)+'</div><span class="pill '+pillCls(x.status)+'" style="font-size:11px">'+x.status+'</span></div></button>'; }).join('')+'</div>':'<div class="card empty">No bills'+(f==='all'?' yet. Tap <b>+ Add bill</b>.':' here.')+'</div>')+
-    (p.length?'<button class="btn2 danger" style="width:100%;margin-top:16px" onclick="clearPay()">Clear all bills (new month)</button>':'');
+    (pl.count?'<button class="card" style="display:block;width:100%;text-align:left;margin-top:10px;border:1px dashed var(--gold);cursor:pointer" onclick="S.av=\'payLast\';S.payLast=null;renderAdmin();window.scrollTo(0,0)"><div class="label" style="margin:0;color:var(--gold-2)">Saved last month</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><div><b style="font-size:15.5px">'+esc(pl.label)+'</b><div class="rsub">'+pl.count+' bills · '+inr(pl.total)+' · tap to see, print or share</div></div><span class="chev">›</span></div></button>':'')+
+    '<div class="filters" style="margin-top:12px">'+[['all','All sections']].concat(PAY_SECS.map(function(s){ return [s,s+' '+p.filter(function(x){return x.section===s}).length]; })).concat([['cat','By category']]).map(function(x){return '<button class="chip'+(sf===x[0]?' on':'')+'" onclick="S.paySec=\''+x[0]+'\';renderPay()">'+x[1]+'</button>'}).join('')+'</div>'+
+    '<div class="filters" style="margin-top:-4px">'+[['all','All '+p.filter(inSec).length],['Pending','Pending '+p.filter(function(x){return inSec(x)&&x.status==='Pending'}).length],['Loaded','Loaded '+p.filter(function(x){return inSec(x)&&x.status==='Loaded'}).length],['Paid','Paid '+p.filter(function(x){return inSec(x)&&x.status==='Paid'}).length]].map(function(x){return '<button class="chip'+(f===x[0]?' on':'')+'" onclick="S.payF=\''+x[0]+'\';renderPay()">'+x[1]+'</button>'}).join('')+'</div>'+
+    (sf==='cat'?catView():list.length?'<div class="list">'+list.map(row).join('')+'</div>':'<div class="card empty">No bills'+(f==='all'&&sf==='all'?' yet. Tap <b>+ Add bill</b>.':' here.')+'</div>')+
+    (p.length?'<button class="btn2 pri" style="width:100%;margin-top:16px" onclick="payPrintAsk(\'now\')">🖨 Print / Save PDF</button>'+
+      '<button class="btn2 danger" style="width:100%;margin-top:10px" onclick="payNewMonth()">Start new month — save this month, clear the list</button>':'');
 }
-function payForm(i){ var x=i>=0?S.adm.payments[i]:{vendor:'',what:'',amount:'',status:'Pending'}; S.payCur=x;
+function payForm(i){ var x=i>=0?S.adm.payments[i]:{vendor:'',what:'',amount:'',status:'Pending',section:(S.paySec&&PAY_SECS.indexOf(S.paySec)>=0?S.paySec:'Main Vendor'),category:'',voucher:'',mode:'',paidOn:''};
+  S.payCur={id:x.id,status:x.status,section:x.section||'Main Vendor',mode:x.mode||''};
+  var chips=function(key,opts,val){ return opts.map(function(s){return '<button class="chip'+(s===val?' on':'')+'" onclick="this.parentNode.querySelectorAll(\'.chip\').forEach(function(b){b.classList.remove(\'on\')});this.classList.add(\'on\');S.payCur.'+key+'=\''+s+'\'">'+s+'</button>'}).join(''); };
   openSheet('<div class="tname" style="font-size:19px">'+(x.id?'Bill':'New bill')+'</div>'+
+    '<div class="field"><div class="label">Section</div><div class="seg">'+chips('section',PAY_SECS,S.payCur.section)+'</div></div>'+
     '<div class="field"><div class="label">Vendor</div><input class="inp" id="pf_vendor" value="'+esc(x.vendor)+'" list="vendList"><datalist id="vendList">'+(S.adm.vendors||[]).map(function(v){return '<option>'+esc(v.name)+'</option>'}).join('')+'</datalist></div>'+
+    '<div class="field"><div class="label">Category</div><input class="inp" id="pf_cat" maxlength="60" value="'+esc(x.category||'')+'" list="payCatList" placeholder="Pick or type a new one"><datalist id="payCatList">'+(S.adm.payCats||[]).map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</datalist></div>'+
     '<div class="field"><div class="label">For / bill no</div><input class="inp" id="pf_what" value="'+esc(x.what)+'" placeholder="e.g. Lift AMC · Bill 2291"></div>'+
-    '<div class="field"><div class="label">Amount ₹</div><input class="inp" id="pf_amount" inputmode="decimal" value="'+esc(x.amount)+'"></div>'+
-    '<div class="field"><div class="label">Status</div><div class="seg3">'+['Pending','Loaded','Paid'].map(function(s){return '<button class="chip'+(s===x.status?' on':'')+'" onclick="this.parentNode.querySelectorAll(\'.chip\').forEach(function(b){b.classList.remove(\'on\')});this.classList.add(\'on\');S.payCur.status=\''+s+'\'">'+s+'</button>'}).join('')+'</div></div>'+
+    '<div class="two"><div class="field"><div class="label">Voucher No</div><input class="inp" id="pf_vno" maxlength="20" value="'+esc(x.voucher||'')+'" placeholder="B-1170"></div>'+
+    '<div class="field"><div class="label">Amount ₹</div><input class="inp" id="pf_amount" inputmode="decimal" value="'+esc(x.amount)+'"></div></div>'+
+    '<div class="field"><div class="label">Payment mode</div><div class="seg">'+chips('mode',['NEFT','Cheque','UPI','Cash'],S.payCur.mode)+'</div></div>'+
+    '<div class="field"><div class="label">Status</div><div class="seg3">'+chips('status',['Pending','Loaded','Paid'],x.status)+'</div></div>'+
+    '<div class="field"><div class="label">Payment date <span class="rsub" style="text-transform:none;letter-spacing:0">(fills by itself when Paid)</span></div><input type="date" class="inp" id="pf_paid" value="'+esc(x.paidOn||'')+'"></div>'+
     '<div class="btns"><button class="btn2 pri full" id="pfSave" onclick="savePay()">Save</button>'+(x.id?'<button class="btn2 danger" onclick="delPay()">Delete</button>':'')+'<button class="btn2'+(x.id?'':' full')+'" onclick="closeSheet()">Cancel</button></div>', true); }
-function savePay(){ var x=S.payCur, o={id:x.id||'',vendor:$('pf_vendor').value,what:$('pf_what').value,amount:$('pf_amount').value,status:x.status||'Pending'};
+function savePay(){ var x=S.payCur, o={id:x.id||'',vendor:$('pf_vendor').value,what:$('pf_what').value,amount:$('pf_amount').value,status:x.status||'Pending',
+    section:x.section||'Main Vendor',category:$('pf_cat').value,voucher:$('pf_vno').value,mode:x.mode||'',paidOn:$('pf_paid').value};
   if(!o.vendor.trim()) return toast('Type the vendor'); if(!(Number(o.amount)>0)) return toast('Enter the amount');
   btnBusy('pfSave'); call('savePayment',[S.pin,S.apin,o], function(r){ closeSheet(); admGot(r); }, failBtn('pfSave','Save')); }
 function delPay(){ if(!confirm('Delete this bill?')) return; call('deletePayment',[S.pin,S.apin,S.payCur.id], function(r){ closeSheet(); admGot(r); }); }
 function clearPay(){ if(!confirm('Clear ALL bills for the new month? This cannot be undone.')) return; if(prompt('Type CLEAR to confirm')!=='CLEAR') return toast('Not cleared');
   call('clearPayments',[S.pin,S.apin], admGot); }
-function sharePay(){ var p=S.adm.payments; if(!p.length) return toast('No bills yet');
+function sharePay(list,label){ var p=list||S.adm.payments; label=label||S.adm.month; if(!p.length) return toast('No bills yet');
   var sum=function(st){ return p.filter(function(x){return !st||x.status===st}).reduce(function(a,b){return a+b.amount},0); }, c=function(st){ return p.filter(function(x){return x.status===st}).length; };
-  var sec=function(st,label){ var l=p.filter(function(x){return x.status===st}); return l.length?'\n\n'+label+'\n'+l.map(function(x){return '• '+x.vendor+(x.what?' ('+x.what+')':'')+' — '+inr(x.amount)}).join('\n'):''; };
-  var now=new Date(); shareSheet('Share with committee','Sethna Power Tower — Vendor payments, '+S.adm.month+'\n\nTotal bills: '+p.length+' · '+inr(sum())+'\n✅ Paid: '+c('Paid')+' · '+inr(sum('Paid'))+'\n🏦 Loaded: '+c('Loaded')+' · '+inr(sum('Loaded'))+'\n⏳ Pending: '+c('Pending')+' · '+inr(sum('Pending'))+
+  var sec=function(st,lb){ var l=p.filter(function(x){return x.status===st}); return l.length?'\n\n'+lb+'\n'+l.map(function(x){return '• '+x.vendor+(x.what?' ('+x.what+')':'')+' — '+inr(x.amount)}).join('\n'):''; };
+  var now=new Date(); shareSheet('Share with committee','Sethna Power Tower — Vendor payments, '+label+'\n\nTotal bills: '+p.length+' · '+inr(sum())+'\n✅ Paid: '+c('Paid')+' · '+inr(sum('Paid'))+'\n🏦 Loaded: '+c('Loaded')+' · '+inr(sum('Loaded'))+'\n⏳ Pending: '+c('Pending')+' · '+inr(sum('Pending'))+
     sec('Pending','Pending')+sec('Loaded','Loaded (awaiting release)')+'\n\nUpdated '+now.getDate()+' '+MN[now.getMonth()]+', '+fmtT(('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2))); }
+/* --- start new month (keeps one saved month) --- */
+var PAY_MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function payMonthName(iso){ return PAY_MN[+iso.slice(5,7)-1]+' '+iso.slice(0,4); }
+function payNewMonth(){ var t=S.data.todayIso, cur=payMonthName(t), prev=payMonthName(isoAdd(t.slice(0,7)+'-01',-1)), def=+t.slice(8,10)<=15?prev:cur, pl=S.adm.payLast||{};
+  S.payNm=def; var unpaid=S.adm.payments.filter(function(x){ return x.status!=='Paid'; }).length;
+  openSheet('<div class="tname" style="font-size:19px">Start new month</div><div class="rsub">Saves all '+S.adm.payments.length+' bills as one month, then clears the list. '+(unpaid?'<b>'+unpaid+' unpaid</b> (Pending / Loaded) stay in the new list so you can still mark them Paid.':'')+'</div>'+
+    '<div class="field"><div class="label">Save these bills as</div><div class="seg">'+[prev,cur].map(function(m){ return '<button class="chip'+(m===def?' on':'')+'" onclick="this.parentNode.querySelectorAll(\'.chip\').forEach(function(b){b.classList.remove(\'on\')});this.classList.add(\'on\');S.payNm=\''+m+'\'">'+m+'</button>'; }).join('')+'</div></div>'+
+    (pl.count?'<div class="hint" style="color:var(--bad)">The saved month now (<b>'+esc(pl.label)+'</b>, '+pl.count+' bills) will be replaced — print it first if you need it.</div>':'')+
+    '<div class="btns"><button class="btn2 danger full" id="pnmBtn" onclick="payNewMonthGo()">Save &amp; start new month</button><button class="btn2 full" onclick="closeSheet()">Cancel</button></div>', true); }
+function payNewMonthGo(){ if(!confirm('Save the bills as '+S.payNm+' and start a new month?')) return;
+  btnBusy('pnmBtn'); call('payNewMonth',[S.pin,S.apin,S.payNm], function(r){ closeSheet(); S.payF='all'; S.paySec='all'; admGot(r); }, failBtn('pnmBtn','Save & start new month')); }
+/* --- saved last month (read only) --- */
+function renderPayLast(){ var back=crumbBtn('Vendor payments',"S.av='pay';renderAdmin()");
+  if(!S.payLast){ $('view').innerHTML=back+'<div class="card loading"><div class="spin"></div>Loading…</div>'; return call('payLastGet',[S.pin,S.apin], function(r){ S.payLast=r; renderPayLast(); }); }
+  var L=S.payLast, p=L.payments, sum=function(st){ return p.filter(function(x){return !st||x.status===st}).reduce(function(a,b){return a+b.amount},0); };
+  if(!p.length){ $('view').innerHTML=back+'<div class="card empty">No saved month yet.</div>'; return; }
+  $('view').innerHTML=back+'<div class="card"><div class="label" style="margin:0">Saved month · read only</div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><div class="tname" style="font-size:19px">'+esc(L.label)+'</div><div class="money">'+inr(sum())+'</div></div>'+
+    '<div class="rsub" style="margin-top:4px"><b style="color:var(--ok)">Paid '+inr(sum('Paid'))+'</b> · <b style="color:var(--info)">Loaded '+inr(sum('Loaded'))+'</b> · <b style="color:var(--warn)">Pending '+inr(sum('Pending'))+'</b><br>Saved '+esc(L.savedAt)+' · kept until you start the next month</div></div>'+
+    PAY_SECS.map(function(s){ var l=p.filter(function(x){return x.section===s}); if(!l.length) return '';
+      return '<div class="h2">'+esc(s)+' · '+inr(l.reduce(function(a,b){return a+b.amount},0))+'</div><div class="list">'+l.map(function(x){ var d=payDetail(x);
+        return '<div class="row"><div class="rmain"><div class="rname">'+esc(x.vendor)+'</div><div class="rsub">'+(x.category?'<span class="paytag">'+esc(x.category)+'</span> ':'')+(payVno(x)?esc(payVno(x))+(d?' · ':''):'')+esc(d)+(x.mode?' · '+esc(x.mode):'')+(x.paidOn?' · paid '+esc(fmtDN(x.paidOn)):'')+'</div></div><div style="text-align:right"><div style="font:600 15px var(--serif)">'+inr(x.amount)+'</div><span class="pill '+pillCls(x.status)+'" style="font-size:11px">'+x.status+'</span></div></div>'; }).join('')+'</div>'; }).join('')+
+    '<button class="btn2 pri" style="width:100%;margin-top:16px" onclick="payPrintAsk(\'last\')">🖨 Print / Save PDF</button>'+
+    '<button class="btn2" style="width:100%;margin-top:10px" onclick="sharePay(S.payLast.payments,S.payLast.label)">Share summary (WhatsApp)</button>'; }
+/* --- print: page 1 Main Vendor, page 2 the other three --- */
+function payPrintAsk(src){ S.payPsrc=src;
+  openSheet('<div class="tname" style="font-size:19px">Print vendor payments</div><div class="rsub">A4 landscape. On a PC choose your printer, or “Save as PDF”.</div>'+
+    '<div class="btns" style="flex-direction:column;display:flex;gap:8px;margin-top:14px"><button class="btn2 pri full" onclick="payPrint(0)">Both pages</button><button class="btn2 full" onclick="payPrint(1)">Page 1 — Main Vendor</button><button class="btn2 full" onclick="payPrint(2)">Page 2 — Running Cost, Water Charges, Subscription</button><button class="btn2 full" onclick="closeSheet()">Cancel</button></div>', true); }
+function payFY(label){ var m=PAY_MN.indexOf(label.split(' ')[0]), y=+label.split(' ')[1]; if(m<0||!y) return ''; var a=m>=3?y:y-1; return a+'-'+String(a+1).slice(2); }
+function payPrintHtml(label,p,which){ var st={Paid:'#2E7D52',Loaded:'#2C6E9B',Pending:'#C0392B'};
+  var tbl=function(sec){ var l=p.filter(function(x){return x.section===sec}); if(!l.length) return '';
+    return '<div class="pp-sec">'+esc(sec.toUpperCase())+'</div><table class="pp-t"><thead><tr><th style="width:9mm" class="c">Sl.</th><th>Vendor Name</th><th>Category</th><th class="c" style="width:22mm">Voucher No</th><th class="r" style="width:27mm">Amount (INR)</th><th class="c" style="width:22mm">Payment Mode</th><th class="c" style="width:24mm">Payment Date</th><th class="c" style="width:18mm">Status</th></tr></thead><tbody>'+
+      l.map(function(x,i){ var d=payDetail(x); return '<tr><td class="c">'+(i+1)+'</td><td><b>'+esc(x.vendor)+'</b>'+(d?' <span class="pp-d">'+esc(d)+'</span>':'')+'</td><td>'+esc(x.category||'')+'</td><td class="c">'+esc(payVno(x))+'</td><td class="r">'+inr(x.amount)+'</td><td class="c">'+esc(x.mode||'')+'</td><td class="c">'+(x.paidOn?x.paidOn.slice(8,10)+'-'+x.paidOn.slice(5,7)+'-'+x.paidOn.slice(0,4):'')+'</td><td class="c" style="color:'+st[x.status]+';font-weight:700">'+x.status+'</td></tr>'; }).join('')+
+      '<tr class="pp-tot"><td></td><td colspan="3" style="text-align:right">TOTAL — '+esc(sec)+'</td><td class="r">'+inr(l.reduce(function(a,b){return a+b.amount},0))+'</td><td colspan="3"></td></tr></tbody></table>'; };
+  var summ=function(l){ var t=l.reduce(function(a,b){return a+b.amount},0), pd=l.filter(function(x){return x.status==='Paid'}).reduce(function(a,b){return a+b.amount},0);
+    return '<div class="pp-sm"><div>Bills<b>'+l.length+'</b></div><div>Total<b>'+inr(t)+'</b></div><div>Paid<b style="color:#2E7D52">'+inr(pd)+'</b></div><div>Pending / Loaded<b style="color:#C0392B">'+inr(t-pd)+'</b></div></div>'; };
+  var head=function(sub){ var fy=payFY(label); return '<div class="pp-hd"><img src="'+VCH_LOGO+'" alt=""><div><div class="pp-org">SETHNA POWER TOWER OWNERS’ WELFARE ASSOCIATION</div><div class="pp-ad">Horamavu Agara Main Road, Bengaluru</div></div>'+(fy?'<div class="pp-fy">Financial Year<b>'+fy+'</b></div>':'')+'</div><div class="pp-band">'+esc(label.toUpperCase())+' — '+sub+'</div>'; };
+  var main=p.filter(function(x){return x.section==='Main Vendor'}), oth=p.filter(function(x){return x.section!=='Main Vendor'}), pages=[], inc=[];
+  if((which===0||which===1)&&main.length){ pages.push(head('MAIN VENDOR PAYMENTS')+tbl('Main Vendor')); inc=inc.concat(main); }
+  if((which===0||which===2)&&oth.length){ pages.push(head('OTHER PAYMENTS')+tbl('Running Cost')+tbl('Water Charges')+tbl('Subscription')); inc=inc.concat(oth); }
+  if(!pages.length) return '';
+  // one grand total for every section printed, only once at the very end
+  var secs=PAY_SECS.filter(function(s){ return inc.some(function(x){return x.section===s}); });
+  var grand='<div class="pp-gt"><div class="pp-gtl">GRAND TOTAL — '+(secs.length===4?'ALL SECTIONS':esc(secs.join(', ').toUpperCase()))+'</div><div class="pp-gtb">'+
+    secs.map(function(s){ return '<span>'+esc(s)+' <b>'+inr(inc.filter(function(x){return x.section===s}).reduce(function(a,b){return a+b.amount},0))+'</b></span>'; }).join('')+'</div></div>'+summ(inc);
+  pages[pages.length-1]+=grand;
+  return pages.map(function(h){ return '<div class="pp-page">'+h+'</div>'; }).join(''); }
+function printClear(){ ['vchPrint','attPrint','payPrint'].forEach(function(id){ var e=$(id); if(e) e.remove(); }); document.body.classList.remove('vchmode','attmode','paymode'); }
+function payPrint(which){ var src=S.payPsrc, p=src==='last'?(S.payLast||{}).payments||[]:S.adm.payments, label=src==='last'?S.payLast.label:S.adm.month;
+  var html=payPrintHtml(label,p,which); if(!html) return toast('No bills in '+(which===1?'Main Vendor':which===2?'the other three sections':'this list'));
+  closeSheet(); printClear(); var el=document.createElement('div'); el.id='payPrint'; el.innerHTML=html; document.body.appendChild(el); document.body.classList.add('paymode'); setPage('landscape');
+  var imgs=[].slice.call(el.querySelectorAll('img')), done=false, go=function(){ if(done) return; done=true; window.print(); };
+  Promise.all(imgs.map(function(i){ return (i.complete&&i.naturalWidth)?Promise.resolve():new Promise(function(r){ i.onload=i.onerror=r; }); }))
+    .then(function(){ return Promise.all(imgs.map(function(i){ return i.decode?i.decode().catch(function(){}):0; })); })
+    .then(function(){ setTimeout(go,200); }, function(){ setTimeout(go,200); });
+  setTimeout(go,2500); }
+window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('payPrint'); if(el) el.remove(); document.body.classList.remove('paymode'); }, 1500); });
 function renderAssets(){
   if (!S.adm) { $('view').innerHTML=crumbBtn('Admin',"S.av='home';renderAdmin()")+'<div class="card loading"><div class="spin"></div>Loading…</div>'; return loadAdm(renderAssets); }
   var a=S.adm, bad=function(l,ok){ return l.filter(function(x){return x.cond && ok.indexOf(x.cond)<0}).length; };
@@ -1705,7 +1819,7 @@ function renderAssets(){
     (V().openReports.length?'<button class="soon" style="border-left-color:var(--bad)" onclick="wgo(\'problems\')"><span class="ico" style="background:var(--bad-soft);color:var(--bad)">'+svg('alert')+'</span><div class="rmain"><b>'+V().openReports.length+' problems reported</b><div class="rsub">Tap to fix or add as a job</div></div></button>':'')+
     ((note.missing||[]).length?'<div class="card" style="margin-top:12px;border-left:3px solid var(--warn)"><div class="rname">Settings names without a tab</div><div class="rsub">'+esc(note.missing.join(', '))+' — check the spelling in Settings column B / C.</div></div>':'');
 }
-function astRow(type,x,title,sub){ return '<button class="row" onclick="astCond(\''+type+'\',\''+jsq(x.id)+'\')"><div class="rmain"><div class="rname">'+title+'</div><div class="rsub">'+sub+'</div></div><span class="pill '+(/^(Working|Good \(spare\))$/.test(x.cond)?'ok':x.cond?'bad':'neutral')+'">'+esc(x.cond||'—')+'</span></button>'; }
+function astRow(type,x,title,sub){ return '<button class="row" onclick="astCond(\''+type+'\',\''+jsq(x.id)+'\')"><span class="iic">'+iicSvg({CCTV:'cctv',Borewell:'borewell',Motor:'motor',Fire:'fire'}[type]||'box',22)+'</span><div class="rmain"><div class="rname">'+title+'</div><div class="rsub">'+sub+'</div></div><span class="pill '+(/^(Working|Good \(spare\))$/.test(x.cond)?'ok':x.cond?'bad':'neutral')+'">'+esc(x.cond||'—')+'</span></button>'; }
 function renderCctv(){ var a=S.adm.cctv, f=S.camF||'all', t=S.data.todayIso;
   var cams=a.cameras.filter(function(c){ return f==='all'||(f==='bad'?(c.cond&&c.cond!=='Working'&&c.cond!=='Removed'):c.rec===f); });
   var bad=a.cameras.filter(function(c){return c.cond&&c.cond!=='Working'&&c.cond!=='Removed'}).length;
@@ -2245,7 +2359,7 @@ function vcWords(n){ n=Math.round((Number(n)||0)*100)/100; if(!(n>0)) return '';
   var r=Math.floor(n), ps=Math.round((n-r)*100);
   return 'Rupees '+(r?w(r):'Zero')+(ps?' and '+two(ps)+' Paise':'')+' Only.'; }
 function vcSigsDefault(){ return {fm:true,tr:true,pr:false,se:false}; }   // every new voucher starts with Facilities Manager + Treasurer
-function vcBlank(kind,no){ return {kind:kind,no:no,date:S.data.todayIso,lines:[{h:'',d:'',a:''}],chq:'',chqDate:'',bank:'',bill:'',to:'',acc:'',accEd:false,words:'',wordsEd:false,sig:vcSigsDefault(),pay:true}; }
+function vcBlank(kind,no){ return {kind:kind,no:no,date:S.data.todayIso,lines:[{h:'',d:'',a:''}],chq:'',chqDate:'',bank:'',bill:'',to:'',acc:'',accEd:false,words:'',wordsEd:false,sig:vcSigsDefault(),pay:true,sec:'Main Vendor',cat:''}; }
 function vcNextNo(kind){ var n=(S.vch&&S.vch.next&&S.vch.next[kind])||1; (S.vq||[]).forEach(function(v){ if(v.kind===kind && v.no>=n) n=v.no+1; }); return n; }
 function renderVch(){
   vcFont(); if(!S.vcImg){ S.vcImg=new Image(); S.vcImg.src=VCH_LOGO; }
@@ -2279,7 +2393,9 @@ function renderVch(){
     '<div class="label" style="margin-top:14px">Bill / Invoice No. &amp; date <span class="rsub" style="text-transform:none;letter-spacing:0">(optional)</span></div>'+inp('vc_bill',v.bill,'e.g. INV-2231 · 28-11-2026','maxlength="50"')+
     '<div class="label" style="margin-top:16px">Signatures on this voucher</div><div class="rsub" style="margin:-4px 2px 6px">Prepared By and Received By are always there.</div>'+
     VCH_SIGS.map(function(x){ return '<button class="req" style="width:100%;text-align:left" onclick="vcSig(\''+x[0]+'\')"><span class="cbox'+(v.sig[x[0]]?' on':'')+'">'+svg('check',2.4)+'</span><span class="rname">'+x[1]+'</span></button>'; }).join('')+
-    (B?'<div class="label" style="margin-top:16px">Vendor payments</div><button class="req" style="width:100%;text-align:left" onclick="vcRead();S.vc.pay=S.vc.pay===false;renderVch()"><span class="cbox'+(v.pay!==false?' on':'')+'">'+svg('check',2.4)+'</span><span class="rmain"><span class="rname" style="display:block">Add to Vendor payments</span><span class="rsub">as Pending, when you print — then just mark it Paid there</span></span></button>':'')+
+    (B?'<div class="label" style="margin-top:16px">Vendor payments</div><button class="req" style="width:100%;text-align:left" onclick="vcRead();S.vc.pay=S.vc.pay===false;renderVch()"><span class="cbox'+(v.pay!==false?' on':'')+'">'+svg('check',2.4)+'</span><span class="rmain"><span class="rname" style="display:block">Add to Vendor payments</span><span class="rsub">as Pending, when you print — then just mark it Paid there</span></span></button>'+
+      (v.pay!==false?'<div class="label" style="margin-top:12px">Section</div><div class="seg">'+PAY_SECS.map(function(x){ return '<button class="chip'+((v.sec||'Main Vendor')===x?' on':'')+'" onclick="vcRead();S.vc.sec=\''+x+'\';renderVch()">'+x+'</button>'; }).join('')+'</div>'+
+        '<div class="label" style="margin-top:12px">Category</div><input class="inp" id="vc_cat" maxlength="60" list="vcCats" value="'+esc(v.cat||'')+'" placeholder="Pick or type" oninput="vcRead()"><datalist id="vcCats">'+((S.adm&&S.adm.payCats)||[]).map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('')+'</datalist>':''):'')+
     '</div>'+
     (q.length?'<div class="h2">On this print · '+(q[0].kind==='B'?'Bank':'Cash')+' only</div><div class="list">'+q.map(function(x,i){ return '<div class="row"><div class="rmain"><div class="rname">'+x.kind+'-'+x.no+' · ₹ '+vcMoney(vcTotal(x))+'</div><div class="rsub">'+esc(x.to)+' · '+esc(vcDmy(x.date))+'</div></div><button class="chip" style="font-size:12px" onclick="vcEditQ('+i+')">Edit</button><button class="chip" style="font-size:12px;color:var(--bad)" onclick="vcDelQ('+i+')">Remove</button></div>'; }).join('')+'</div>':'')+
     '<button class="btn2" style="width:100%;margin-top:14px;height:52px;border:1.5px solid var(--brand-2);background:transparent;font-weight:600" onclick="vcAdd()">＋ Add to print &amp; fill next</button>'+
@@ -2301,7 +2417,7 @@ function vcRead(){ var v=S.vc; if(!v||!$('vc_no')) return; var g=function(id){ v
   v.no=parseInt(g('vc_no').replace(/\D/g,''),10)||''; v.date=g('vc_date')||v.date; v.to=g('vc_to');
   v.lines.forEach(function(l,i){ l.h=g('vc_h'+i); l.d=g('vc_d'+i); l.a=g('vc_a'+i); });
   if(v.kind==='B'){ v.chq=g('vc_chq'); v.chqDate=g('vc_chqDate'); v.bank=g('vc_bank'); }
-  v.bill=g('vc_bill');
+  v.bill=g('vc_bill'); if($('vc_cat')) v.cat=g('vc_cat');
   var tot=vcTotal(v), autoW=vcWords(tot), autoA=vcAccAuto(v), we=$('vc_words'), ae=$('vc_acc');
   if(we){ if(document.activeElement===we){ v.words=we.value; v.wordsEd=we.value!==autoW; } else if(!v.wordsEd){ we.value=autoW; v.words=autoW; } else v.words=we.value; }
   if(ae){ if(document.activeElement===ae){ v.acc=ae.value; v.accEd=ae.value!==autoA; } else if(!v.accEd){ ae.value=autoA; v.acc=autoA; } else v.acc=ae.value; }
@@ -2337,13 +2453,13 @@ function vcPrint(again){ vcRead(); var list=S.vq.slice();
   var k=list[0].kind, mx=Math.max.apply(null,list.map(function(v){return v.no;}));
   if(!again){ if(mx+1>S.vch.next[k]) S.vch.next[k]=mx+1;
     call('vchUsed',[S.pin,S.apin,k,mx], function(r){ S.vch.next=r.next; }, function(){});
-    if(k==='B'){ var pl=list.filter(function(v){ return v.pay!==false; }).map(function(v){ return {no:'B-'+v.no, vendor:v.to, amount:vcTotal(v), what:String(v.acc||vcAccAuto(v)).slice(0,60)}; });
+    if(k==='B'){ var pl=list.filter(function(v){ return v.pay!==false; }).map(function(v){ return {no:'B-'+v.no, vendor:v.to, amount:vcTotal(v), what:String(v.acc||vcAccAuto(v)).slice(0,60), section:v.sec||'Main Vendor', category:v.cat||''}; });
       if(pl.length) call('vchToPay',[S.pin,S.apin,pl], function(r){ S.adm=null; if(r.msg) toast(r.msg); }, function(){ toast('Printed, but not added to Vendor payments — add it there by hand'); }); }
     S.vq=[]; S.vcLast=list.slice(); S.vcDone=list.map(function(v){ return v.kind+'-'+v.no; }).join(', ');
     S.vc=vcBlank(k,vcNextNo(k)); }
   var el=$('vchPrint'); if(el) el.remove(); el=document.createElement('div'); el.id='vchPrint';
   var pages=''; for(var i=0;i<list.length;i+=2) pages+='<div class="vp-page"><div class="vp-half">'+vcHtml(list[i])+'</div><div class="vp-cut"><span>✂ cut here</span></div><i class="vp-tk" style="left:0"></i><i class="vp-tk" style="right:0"></i><div class="vp-half vp-h2">'+(list[i+1]?vcHtml(list[i+1]):'')+'</div></div>';
-  var ap=$('attPrint'); if(ap) ap.remove(); document.body.classList.remove('attmode');
+  var ap=$('attPrint'); if(ap) ap.remove(); var pp=$('payPrint'); if(pp) pp.remove(); document.body.classList.remove('attmode','paymode');
   el.innerHTML=pages; document.body.appendChild(el); document.body.classList.add('vchmode'); setPage('portrait');
   renderVch(); window.scrollTo(0,0);
   // wait until the logo is ready, so it is never missing on paper
@@ -2377,6 +2493,8 @@ function attRegsLocal(){ if(S.isAdmin) return ['SEC','HKM']; var w=V().attWho||{
 function attCanAny(){ return attRegsLocal().length>0; }
 function attMonthName(m){ return m?ATT_MN[+m.slice(5,7)-1]+' '+m.slice(0,4):''; }
 function attWd(iso){ return dObj(iso).getUTCDay(); }
+function attHK(s){ return String(s.role||'').toUpperCase().replace(/\s+/g,'')==='H/K'; }
+function attIsOff(s,iso){ return s.off>=0&&attWd(iso)===s.off&&(!attHK(s)||Math.floor((+iso.slice(8,10)-1)/7)<4); }   // H/K: max 4 week offs a month, the 5th is a working day
 function attOn(s,iso){ return (!s.joined||s.joined<=iso)&&(!s.left||s.left>=iso); }
 function openAtt(){ var r=attRegsLocal(); if(!r.length) return toast('Ask the Facility Manager to give you access');
   var h=new Date().getHours(), keep=S.at&&r.indexOf(S.at.reg)>=0;
@@ -2411,7 +2529,7 @@ function attMarkView(){
   if(!d.staff.length) return '<div class="card empty">No staff in this register yet.'+(d.isAdmin?' Open <b>Staff &amp; access</b> to add names.':' Ask the Facility Manager to add the names.')+'</div>';
   var cnt={P:0,AB:0,WO:0,HF:0,OT:0,none:0}; staff.forEach(function(s){ var e=attEff(s.id); if(e.m) cnt[e.m]++; else cnt.none++; if(e.ot) cnt.OT++; });
   var dirty=attDirty(), canPrev=date>d.editFrom, canNext=date<d.today;
-  var row=function(s){ var e=attEff(s.id), sv=attSaved(s.id), off=s.off>=0&&s.off===wd, ch=!!a.draft[s.id];
+  var row=function(s){ var e=attEff(s.id), sv=attSaved(s.id), off=attIsOff(s,date), ch=!!a.draft[s.id];
     var tag=sv&&!sv.auto?'<span class="rsub" style="font-size:11.5px">'+(sv.sh?esc(sv.sh)+' · ':'')+attLbl(sv.m)+(sv.ot?' · '+(sv.osh?esc(sv.osh)+' · ':'')+'OT':'')+(sv.by?' — '+esc(sv.by):'')+'</span>':'';
     var b=function(m){ var on=e.m===m, c=ATT_M[m][1]; return '<button class="attb" style="'+(on?'background:'+c+';border-color:'+c+';color:#fff':'')+'" onclick="attSet(\''+jsq(s.id)+'\',\''+m+'\')">'+ATT_M[m][0]+'</button>'; };
     var ot='<button class="attb ot'+(e.ot?' on':'')+'" onclick="attOT(\''+jsq(s.id)+'\')">+OT</button>';
@@ -2445,7 +2563,7 @@ function attOT(id){ var a=S.at, e=attEff(id), n={m:e.m,ot:e.ot,sh:e.sh,osh:e.osh
   n.ot=!n.ot; n.osh=n.ot&&a.reg==='SEC'?a.shift:''; attPut(id,n); }
 function attOff(id,work){ attPut(id,{m:'WO',ot:!!work,sh:'',osh:''}); }
 function attAllP(){ var a=S.at, wd=attWd(a.date), n=0;
-  a.d.staff.forEach(function(s){ if(!attOn(s,a.date)||(s.off>=0&&s.off===wd)) return; var e=attEff(s.id); if(!e.m){ a.draft[s.id]={m:'P',ot:false,sh:'',osh:''}; n++; } });
+  a.d.staff.forEach(function(s){ if(!attOn(s,a.date)||attIsOff(s,a.date)) return; var e=attEff(s.id); if(!e.m){ a.draft[s.id]={m:'P',ot:false,sh:'',osh:''}; n++; } });
   toast(n?n+' marked Present — tap Save':'Everyone is already marked'); renderAtt(); }
 function attSaveDay(){ var a=S.at, ids=Object.keys(a.draft); if(!ids.length) return toast('No changes to save');
   var ent=ids.map(function(id){ var x=a.draft[id]; return {id:id,m:x.m,ot:x.ot,sh:x.sh,osh:x.osh}; });
@@ -2456,7 +2574,7 @@ function attTable(d){ var n=+d.to.slice(8,10), days=[]; for(var i=1;i<=n;i++) da
   var col='<colgroup><col style="width:7mm"><col style="width:10mm"><col style="width:36mm">'+days.map(function(){ return '<col>'; }).join('')+'<col style="width:13mm"></colgroup>';
   var th='<thead><tr><th>Sl.</th><th>Role</th><th>Names</th>'+days.map(function(x,i){ return '<th>'+(i+1)+'</th>'; }).join('')+'<th>No. of days present</th></tr></thead>';
   var rows=d.staff.map(function(s,k){ return '<tr><td class="c">'+('0'+(k+1)).slice(-2)+'</td><td class="c">'+esc(s.role||'')+'</td><td class="nm">'+esc(s.name)+'</td>'+
-      days.map(function(x){ if(!attOn(s,x)) return '<td style="color:#bbb">–</td>'; if(x>d.today) return s.off>=0&&attWd(x)===s.off?'<td><span style="color:#9DB8E6">W/O</span></td>':'<td></td>';
+      days.map(function(x){ if(!attOn(s,x)) return '<td style="color:#bbb">–</td>'; if(x>d.today) return attIsOff(s,x)?'<td><span style="color:#9DB8E6">W/O</span></td>':'<td></td>';
         var e=(d.marks[x]||{})[s.id]; if(!e) return '<td></td>';
         return '<td><span style="color:'+(ATT_M[e.m]||['',''])[1]+'">'+attLbl(e.m)+'</span>'+(e.ot?'<span class="ap-ot">P</span>':'')+'</td>'; }).join('')+
       '<td class="tot">'+String(attTotal(d,s))+'</td></tr>'; }).join('');
@@ -2473,7 +2591,7 @@ function attRegView(){ var a=S.at, d=a.d, cur=d.today.slice(0,7), past=d.month<c
     (past?'<button class="btn2 danger" style="width:100%;margin-top:12px" onclick="attDelMonth()">Delete '+esc(attMonthName(d.month))+' data from the app</button>':''); }
 function setPage(o){ var el=$('pgStyle'); if(!el){ el=document.createElement('style'); el.id='pgStyle'; document.head.appendChild(el); } el.textContent='@media print{@page{size:A4 '+o+';margin:0}}'; }
 function attPrint(){ var a=S.at, d=a.d;
-  var old=$('vchPrint'); if(old) old.remove(); document.body.classList.remove('vchmode');
+  var old=$('vchPrint'); if(old) old.remove(); var pp=$('payPrint'); if(pp) pp.remove(); document.body.classList.remove('vchmode','paymode');
   var el=$('attPrint'); if(el) el.remove(); el=document.createElement('div'); el.id='attPrint';
   el.innerHTML='<div class="ap-page"><div class="ap-hd"><div><div class="ap-h">REGISTER OF ATTENDANCE</div><div class="ap-m">Name of the Institute: <b>Bradman Security Force</b> &nbsp;·&nbsp; Section: <b>Sethna Power Tower</b> &nbsp;·&nbsp; Place: <b>Babusapalya</b> &nbsp;·&nbsp; Register: <b>'+esc(d.regName)+'</b></div></div>'+
     '<div class="ap-mo">FOR THE MONTH OF<br><b>'+attMonthName(d.month).toUpperCase()+'</b></div></div>'+attTable(d)+attKey()+
@@ -2492,7 +2610,7 @@ function attStaffView(){ var a=S.at, d=a.d, list=d.allStaff||[], w=(d.who||{})[a
     '<div class="rsub" style="margin-top:4px">The order here is the order in the register.</div></div>'+
     (list.length?'<div class="list">'+list.map(function(s){ var gone=s.left&&s.left<d.today;
       return '<button class="row" style="width:100%;text-align:left;'+(gone?'opacity:.55':'')+'" onclick="attStaffForm(\''+jsq(s.id)+'\')"><div class="rmain"><div class="rname">'+esc(s.name)+(s.role?' <span class="rsub">· '+esc(s.role)+'</span>':'')+'</div><div class="rsub">'+
-        (s.off>=0?'Weekly off: '+ATT_DN[s.off]+' · ':'')+(s.joined?'joined '+esc(fmtDN(s.joined)):'')+(s.left?' · left '+esc(fmtDN(s.left)):'')+(s.off<0&&!s.joined&&!s.left?'Tap to edit':'')+'</div></div><span class="chev">›</span></button>'; }).join('')+'</div>':'<div class="card empty">No names yet. Tap <b>+ Add staff</b>.</div>')+
+        (s.off>=0?'Weekly off: '+ATT_DN[s.off]+(attHK(s)?' (max 4 a month)':'')+' · ':'')+(s.joined?'joined '+esc(fmtDN(s.joined)):'')+(s.left?' · left '+esc(fmtDN(s.left)):'')+(s.off<0&&!s.joined&&!s.left?'Tap to edit':'')+'</div></div><span class="chev">›</span></button>'; }).join('')+'</div>':'<div class="card empty">No names yet. Tap <b>+ Add staff</b>.</div>')+
     '<div class="h2">Who can mark this register</div><div class="card"><div class="rsub" style="margin-bottom:6px">You (Facility Manager) can always mark. Tick the staff whose app link can mark '+esc(d.regName)+':</div>'+
     (d.names||[]).map(function(n){ var on=sel.indexOf(n)>=0; return '<button class="req" style="width:100%;text-align:left" onclick="attWhoT(\''+jsq(n)+'\')"><span class="cbox'+(on?' on':'')+'">'+svg('check',2.4)+'</span><span class="rname">'+esc(n)+'</span></button>'; }).join('')+
     '<button class="save" id="attWhoBtn" onclick="attWhoSave()">Save who can mark</button></div>'; }
@@ -2513,12 +2631,67 @@ function attStaffSave(){ var a=S.at, o={id:S.atF.id,reg:a.reg,name:$('af_name').
 function attStaffDel(){ var a=S.at; if(!confirm('Delete this name from the list?\n\nIf they worked this month, fill “Left on” instead — then the register stays right.')) return;
   call('attStaffDel',[S.pin,S.apin,S.atF.id], function(d){ closeSheet(); a.d=d; a.month=d.month; toast(d.msg); renderAtt(); }); }
 
+/* ============================================================ ITEM ICONS (v5.7) — picked from the item name, category icon if no match; admin can change */
+var IIC={
+tube:['LED tube / light','<rect class="f" x="2.5" y="9.5" width="19" height="5" rx="2.5"/><rect x="2.5" y="9.5" width="19" height="5" rx="2.5"/><path d="M5 9.5V7M19 9.5V7M5 14.5V17M19 14.5V17"/>'],
+bulb:['Bulb','<path class="f" d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/>'],
+mcb:['MCB / switch','<rect class="f" x="6.5" y="3" width="11" height="18" rx="2"/><rect x="6.5" y="3" width="11" height="18" rx="2"/><rect x="10" y="8" width="4" height="7" rx="1"/><path d="M12 8v3"/>'],
+wire:['Wire / cable','<path d="M3 17c4 0 3-8 7-8s3 8 7 8 3-6 4-7"/><circle class="f" cx="3.5" cy="17" r="2"/><circle cx="3.5" cy="17" r="2"/>'],
+socket:['Socket / plug','<rect class="f" x="4" y="4" width="16" height="16" rx="4"/><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9.5 10v2M14.5 10v2M10 16h4"/>'],
+tap:['Tap','<path class="f" d="M3 9h10a4 4 0 0 1 4 4v1h-4v-1H3z"/><path d="M3 9h10a4 4 0 0 1 4 4v1h-4v-1H3z"/><path d="M8 9V6M5.5 6h5"/><path d="M15 17.5v1.5M15 21.5v.01"/>'],
+valve:['Valve','<path class="f" d="M3 11h4l5 3 5-3h4v6h-4l-5-3-5 3H3z"/><path d="M3 11h4l5 3 5-3h4v6h-4l-5-3-5 3H3z"/><path d="M12 14V7M8.5 6h7"/>'],
+pipe:['Pipe / fitting','<path class="f" d="M3 8h9a4 4 0 0 1 4 4v9h-5v-8H3z"/><path d="M3 8h9a4 4 0 0 1 4 4v9h-5v-8H3z"/><path d="M3 7v7M10 21h7"/>'],
+tape:['Tape','<circle class="f" cx="11" cy="12" r="7"/><circle cx="11" cy="12" r="7"/><circle cx="11" cy="12" r="2.5"/><path d="M18 12h3.5"/>'],
+liquid:['Phenyl / liquid','<path class="f" d="M9.5 3h5v3l2.5 3.5V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V9.5L9.5 6z"/><path d="M9.5 3h5v3l2.5 3.5V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V9.5L9.5 6z"/><path d="M7 13h10"/>'],
+broom:['Broom','<path d="M15 2.5 11.5 12"/><path class="f" d="M8 12h7.5l2.5 9.5H5.5z"/><path d="M8 12h7.5l2.5 9.5H5.5z"/><path d="M9.5 16v5.5M13 16v5.5"/>'],
+mop:['Mop / bucket','<path class="f" d="M5 10h14l-1.5 11h-11z"/><path d="M5 10h14l-1.5 11h-11z"/><path d="M7 10a5 4 0 0 1 10 0"/><path d="M12 2v8"/>'],
+gloves:['Gloves','<path class="f" d="M8 21v-4.5L5 12.5l1.2-1.2 2.8 2V5.5a1.2 1.2 0 0 1 2.4 0V4.3a1.2 1.2 0 0 1 2.4 0v1.5a1.2 1.2 0 0 1 2.4 0V10a1.2 1.2 0 0 1 2.3 0v6.5L16.5 21z"/><path d="M8 21v-4.5L5 12.5l1.2-1.2 2.8 2V5.5a1.2 1.2 0 0 1 2.4 0V4.3a1.2 1.2 0 0 1 2.4 0v1.5a1.2 1.2 0 0 1 2.4 0V10a1.2 1.2 0 0 1 2.3 0v6.5L16.5 21z"/><path d="M11.4 5.5V11M13.8 5.8V11"/>'],
+bag:['Garbage bag','<path class="f" d="M6 9h12l-1.5 12h-9z"/><path d="M6 9h12l-1.5 12h-9z"/><path d="M9 9c0-3.5 1.2-6 3-6s3 2.5 3 6M9.5 6.5h5"/>'],
+tissue:['Tissue / paper','<rect class="f" x="4" y="9" width="16" height="12" rx="2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 9c0-3 1.5-5 3-6 1.5 1 3 3 3 6"/>'],
+paint:['Paint','<rect class="f" x="5" y="8" width="14" height="13" rx="2"/><rect x="5" y="8" width="14" height="13" rx="2"/><path d="M5 12h14M8 8V5h8v3"/>'],
+cement:['Cement / civil','<path class="f" d="M5 7h14l-1 14H6z"/><path d="M5 7h14l-1 14H6z"/><path d="M8 3h8l1 4H7z"/><path d="M9 12h6"/>'],
+leaf:['Garden','<path class="f" d="M12 21c0-6 2-10 8-12-1 6-4 10-8 12z"/><path d="M12 21c0-6 2-10 8-12-1 6-4 10-8 12z"/><path d="M12 21c0-4-2-7-7-8 0 4 3 7 7 8"/>'],
+drill:['Drill','<path class="f" d="M3 7h11v6H3z"/><path d="M3 7h11v6H3z"/><path d="M14 9h4M18 10h3.5"/><path d="M6 13l-1 7.5h5L11 13"/>'],
+ladder:['Ladder','<path d="M7.5 2.5 5.5 21.5M16.5 2.5l2 19"/><path class="f" d="M7 7h10l.5 5h-11z"/><path d="M7 7h10M6.6 12h10.9M6 17h12"/>'],
+spanner:['Tools','<path class="f" d="M14.5 3.5a4.5 4.5 0 0 0-4.2 6L3.8 16a2 2 0 0 0 2.8 2.8l6.5-6.5a4.5 4.5 0 0 0 6-4.2l-2.7 2.7-2.7-.7-.7-2.7z"/><path d="M14.5 3.5a4.5 4.5 0 0 0-4.2 6L3.8 16a2 2 0 0 0 2.8 2.8l6.5-6.5a4.5 4.5 0 0 0 6-4.2l-2.7 2.7-2.7-.7-.7-2.7z"/>'],
+cutter:['Grass cutter','<circle class="f" cx="7" cy="18" r="3"/><circle cx="7" cy="18" r="3"/><circle cx="17" cy="18" r="3"/><path d="M4 13h13l2 2M10 13l6-9h3"/>'],
+fire:['Fire extinguisher','<rect class="f" x="7.5" y="8" width="9" height="13.5" rx="2.5"/><rect x="7.5" y="8" width="9" height="13.5" rx="2.5"/><path d="M12 8V5h5M9.5 5H12M17 5l2.5 2.5"/><path d="M10 13h4"/>'],
+cctv:['CCTV camera','<path class="f" d="M3 7.5 16 4l2 6.5-13 3.5z"/><path d="M3 7.5 16 4l2 6.5-13 3.5z"/><path d="M8 13l1 4H4.5M4.5 14v6"/><path d="M18 9.5l3 1"/>'],
+motor:['Motor / pump','<circle class="f" cx="10" cy="12" r="6.5"/><circle cx="10" cy="12" r="6.5"/><circle cx="10" cy="12" r="2"/><path d="M16.5 12H21M4 20.5h13"/>'],
+borewell:['Borewell','<path class="f" d="M9 3h6v4H9z"/><path d="M9 3h6v4H9z"/><path d="M12 7v14M8 21h8"/><path d="M5 12c2 1 3 3 3 5M19 12c-2 1-3 3-3 5"/>'],
+gen:['Generator','<rect class="f" x="3" y="7" width="18" height="12" rx="2"/><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M12.5 9.5 10 13h4l-2.5 3.5"/><path d="M6 19v2M18 19v2"/>'],
+lift:['Lift','<rect class="f" x="5" y="3" width="14" height="18" rx="2"/><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18"/><path d="M8.5 9 7 10.5M8.5 9 10 10.5M15.5 15l-1.5-1.5M15.5 15l1.5-1.5"/>'],
+box:['Box / other','<path class="f" d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>']};
+var IIC_RULES=[[/\b(extinguisher|fire|hydrant|sprinkler|abc|co2)\b/,'fire'],[/\b(tube ?light|tube|batten)\b/,'tube'],[/\b(bulb|lamp|led|light|cfl|halogen|flood ?light)\b/,'bulb'],[/\b(mcb|rccb|elcb|switch|breaker|fuse|contactor|relay|starter|isolator)\b/,'mcb'],
+ [/\b(wire|cable|flexible|lugs?|conduit|insulation)\b/,'wire'],[/\b(socket|plug|holder|extension|board|spike)\b/,'socket'],[/\b(tap|faucet|cock|shower|spout|mixer)\b/,'tap'],
+ [/\b(valve|foot ?valve|nrv|float)\b/,'valve'],[/\b(pipe|elbow|tee|bend|coupler|coupling|union|reducer|socket pipe|pvc|cpvc|upvc|gi|hose|nipple|adaptor|adapter|clamp)\b/,'pipe'],
+ [/\b(teflon|tape|seal ?tape|insulation tape)\b/,'tape'],[/\b(phenyl|phenol|acid|cleaner|liquid|soap|harpic|lizol|colin|detergent|bleach|naphthalene|oil|freshner|freshener|sanitiser|sanitizer|chlorine|chemical)\b/,'liquid'],
+ [/\b(broom|brush|jhadu|scrubber|wiper)\b/,'broom'],[/\b(mop|bucket|mug|pocha)\b/,'mop'],[/\b(glove|gloves)\b/,'gloves'],[/\b(garbage|bin ?bag|cover|dustbin|bag|bags|waste)\b/,'bag'],
+ [/\b(tissue|paper|napkin|roll)\b/,'tissue'],[/\b(paint|primer|putty|enamel|emulsion|thinner|distemper)\b/,'paint'],[/\b(cement|sand|tile|tiles|brick|grout|white ?cement|civil|concrete|m-?seal|araldite)\b/,'cement'],
+ [/\b(fertili[sz]er|urea|manure|seed|plant|soil|pesticide|grass|garden|compost|pot)\b/,'leaf'],[/\b(drill|grinder|cutter machine|hammer drill|blower)\b/,'drill'],[/\b(ladder|step ?ladder)\b/,'ladder'],
+ [/\b(cutter|mower|trimmer|brush ?cutter)\b/,'cutter'],[/\b(spanner|wrench|screw ?driver|plier|plyer|hammer|tool|tools|tester|chisel|saw|file|measuring|tape measure)\b/,'spanner'],
+ [/\b(cctv|camera|dvr|nvr|hdd)\b/,'cctv'],[/\b(motor|pump|submersible|monoblock|blower motor)\b/,'motor'],[/\b(borewell|bore ?well)\b/,'borewell'],
+ [/\b(generator|dg|genset|diesel)\b/,'gen'],[/\b(lift|elevator)\b/,'lift']];
+var IIC_CAT=[[/electric/,'bulb'],[/plumb|water/,'tap'],[/house|clean/,'broom'],[/garden|landscap/,'leaf'],[/fire/,'fire'],[/cctv|camera|security/,'cctv'],[/motor|pump/,'motor'],[/paint/,'paint'],[/civil|masonry/,'cement'],[/tool|equipment/,'spanner'],[/generator|dg/,'gen'],[/lift/,'lift']];
+function itemIconKey(cat,name){ var o=(V().iconOvr||{})[cat+'|'+name]; if(o&&IIC[o]) return o;
+  var n=' '+String(name||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ')+' ';
+  for(var i=0;i<IIC_RULES.length;i++) if(IIC_RULES[i][0].test(n)) return IIC_RULES[i][1];
+  var c=String(cat||'').toLowerCase(); for(var j=0;j<IIC_CAT.length;j++) if(IIC_CAT[j][0].test(c)) return IIC_CAT[j][1];
+  return 'box'; }
+function iicSvg(k,sz){ return '<svg viewBox="0 0 24 24" width="'+(sz||22)+'" height="'+(sz||22)+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(IIC[k]||IIC.box)[1]+'</svg>'; }
+function itemIco(cat,name,sz){ return '<span class="iic'+(sz&&sz<20?' sm':'')+'">'+iicSvg(itemIconKey(cat,name),sz||22)+'</span>'; }
+function iconPick(cat,name){ if(!S.isAdmin) return; var cur=itemIconKey(cat,name); S.icoFor=[cat,name];
+  openSheet('<div class="tname" style="font-size:19px">Change icon</div><div class="rsub">'+esc(name)+' · '+esc(cat)+'</div>'+
+    '<div class="icgrid">'+Object.keys(IIC).map(function(k){ return '<button class="icpick'+(k===cur?' on':'')+'" onclick="iconSet(\''+k+'\')">'+iicSvg(k,24)+'<span>'+esc(IIC[k][0])+'</span></button>'; }).join('')+'</div>'+
+    '<div class="btns"><button class="btn2" onclick="iconSet(\'\')">Automatic</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>', true); }
+function iconSet(k){ var f=S.icoFor; call('setItemIcon',[S.pin,S.apin,f[0],f[1],k], function(r){ closeSheet(); if(S.data&&S.data.v4) S.data.v4.iconOvr=r.iconOvr; toast(r.msg); render(); }); }
+
 /* ============================================================ DESIGN: date + weather sky + festivals + splash */
 var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='5.6.1';
+var APP_VER='5.7.1';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
