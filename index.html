@@ -545,6 +545,80 @@ body>.app,body>.nav{position:relative;z-index:1}
   .pjg{color:#E2BE6A}
 }
 @media print{ html,body{background:#fff!important} body:before{display:none!important} }
+/* ---------------------------------------------------------------- STP log book (v6.1) */
+.sphero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#0E3B45,#15606D);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:10px}
+.sphero .spt{font:600 21px var(--serif)}.sphero .sps{font-size:12.5px;color:#BFD6D9;margin-top:2px}.spcount{font-size:12.5px;color:#DCEBEC}.spcount b{color:#E2BE6A;font-size:16px}
+.sptabs{margin:6px 0 10px;flex-wrap:wrap}.sptabs .sppdf{margin-left:auto}
+.spgrid{display:block}.spcol{min-width:0}
+@media screen and (min-width:1100px){ .spgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start} }
+.spmap{padding:12px 10px 10px;position:relative;overflow:hidden;--gl:#F8FBFB;--pc:#D3DCDD;--pi:#F1F5F5;--lab:#3F5055;--sub:#7D898C;--gd:#CFDCDB;--rg:#fff}
+@media (prefers-color-scheme: dark){ .spmap{--gl:#10303A;--pc:#21424A;--pi:#2B4F57;--lab:#D3E3E5;--sub:#7F9CA1;--gd:rgba(255,255,255,.06);--rg:#0E2A31} }
+.spmap svg{display:block}.spmap .gl{fill:var(--gl);stroke-width:1.6}.spmap .pc{stroke:var(--pc);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}.spmap .pi{stroke:var(--pi);stroke-width:4;fill:none;stroke-linecap:round}
+.spmap .fl{stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:3 7;animation:spflow 1s linear infinite}.spmap .tl{fill:var(--lab);font-size:9.5px;font-weight:700}.spmap .ts{fill:var(--sub);font-size:8px;font-weight:600}.spmap .gd{fill:var(--gd)}.spmap .rg{fill:var(--rg)}
+.spmap .halo{transform-box:fill-box;transform-origin:center;animation:sphalo 1.6s ease-out infinite}.spmap .bub circle{fill:#fff;animation:spbub 2.4s linear infinite}
+@keyframes spflow{to{stroke-dashoffset:-20}} @keyframes sphalo{from{transform:scale(1);opacity:.55}to{transform:scale(2.1);opacity:0}} @keyframes spbub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-44px);opacity:0}}
+.spmap .mh{display:flex;justify-content:space-between;align-items:center;margin:0 6px 4px}.spmap .mk{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);display:flex;align-items:center;gap:7px}
+.spmap .mk i{width:8px;height:8px;border-radius:50%;background:#2FA36B;animation:splv 1.2s ease-out infinite}@keyframes splv{from{box-shadow:0 0 0 0 rgba(47,163,107,.5)}to{box-shadow:0 0 0 8px rgba(47,163,107,0)}}
+.spmap .pills{display:flex;gap:5px;white-space:nowrap}.spmap .pl{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:99px}.spmap .pl.g{background:rgba(46,125,82,.12);color:#2E7D52}.spmap .pl.b{background:rgba(31,111,178,.12);color:#1F6FB2}
+.spmap .lg,.spcal .lg{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:10px;color:var(--muted);margin-top:4px}.lg span{display:flex;align-items:center;gap:4px}.lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.spsec{display:flex;align-items:center;gap:8px}.spsec i{width:10px;height:10px;border-radius:3px}
+.speqs{border-left:5px solid var(--gold);padding:2px 14px}.speq .rname,.spwk .rname{white-space:normal;overflow:visible;text-overflow:clip}.sp3card .kv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.sp3card .kv span{white-space:nowrap}
+.speq{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.speq:last-child{border:0}
+.sppw,.spvw{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;flex:none;font-size:20px;font-weight:700;color:#fff;cursor:pointer;transition:transform .12s, box-shadow .2s}
+.sppw.on{background:radial-gradient(circle at 35% 30%,#5BC48A,#2E7D52);box-shadow:0 0 0 4px rgba(46,125,82,.18),0 6px 14px rgba(46,125,82,.35)}
+.sppw.off{background:radial-gradient(circle at 35% 30%,#E07A6F,#A93226);box-shadow:0 4px 10px rgba(169,50,38,.25)}
+.sppw:active,.sppw.pushed,.btn2.pushed{transform:scale(.9)}
+.spvw .whl{width:30px;height:30px;transition:transform .6s}.spvw.op{background:radial-gradient(circle at 35% 30%,#6FB6E8,#1F6FB2);box-shadow:0 0 0 4px rgba(31,111,178,.18),0 6px 14px rgba(31,111,178,.35)}.spvw.op .whl{transform:rotate(180deg)}
+.spvw.cl{background:radial-gradient(circle at 35% 30%,#E07A6F,#A93226)}.spvw:active .whl{transform:rotate(90deg)}
+.sppw.big,.spvw.big{width:72px;height:72px;font-size:30px;margin:2px auto 8px;cursor:default}.spvw.big .whl{width:44px;height:44px;animation:spwhl 1.2s ease-in-out}@keyframes spwhl{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.spsheet{text-align:center}.spsheet h3{margin:4px 0}.spsheet .spuse,.spsheet .label{text-align:left}
+.spnum{display:inline-block;font-size:10.5px;font-weight:800;background:var(--brand);color:#E2BE6A;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.sphp{display:inline-block;font-size:10px;font-weight:700;background:var(--gold-soft);color:#6E5A2A;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.sprun{font-size:11.5px;color:#2E7D52;font-weight:700;margin-top:2px}.sprun.vb{color:#1F6FB2}.spoff{font-size:11.5px;color:#B03A2E;font-weight:700;margin-top:2px}
+@media (prefers-color-scheme: dark){ .sprun{color:#6FD69C}.sprun.vb{color:#8CC6F0}.spoff{color:#EC8A7F}.sphp{color:#E7CD8C} }
+.spdest{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:rgba(21,96,109,.12);color:#15606D}.spdest.sew{background:rgba(176,58,46,.12);color:#B03A2E}
+.spic{width:46px;height:46px;flex:none;color:#9AA6A8;display:grid;place-items:center}.spic svg{width:40px;height:40px}.spic.run{color:#15606D}
+@media (prefers-color-scheme: dark){ .spic.run{color:#7FD0D8} }
+.spic.run.blower svg{animation:spvib .14s linear infinite}.spic.run.hpump svg,.spic.run.vpump svg,.spic.run.dose svg,.spic.run.sub svg{animation:spwob .5s ease-in-out infinite alternate}
+@keyframes spvib{0%{transform:translate(0,0)}25%{transform:translate(.8px,-.5px)}50%{transform:translate(-.6px,.5px)}75%{transform:translate(.5px,.6px)}}@keyframes spwob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (prefers-reduced-motion: reduce){ .spmap *,.spic svg,.spvw .whl{animation:none!important} }
+.spstart .spops,.spops{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.spbar{display:flex;align-items:center;gap:12px}
+.sprd{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}.sprd b{color:var(--ink)}
+.spwarn{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:10px;text-align:left}
+.spuse{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}.spyn{display:flex;gap:6px}
+.spwk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;color:inherit;font:inherit;cursor:pointer}.spwk:last-of-type{border-bottom:0}
+.sptl .sptlr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}.sptl .sptlr:last-child{border:0}.sptlr>b{width:62px;color:var(--brand-2);flex:none}
+@media (prefers-color-scheme: dark){ .sptlr>b{color:#7FD0D8} }
+.spa{font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;flex:none}.spa.on{background:rgba(46,125,82,.14);color:#2E7D52}.spa.off{background:rgba(176,58,46,.12);color:#B03A2E}
+.spx{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
+.spck{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}
+.spdnav{display:flex;gap:8px;align-items:center}.spdnav .inp{flex:1}
+.sptbw{overflow-x:auto}.sptb{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}.sptb th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.sptb td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.sptb td.num{text-align:right;white-space:nowrap}.sptb i{font-style:normal;font-size:10px;font-weight:800;color:var(--muted)}.btn2.sm{padding:5px 10px;font-size:12px}
+.spcalh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.spcg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.spwd{text-align:center;font-size:10.5px;color:var(--muted);font-weight:700}
+.spcd{border:0;border-radius:10px;min-height:52px;padding:5px;text-align:left;display:flex;flex-direction:column;gap:1px;font:inherit;color:inherit;cursor:pointer;background:var(--line)}.spcd b{font-size:13px}.spcd span{font-size:9.5px;opacity:.9}
+.spcd.full{background:rgba(46,125,82,.16)}.spcd.part{background:rgba(217,164,65,.22)}.spcd.fut{opacity:.35;cursor:default}.spcd.sel{outline:2px solid var(--gold)}
+.sp3b{display:flex;gap:6px;flex-wrap:wrap}.sp3b .btn2{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}.sp3b .btn2.pri{background:#E2BE6A!important;color:#0E3B45!important}
+.sp3w{padding:0;position:relative;overflow:hidden}.sp3w canvas{display:block;touch-action:none;cursor:grab}.sp3w:fullscreen{background:#EEF2EC;border-radius:0}
+.sp3hint{position:absolute;left:12px;bottom:12px;font-size:11.5px;color:#55605F;background:rgba(255,255,255,.88);padding:6px 12px;border-radius:99px;max-width:calc(100% - 24px)}
+.sp3card{position:absolute;left:12px;top:12px;width:280px;max-width:calc(100% - 24px);background:var(--surface);border-radius:16px;box-shadow:0 14px 34px rgba(15,61,70,.25);padding:14px 16px;font-size:12.5px}.sp3card .spx{position:absolute;right:8px;top:6px}
+.spyr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}.spyr:last-of-type{border:0}.btn2.spdel{background:#FBE4E1!important;color:#B03A2E!important;border-color:#F3C2BC!important}
+#stpPrint{display:none}
+@media print{
+  body.stpmode > *:not(#stpPrint){display:none!important}
+  html,body.stpmode{background:#fff!important;margin:0!important}
+  body.stpmode #stpPrint{display:block}
+  body.stpmode:before{display:none!important}
+  #stpPrint{font:11px/1.35 Poppins,Arial,sans-serif;color:#17252B}
+  #stpPrint .spp{width:210mm;min-height:296mm;padding:12mm 12mm 10mm;box-sizing:border-box;page-break-after:always;break-after:page;position:relative}
+  #stpPrint .sph{display:flex;align-items:center;gap:12px;border-bottom:2px solid #0E3B45;padding-bottom:8px;margin-bottom:10px}#stpPrint .sph img{width:46px;height:46px;object-fit:contain}
+  #stpPrint .spht{font-weight:700;font-size:13px}#stpPrint .sphs{font:600 16px Lora,Georgia,serif;color:#0E3B45}#stpPrint .sphd{margin-left:auto;text-align:right;font-weight:700}#stpPrint .sphd i{font-weight:400;font-style:normal;color:#555;font-size:10px}
+  #stpPrint .sph2{font-weight:700;font-size:11.5px;color:#0E3B45;margin:12px 0 5px}
+  #stpPrint .spt{width:100%;border-collapse:collapse;background:transparent}#stpPrint .spt th{background:rgba(14,59,69,.08);text-align:left;font-size:10px;padding:5px 6px;border:1px solid #9FB1B4}
+  #stpPrint .spt td{padding:5px 6px;border:1px solid #9FB1B4;vertical-align:top}#stpPrint .spt td.num{text-align:right}#stpPrint .spt i{font-style:normal;color:#555;font-size:9.5px}
+  #stpPrint .spnote{font-size:9.5px;color:#555;margin-top:4px}
+  #stpPrint .spsig{display:flex;justify-content:space-between;margin-top:34px}#stpPrint .spsig span{border-top:1px solid #333;padding-top:4px;width:38%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -569,6 +643,7 @@ body>.app,body>.nav{position:relative;z-index:1}
   <button data-tab="work" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Work</span><span class="cnt" id="outCnt" style="display:none"></span></button>
   <button data-tab="cal" onclick="go('cal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span><span class="dotn" id="calDot" style="display:none"></span></button>
   <button data-tab="recent" id="navRecent" onclick="go('recent')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent</button>
+  <button data-tab="stp" id="navStp" class="dsk" onclick="openStp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>STP log</button>
   <button data-tab="prj" id="navPrj" class="dsk" onclick="openPrj()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Projects &amp; budget</button>
   <button data-tab="admin" id="navAdmin" style="display:none" onclick="go('admin')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Admin</button>
 </div></div>
@@ -716,6 +791,7 @@ function afterLoad(){
   $('navAdmin').style.display = mgr ? 'flex' : 'none';
   $('navRecent').style.display = mgr ? 'none' : 'flex';
   $('navPrj').classList.toggle('can', prjCanSee());
+  $('navStp').classList.toggle('can', stpCanSee());
   if (!mgr) { S.isAdmin=false; }
   if (mgr && S.apin && !S.isAdmin) { call('adminLogin',[S.pin,S.apin], function(){ S.isAdmin=true; showWho(); render(); }, function(){ S.apin=''; store('spt_admin',''); render(); }); }
   render();
@@ -764,6 +840,7 @@ function render(){
   if (S.tab==='recent') return renderRecent();
   if (S.tab==='admin') return renderAdmin();
   if (S.tab==='prj') return renderPrj();
+  if (S.tab==='stp') return renderStp();
   if (!S.cat) return renderHome();
   if (!S.item) return renderItems();
   return renderEntry();
@@ -1002,7 +1079,7 @@ function adminUnlock(){
   var v=$('apin').value.trim(); if(!v) return; $('aBtn').disabled=true; $('aBtn').textContent='Checking…';
   call('adminLogin',[S.pin,v], function(){ S.apin=v; store('spt_admin',v); S.isAdmin=true; showWho(); S.av='home'; renderAdmin(); toast('Admin unlocked'); });
 }
-function adminLock(){ S.prj=null; S.isAdmin=false; S.apin=''; store('spt_admin',''); showWho(); go('entry'); toast('Admin locked'); }
+function adminLock(){ S.prj=null; S.stp=null; if(S.sv==='3d') S.sv='live'; S.isAdmin=false; S.apin=''; store('spt_admin',''); showWho(); go('entry'); toast('Admin locked'); }
 function renderAdmin(){
   if (!S.isAdmin) return renderAdminLock(false);
   if (S.av==='add') return renderAddItem();
@@ -1046,6 +1123,8 @@ function renderAdmin(){
       '<button class="action" onclick="S.vch=null;S.av=\'vch\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('vch')+'</span>Payment vouchers</button>'+
       '<button class="action" onclick="openAtt()"><span class="ico">'+svg('att')+'</span>Attendance register</button>'+
       '<button class="action" onclick="openPrj()"><span class="ico">'+svg('doc')+'</span>Projects &amp; budget</button>'+
+      '<button class="action" onclick="openStp()"><span class="ico">'+svg('drop')+'</span>STP log book</button>'+
+      '<button class="action" onclick="openStp(\'3d\')"><span class="ico">'+svg('building')+'</span>STP 3D view</button>'+
       '<button class="action" onclick="S.av=\'events\';renderAdmin()"><span class="ico">'+svg('star')+'</span>Events</button>'+
       '<button class="action" onclick="S.av=\'recent\';renderAdmin()"><span class="ico">'+svg('list')+'</span>Recent entries</button>'+
       '<button class="action" onclick="refresh()"><span class="ico">'+svg('recycle')+'</span>Refresh data</button></div>'+
@@ -1516,6 +1595,7 @@ function renderWork(){
   if (mgr) tiles.push(['doc','AMC & vendors', amcLine(), '', '', "needAdmin(function(){wgo('amc')})"],
                       ['shield','Problems reported', v.openReports.length+' open', v.openReports.length?v.openReports.length+' open':'', 'bad', "needAdmin(function(){wgo('problems')})"]);
   else tiles.push(['list','My jobs', mine.length+' assigned to you','','',"S.workFilter='mine';wgo('work')"]);
+  if (stpCanSee()) tiles.push(['drop','STP log book', ((V().stp||{}).run||0)+' motor'+(((V().stp||{}).run||0)===1?'':'s')+' running · shifts, checks, works','','',"openStp()"]);
   if (!mgr && prjCanSee()) tiles.push(['doc','Projects & budget','View only — works, maintenance, savings','','','openPrj()']);
   var list = (mgr?open:open.filter(function(w){return w.to===S.who||!w.to})).slice(0,6);
   $('view').innerHTML='<div class="wgrid">'+tiles.map(function(x){ return '<button class="tile" onclick="'+x[5]+'"><span class="ico">'+svg(x[0])+'</span>'+(x[3]?'<span class="badge '+x[4]+'">'+esc(x[3])+'</span>':'')+
@@ -1932,7 +2012,7 @@ function payPrintHtml(label,p,which){ var st={Paid:'#2E7D52',Loaded:'#2C6E9B',Pe
     secs.map(function(s){ return '<span>'+esc(s)+' <b>'+inr(inc.filter(function(x){return x.section===s}).reduce(function(a,b){return a+b.amount},0))+'</b></span>'; }).join('')+'</div></div>'+summ(inc);
   pages[pages.length-1]+=grand;
   return '<div class="pp-wm"></div>'+pages.map(function(h){ return '<div class="pp-page">'+h+'</div>'; }).join(''); }
-function printClear(){ ['vchPrint','attPrint','payPrint','prjPrint'].forEach(function(id){ var e=$(id); if(e) e.remove(); }); document.body.classList.remove('vchmode','attmode','paymode','prjmode'); }
+function printClear(){ ['vchPrint','attPrint','payPrint','prjPrint','stpPrint'].forEach(function(id){ var e=$(id); if(e) e.remove(); }); document.body.classList.remove('vchmode','attmode','paymode','prjmode','stpmode'); }
 function payPrint(which){ var src=S.payPsrc, p=src==='last'?(S.payLast||{}).payments||[]:S.adm.payments, label=src==='last'?S.payLast.label:S.adm.month;
   var html=payPrintHtml(label,p,which); if(!html) return toast('No bills in '+(which===1?'Main Vendor':which===2?'the other three sections':'this list'));
   closeSheet(); printClear(); var el=document.createElement('div'); el.id='payPrint'; el.innerHTML=html; document.body.appendChild(el); document.body.classList.add('paymode'); setPage('landscape');
@@ -2598,7 +2678,7 @@ function vcPrint(again){ vcRead(); var list=S.vq.slice();
     S.vc=vcBlank(k,vcNextNo(k)); }
   var el=$('vchPrint'); if(el) el.remove(); el=document.createElement('div'); el.id='vchPrint';
   var pages=''; for(var i=0;i<list.length;i+=2) pages+='<div class="vp-page"><div class="vp-half">'+vcHtml(list[i])+'</div><div class="vp-cut"><span>✂ cut here</span></div><i class="vp-tk" style="left:0"></i><i class="vp-tk" style="right:0"></i><div class="vp-half vp-h2">'+(list[i+1]?vcHtml(list[i+1]):'')+'</div></div>';
-  var ap=$('attPrint'); if(ap) ap.remove(); var pp=$('payPrint'); if(pp) pp.remove(); var pj=$('prjPrint'); if(pj) pj.remove(); document.body.classList.remove('attmode','paymode','prjmode');
+  var ap=$('attPrint'); if(ap) ap.remove(); var pp=$('payPrint'); if(pp) pp.remove(); var pj=$('prjPrint'); if(pj) pj.remove(); var spp=$('stpPrint'); if(spp) spp.remove(); document.body.classList.remove('stpmode'); document.body.classList.remove('attmode','paymode','prjmode');
   el.innerHTML=pages; document.body.appendChild(el); document.body.classList.add('vchmode'); setPage('portrait');
   renderVch(); window.scrollTo(0,0);
   // wait until the logo is ready, so it is never missing on paper
@@ -2730,7 +2810,7 @@ function attRegView(){ var a=S.at, d=a.d, cur=d.today.slice(0,7), past=d.month<c
     (past?'<button class="btn2 danger" style="width:100%;margin-top:12px" onclick="attDelMonth()">Delete '+esc(attMonthName(d.month))+' data from the app</button>':''); }
 function setPage(o){ var el=$('pgStyle'); if(!el){ el=document.createElement('style'); el.id='pgStyle'; document.head.appendChild(el); } el.textContent='@media print{@page{size:A4 '+o+';margin:0}}'; }
 function attPrint(){ var a=S.at, d=a.d;
-  var old=$('vchPrint'); if(old) old.remove(); var pp=$('payPrint'); if(pp) pp.remove(); var pj=$('prjPrint'); if(pj) pj.remove(); document.body.classList.remove('vchmode','paymode','prjmode');
+  var old=$('vchPrint'); if(old) old.remove(); var pp=$('payPrint'); if(pp) pp.remove(); var pj=$('prjPrint'); if(pj) pj.remove(); var spp=$('stpPrint'); if(spp) spp.remove(); document.body.classList.remove('stpmode'); document.body.classList.remove('vchmode','paymode','prjmode');
   var el=$('attPrint'); if(el) el.remove(); el=document.createElement('div'); el.id='attPrint';
   el.innerHTML='<div class="ap-page"><div class="ap-hd"><div><div class="ap-h">REGISTER OF ATTENDANCE</div><div class="ap-m">Name of the Institute: <b>Bradman Security Force</b> &nbsp;·&nbsp; Section: <b>Sethna Power Tower</b> &nbsp;·&nbsp; Place: <b>Babusapalya</b> &nbsp;·&nbsp; Register: <b>'+esc(d.regName)+'</b></div></div>'+
     '<div class="ap-mo">FOR THE MONTH OF<br><b>'+attMonthName(d.month).toUpperCase()+'</b></div></div>'+attTable(d)+attKey()+
@@ -2830,7 +2910,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.0';
+var APP_VER='6.1';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -3273,6 +3353,463 @@ function pjPrint(kind,q){ var html=pjPrintHtml(kind,q);
     .then(function(){ setTimeout(go,200); }, function(){ setTimeout(go,200); });
   setTimeout(go,2500); }
 window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('prjPrint'); if(el) el.remove(); document.body.classList.remove('prjmode'); }, 1500); });
+
+var SP_IC={"blower": "<svg viewBox=\"0 0 64 64\"><g stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M18 4h18l3 6H15z\" fill=\"currentColor\" fill-opacity=\".14\"/><rect x=\"20\" y=\"10\" width=\"14\" height=\"26\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".14\"/>\n<path d=\"M22 36h10v4H22z\"/><rect x=\"14\" y=\"40\" width=\"26\" height=\"16\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".14\"/>\n<circle cx=\"27\" cy=\"48\" r=\"4.2\"/><path d=\"M27 48l2-2\"/>\n<rect x=\"42\" y=\"36\" width=\"16\" height=\"12\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M45 36v12M48 36v12M51 36v12\"/><path d=\"M58 39a3 3 0 0 1 0 6\"/>\n<path d=\"M40 52l8-4\"/><path d=\"M10 58h48\"/><path d=\"M14 56v2M40 56v2\"/></g></svg>", "vpump": "<svg viewBox=\"0 0 64 64\"><g stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M27 1h10a2 2 0 0 1 2 2v3H25V3a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\".14\"/>\n<rect x=\"24\" y=\"6\" width=\"16\" height=\"24\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M28 8v20M32 8v20M36 8v20\"/>\n<rect x=\"40\" y=\"12\" width=\"4\" height=\"6\" rx=\"1\"/>\n<path d=\"M27 30h10v4H27z\"/><path d=\"M29 34h6v3h-6z\"/>\n<path d=\"M25 37h14v13a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z\" fill=\"currentColor\" fill-opacity=\".14\"/><circle cx=\"32\" cy=\"44\" r=\"2.4\"/>\n<path d=\"M25 44h-7v-24h-4M39 44h7v-24h4\"/>\n<path d=\"M26 53l-3 5M38 53l3 5M18 58h28\"/></g></svg>", "hpump": "<svg viewBox=\"0 0 64 64\"><g stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"18\" cy=\"38\" r=\"11\" fill=\"currentColor\" fill-opacity=\".14\"/><circle cx=\"18\" cy=\"38\" r=\"4\"/>\n<path d=\"M14 27v-9h8v9\"/><path d=\"M12 18h12\"/><path d=\"M7 38H3M3 34v8\"/>\n<rect x=\"29\" y=\"30\" width=\"22\" height=\"18\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M33 30v18M37 30v18M41 30v18M45 30v18\"/>\n<path d=\"M51 31h4a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-4\" fill=\"currentColor\" fill-opacity=\".14\"/><rect x=\"36\" y=\"25\" width=\"8\" height=\"5\" rx=\"1\"/>\n<path d=\"M10 54h46\"/><path d=\"M14 49v5M48 48v6\"/></g></svg>", "sub": "<svg viewBox=\"0 0 64 64\"><g stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M24 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"/>\n<path d=\"M20 10h24v6H20z\" fill=\"currentColor\" fill-opacity=\".14\"/><rect x=\"22\" y=\"16\" width=\"20\" height=\"28\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".14\"/>\n<path d=\"M22 20h20M22 40h20\"/><path d=\"M19 44h26l2 6v4H17v-4z\" fill=\"currentColor\" fill-opacity=\".14\"/>\n<path d=\"M45 48h8v-6h4\"/><path d=\"M20 58l-2 2M32 58v2M44 58l2 2\"/><path d=\"M17 54v4h30v-4\"/>\n<path d=\"M40 8c8 0 12 4 12 12v10\"/><rect x=\"48\" y=\"30\" width=\"8\" height=\"10\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".14\"/></g></svg>", "dose": "<svg viewBox=\"0 0 64 64\"><g stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M28 4h8v8h-8z\"/><path d=\"M32 4c0-2 10-3 14 2\"/>\n<rect x=\"16\" y=\"12\" width=\"32\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\".14\"/><rect x=\"20\" y=\"16\" width=\"24\" height=\"26\" rx=\"2\"/>\n<circle cx=\"37\" cy=\"31\" r=\"4.5\"/><path d=\"M37 31l2.5-3\"/><circle cx=\"26\" cy=\"31\" r=\"2.6\"/><path d=\"M26 28.4v2\"/>\n<path d=\"M14 46h36v6H14z\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M10 58h44\"/></g></svg>"};
+/* ============================================================ STP LOG BOOK (v6.1) — live map, motors & valves, shifts, daily checks, periodic works, PDF, 3D (manager) */
+function stpCanSee(){ var w=(V()&&V().stp||{}).who; return isMgr() || (w ? (!w.length || w.indexOf(S.who)>=0) : false); }
+function openStp(v){ toTab('stp'); S.sv=v||'live'; if(S.sv==='live'||!S.stp) S.stp=null; render(); window.scrollTo(0,0); }
+function stpArgs(){ return [S.pin,S.who,S.isAdmin?S.apin:'']; }
+function stpGot(r){ S.stp=r; S.stpT0=Date.now(); if(r.msg) toast(r.msg); closeSheet(); if(S.tab==='stp') renderStp(); }
+function stpDo(fn,args,btn,label){ if(btn) btnBusy(btn,'Saving…'); call(fn,stpArgs().concat(args),stpGot,failBtn(btn,label)); }
+function stpNow(){ var P=S.stp, n=P.now, mins=Math.floor((Date.now()-(S.stpT0||Date.now()))/60000); return mins?spAddMin(n,mins):n; }
+function spMin(dt){ var p=dt.split(/[- :]/); return Date.UTC(+p[0],+p[1]-1,+p[2],+p[3],+p[4])/60000; }
+function spAddMin(dt,m){ var d=new Date((spMin(dt)+m)*60000); return d.toISOString().slice(0,10)+' '+d.toISOString().slice(11,16); }
+function spDur(m){ m=Math.max(0,Math.round(m)); var h=Math.floor(m/60), r=m%60; return h?(h+' h'+(r?' '+r+' m':'')):r+' m'; }
+function spHM(m){ m=Math.max(0,Math.round(m)); return Math.floor(m/60)+':'+('0'+m%60).slice(-2); }
+function spT12(dt){ if(!dt) return ''; var h=+dt.slice(11,13), m=dt.slice(14,16); return ((h%12)||12)+':'+m+(h<12?' am':' pm'); }
+function spIni(n){ return String(n||'').split(/\s+/).filter(Boolean).map(function(x){return x[0].toUpperCase()}).join('').slice(0,3); }
+function spEq(k){ return (S.stp&&S.stp.eq||[]).filter(function(e){return e.k===k})[0]; }
+function spOn(k){ var s=(S.stp.state||{})[k]; return !!(s&&s.on); }
+var SP_SEC={1:['Raw sewage','#A0784A'],2:['Aeration','#4E9A5E'],3:['Filtration','#2A9D9F'],4:['Treated water out','#3E8ED0']};
+var SP_WHEEL='<svg viewBox="0 0 40 40" class="whl"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="20" cy="20" r="3.6" fill="currentColor"/><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+/* ---------------------------------------------------------------- router */
+function renderStp(){
+  if (!stpCanSee()) { $('view').innerHTML='<div class="card empty">The STP log is only for the STP team.</div>'; return; }
+  if (isMgr() && !S.isAdmin) return needAdmin(function(){ openStp(S.sv); });
+  if (!S.stp) { $('view').innerHTML='<div class="card loading"><div class="spin"></div>Loading STP log…</div>';
+    return call('stpGet',stpArgs().concat([S.sv==='day'&&S.sday?S.sday:'']),function(r){ S.stp=r; S.stpT0=Date.now(); if(S.tab==='stp') renderStp(); }); }
+  var v=S.sv||'live';
+  if (v==='day') return renderStpDay();
+  if (v==='works') return renderStpWorks();
+  if (v==='3d') return renderStp3d();
+  if (S.stp.day!==S.stp.cur.day) { S.stp=null; return renderStp(); }
+  renderStpLive();
+}
+function spTabs(){ var v=S.sv||'live', mgr=isMgr()&&S.isAdmin;
+  return '<div class="filters sptabs">'+[['live','Live'],['day','Day log & calendar'],['works','Periodic works']].concat(mgr?[['3d','3D view']]:[]).map(function(x){
+    return '<button class="chip'+(v===x[0]?' on':'')+'" onclick="stpGo(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+
+    '<button class="chip sppdf" onclick="stpPrintAsk()">🖨 PDF</button></div>'; }
+function stpGo(v){ S.sv=v; if(v==='live'&&S.stp&&S.stp.day!==S.stp.cur.day) S.stp=null; if(v==='day'&&!S.sday&&S.stp) S.sday=S.stp.cur.day; stp3dStop(); renderStp(); window.scrollTo(0,0); }
+/* ---------------------------------------------------------------- live */
+function renderStpLive(){
+  var P=S.stp, sh=P.shift, cur=P.cur, run=P.eq.filter(function(e){return !e.valve&&spOn(e.k)}).length, vo=P.eq.filter(function(e){return e.valve&&spOn(e.k)}).length;
+  var h='<div class="sphero"><div><div class="spt">STP log book</div><div class="sps">'+fmtD(cur.day)+' · Shift '+cur.s+' ('+P.shiftNames[cur.s]+')'+(sh?' · '+esc(sh.op):'')+'</div></div>'+
+    '<div class="spcount"><b>'+run+'</b> running'+(vo?' · <b>'+vo+'</b> valve'+(vo>1?'s':'')+' open':'')+'</div></div>'+spTabs();
+  h+='<div class="spgrid"><div class="spcol">'+stpMap()+(sh?stpShiftBar():stpStartCard())+stpEqCards()+'</div>'+
+     '<div class="spcol">'+(sh?stpCloseCard():'')+stpCheckCard()+stpWorksCard()+stpTimeline(P.events,true)+'</div></div>';
+  $('view').innerHTML=h;
+}
+function stpStartCard(){ var P=S.stp, pr=P.present||[], opts=pr.slice();
+  (P.staff||[]).forEach(function(n){ if(opts.indexOf(n)<0) opts.push(n); });
+  return '<div class="card spstart"><div class="tname">Start shift '+P.cur.s+' · '+P.shiftNames[P.cur.s]+'</div>'+
+    '<div class="rsub">Pick who is running the STP this shift. Buttons work after the shift is started.</div>'+
+    '<div class="label" style="margin-top:10px">Operator</div><div class="spops">'+opts.map(function(n){ return '<button class="chip'+(S.spOp===n?' on':'')+'" onclick="S.spOp=this.dataset.n;renderStpLive()" data-n="'+esc(n)+'">'+(pr.indexOf(n)>=0?'✓ ':'')+esc(n)+'</button>'; }).join('')+'</div>'+
+    (pr.length?'<div class="rsub" style="margin-top:4px">✓ = marked present in today\'s attendance</div>':'<div class="rsub" style="margin-top:4px">Nobody is marked present in attendance yet — pick a name or type one.</div>')+
+    '<input class="inp" id="spOpX" placeholder="Someone else — type the name" style="margin-top:8px" value="'+(S.spOp&&opts.indexOf(S.spOp)<0?esc(S.spOp):'')+'">'+
+    '<button class="save" id="spStartB" onclick="stpStart()">Start shift '+P.cur.s+'</button></div>'; }
+function stpStart(){ var x=($('spOpX')||{}).value||''; var op=x.trim()||S.spOp||''; if(!op) return toast('Pick the operator'); stpDo('stpStartShift',[op],'spStartB','Start shift'); }
+function stpShiftBar(){ var P=S.stp, sh=P.shift;
+  return '<div class="card spbar"><span class="pill ok">Shift '+sh.s+' on</span><div class="rmain"><div class="rname">'+esc(sh.op)+'</div><div class="rsub">Started '+spT12(sh.start)+(sh.startBy&&sh.startBy!==sh.op?' by '+esc(sh.startBy):'')+' · ends '+spT12(spShiftEnd(sh.day,sh.s))+'</div></div>'+
+    '<button class="btn2" onclick="stpChangeOp()">Change</button></div>'; }
+function spShiftEnd(day,s){ return s===1?day+' 14:00':s===2?day+' 21:00':isoAdd(day,1)+' 07:00'; }
+function stpChangeOp(){ var P=S.stp, opts=(P.present||[]).slice(); (P.staff||[]).forEach(function(n){ if(opts.indexOf(n)<0) opts.push(n); });
+  openSheet('<h3>Change operator</h3><select class="inp" id="spCo">'+opts.map(function(n){return '<option'+(n===P.shift.op?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select>'+
+    '<input class="inp" id="spCoX" placeholder="Or type a name" style="margin-top:8px"><div class="btns"><button class="btn2 full pri" id="spCoB" onclick="stpDo(\'stpStartShift\',[($(\'spCoX\').value.trim()||$(\'spCo\').value)],\'spCoB\',\'Save\')">Save</button></div>'); }
+function stpEqCards(){ var P=S.stp, out='';
+  [1,2,3,4].forEach(function(sec){ var list=P.eq.filter(function(e){return e.sec===sec});
+    out+='<div class="h2 spsec"><i style="background:'+SP_SEC[sec][1]+'"></i>'+sec+' · '+SP_SEC[sec][0]+'</div><div class="card speqs" style="border-left-color:'+SP_SEC[sec][1]+'">'+list.map(stpEqRow).join('')+'</div>'; });
+  return out; }
+function stpEqRow(e){ var st=(S.stp.state||{})[e.k]||{}, on=!!st.on, num=(e.n.match(/ (\d)$/)||[])[1], name=num?e.n.replace(/ \d$/,''):e.n;
+  var mins=on&&st.at?spMin(stpNow())-spMin(st.at):0;
+  var stat=e.valve?(on?'<div class="sprun vb">● OPEN · '+spDur(mins)+'</div>':'<div class="spoff">● CLOSED</div>')
+    :(on?'<div class="sprun">● RUNNING · '+spDur(mins)+'</div>':'<div class="spoff">● STOPPED</div>');
+  var sub=e.k==='RW'?(on?'Raw tank → <span class="spdest'+(st.use===S.stp.uses[1]?' sew':'')+'">'+esc(st.use||'')+'</span>':'Raw tank → aeration tank or main sewer')
+    :{SP1:'Raw tank → sludge tanker',SP2:'Raw tank → sludge tanker',B1:'Aeration tank',B2:'Aeration tank',B3:'Aeration tank',DV:'Aeration tank → decant tank',FV:'Decant tank → filters',F1:'Decant tank → PSF / ACF',F2:'Decant tank → PSF / ACF',DP:'Chlorine',OH1:'Final tank → overhead tank',OH2:'Final tank → overhead tank',GP:'Final tank → garden'}[e.k]||'';
+  var btn=e.valve?'<button class="spvw '+(on?'op':'cl')+'" onclick="stpTap(\''+e.k+'\')" aria-label="'+esc(e.n)+'">'+SP_WHEEL+'</button>'
+    :'<button class="sppw '+(on?'on':'off')+'" onclick="stpTap(\''+e.k+'\')" aria-label="'+esc(e.n)+'">⏻</button>';
+  var ic=e.icon&&SP_IC[e.icon]?'<div class="spic '+e.icon+(on?' run':'')+'">'+SP_IC[e.icon]+'</div>':'';
+  return '<div class="speq">'+btn+'<div class="rmain"><div class="rname">'+esc(name)+(num?'<span class="spnum">'+num+'</span>':'')+(e.hp?'<span class="sphp">'+e.hp+'</span>':'')+'</div><div class="rsub">'+sub+'</div>'+stat+'</div>'+ic+'</div>'; }
+function stpTap(k){ var P=S.stp, e=spEq(k), on=spOn(k), st=P.state[k]||{};
+  if (stpNow()>=spShiftEnd(P.cur.day,P.cur.s)) { toast('New shift has started — loading'); S.stp=null; return renderStp(); }
+  if (!P.shift) { toast('Start the shift first'); var b=$('spStartB'); if(b) b.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  var act=e.valve?(on?'CLOSE':'OPEN'):(on?'OFF':'ON'), verb=e.valve?(on?'Close':'Open'):(on?'Turn OFF':'Turn ON');
+  var others=e.grp&&!on?P.eq.filter(function(o){return o.grp===e.grp&&o.k!==k&&spOn(o.k)}):[];
+  var h='<div class="spsheet"><div class="'+(e.valve?'spvw big '+(on?'op':'cl'):'sppw big '+(on?'on':'off'))+'">'+(e.valve?SP_WHEEL:'⏻')+'</div><h3>'+verb+' '+esc(e.n)+'?</h3>'+
+    (on?'<div class="rsub">'+(e.valve?'Open':'Running')+' since '+spT12(st.at)+' · '+spDur(spMin(stpNow())-spMin(st.at))+(st.use?' · '+esc(st.use):'')+'</div>':'<div class="rsub">Time is saved now: '+spT12(stpNow())+' · '+esc(P.shift.op)+'</div>');
+  if (e.use && !on) h+='<div class="label" style="margin-top:12px">Where is the water going?</div><div class="spuse">'+P.uses.map(function(u,i){ return '<button class="chip'+(i===0?' on':'')+'" data-u="'+esc(u)+'" onclick="document.querySelectorAll(\'.spuse .chip\').forEach(function(c){c.classList.remove(\'on\')});this.classList.add(\'on\');$(\'spWhyW\').style.display='+(i?'\'block\'':'\'none\'')+'">'+esc(u)+'</button>'; }).join('')+'</div>'+
+    '<div id="spWhyW" style="display:none"><div class="label">Why to the main sewer?</div><input class="inp" id="spWhy" placeholder="e.g. raw tank overflowing"></div>';
+  if (others.length) h+='<div class="spwarn">'+others.map(function(o){return esc(o.n)}).join(', ')+(others.length>1?' are':' is')+' running. It will be turned OFF at the same time (change-over).</div>';
+  h+='<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="spTapB" onclick="stpTapGo(\''+k+'\',\''+act+'\')">'+verb+'</button></div></div>';
+  openSheet(h); }
+function stpTapGo(k,act){ var opt={}, e=spEq(k);
+  if (e.use && act==='ON') { var c=document.querySelector('.spuse .chip.on'); opt.use=c?c.dataset.u:''; opt.reason=($('spWhy')||{}).value||''; if(opt.use===S.stp.uses[1]&&!opt.reason.trim()) return toast('Write why it is going to the main sewer'); }
+  if (e.grp && act==='ON') opt.alsoOff=S.stp.eq.filter(function(o){return o.grp===e.grp&&o.k!==k&&spOn(o.k)}).map(function(o){return o.k});
+  var b=$('spTapB'); if(b) b.classList.add('pushed');
+  stpDo('stpToggle',[k,act,opt],'spTapB','Try again'); }
+function stpCloseCard(){ var sh=S.stp.shift;
+  return '<div class="card spclose"><div class="tname">Close shift '+sh.s+' &amp; sign</div><div class="rsub">At the end of the shift: flow meter, energy meter and your sign. Start readings come from the last shift.</div>'+
+    '<div class="sprd"><span>Flow start <b>'+(sh.f0===''?'—':sh.f0+' m³')+'</b></span><span>Energy start <b>'+(sh.e0===''?'—':sh.e0+' kWh')+'</b></span></div>'+
+    '<button class="save" onclick="stpCloseAsk()">Close shift &amp; sign</button></div>'; }
+function stpCloseAsk(){ var sh=S.stp.shift;
+  openSheet('<h3>Close shift '+sh.s+' · '+esc(sh.op)+'</h3>'+
+    '<div class="field two"><div><div class="label">Flow meter now (m³)</div><input class="inp" id="spF" inputmode="decimal" oninput="stpCalc()" placeholder="'+(sh.f0===''?'':sh.f0)+'"></div>'+
+    '<div><div class="label">Energy meter now (kWh)</div><input class="inp" id="spE" inputmode="decimal" oninput="stpCalc()" placeholder="'+(sh.e0===''?'':sh.e0)+'"></div></div>'+
+    '<div class="rsub" id="spCalc">'+(sh.f0===''?'First shift: this reading becomes the start for the next shift.':'Start: '+sh.f0+' m³'+(sh.e0!==''?' · '+sh.e0+' kWh':''))+'</div>'+
+    '<div class="field"><div class="label">Sign — operator\'s name</div><input class="inp" id="spSg" value="'+esc(sh.op)+'"></div>'+
+    '<div class="field"><div class="label">Note (optional)</div><input class="inp" id="spNt" placeholder="anything to hand over"></div>'+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="spClB" onclick="stpDo(\'stpCloseShift\',[{flow:$(\'spF\').value,kwh:$(\'spE\').value,sign:$(\'spSg\').value,note:$(\'spNt\').value}],\'spClB\',\'Close & sign\')">Close &amp; sign</button></div>'); }
+function stpCalc(){ var sh=S.stp.shift, f=parseFloat($('spF').value), e=parseFloat($('spE').value), t=[];
+  if(sh.f0!==''&&!isNaN(f)) t.push((f<sh.f0?'⚠ lower than start':'Water this shift: '+(Math.round((f-sh.f0)*100)/100)+' m³ ('+Math.round((f-sh.f0)*1000).toLocaleString('en-IN')+' L)'));
+  if(sh.e0!==''&&!isNaN(e)) t.push(e<sh.e0?'⚠ energy lower than start':'Energy: '+(Math.round((e-sh.e0)*100)/100)+' kWh');
+  $('spCalc').textContent=t.join(' · ')||'Start: '+sh.f0+' m³'; }
+function stpCheckCard(day){ var P=S.stp, c=P.check||{}, d=day||P.day, yn=function(id,v){ return '<div class="seg spyn" id="'+id+'">'+['Yes','No'].map(function(x){ return '<button class="chip'+(v===x?' on':'')+'" onclick="this.parentNode.querySelectorAll(\'.chip\').forEach(function(b){b.classList.remove(\'on\')});this.classList.add(\'on\')">'+x+'</button>'; }).join('')+'</div>'; };
+  return '<div class="card spcheck"><div class="tname">Daily checks · '+fmtD(d,false)+'</div>'+(c.by?'<div class="rsub">Saved by '+esc(c.by)+'</div>':'<div class="rsub">Once a day</div>')+
+    '<div class="field two"><div><div class="label">MLSS (ml/L)</div><input class="inp" id="spM" inputmode="decimal" value="'+esc(c.mlss||'')+'"></div><div><div class="label">Bar screen chamber cleaned</div>'+yn('spBar',c.bar)+'</div></div>'+
+    '<div class="field two"><div><div class="label">Chemical added</div><input class="inp" id="spCh" placeholder="e.g. chlorine 2 kg" value="'+esc(c.chem||'')+'"></div><div><div class="label">Sludge removed</div>'+yn('spSl',c.sludge)+'</div></div>'+
+    '<div class="field"><div class="label">Remarks</div><input class="inp" id="spRm" value="'+esc(c.rem||'')+'"></div>'+
+    '<button class="save" id="spCkB" onclick="stpSaveCheck(\''+d+'\')">Save daily checks</button></div>'; }
+function spYN(id){ var c=document.querySelector('#'+id+' .chip.on'); return c?c.textContent:''; }
+function stpSaveCheck(d){ stpDo('stpSaveCheck',[d,{mlss:$('spM').value,bar:spYN('spBar'),chem:$('spCh').value,sludge:spYN('spSl'),rem:$('spRm').value}],'spCkB','Save daily checks'); }
+function spWState(w){ return w.state==='late'?['bad','Overdue · was due '+fmtD(w.next,false)]:w.state==='soon'?['warn','Due '+fmtD(w.next,false)]:w.state==='ok'?['ok','Next '+fmtD(w.next,false)+' '+w.next.slice(0,4)]:['neutral','No date yet']; }
+function stpWorksCard(){ var W=S.stp.works, late=W.filter(function(w){return w.state==='late'||w.state==='soon'});
+  return '<div class="card spworks"><div class="tname">Periodic works</div><div class="rsub">'+(late.length?late.length+' due or overdue':'Cleaning, chemical wash, blower and diffuser work')+'</div>'+
+    W.map(function(w){ var s=spWState(w); return '<button class="spwk" onclick="stpWorkForm(\''+w.k+'\')"><div class="rmain"><div class="rname">'+esc(w.n)+'</div><div class="rsub">'+(w.last?'Last '+fmtDN(w.last.date)+' · '+esc(w.last.by==='Vendor'&&w.last.vendor?w.last.vendor:w.last.by):'Not recorded yet')+' · every '+w.months+' mo</div></div><span class="pill '+s[0]+'">'+s[1]+'</span></button>'; }).join('')+
+    '<button class="btn2 full" style="margin-top:8px" onclick="stpGo(\'works\')">Open register</button></div>'; }
+function stpWorkForm(k){ var W=S.stp.works, adm=isMgr()&&S.isAdmin, t=S.stp.cur.day;
+  openSheet('<h3>Record periodic work</h3><div class="field"><div class="label">Work</div><select class="inp" id="swK">'+W.map(function(w){return '<option value="'+w.k+'"'+(w.k===k?' selected':'')+'>'+esc(w.n)+'</option>'}).join('')+'</select></div>'+
+    '<div class="field two"><div><div class="label">Date done</div><input class="inp" type="date" id="swD" value="'+t+'" max="'+t+'"'+(adm?'':' min="'+isoAdd(t,-7)+'"')+'></div><div><div class="label">Done by</div><select class="inp" id="swB" onchange="$(\'swVw\').style.display=this.value===\'Vendor\'?\'block\':\'none\'"><option>In-house</option><option>Vendor</option></select></div></div>'+
+    '<div class="field" id="swVw" style="display:none"><div class="label">Vendor name</div><input class="inp" id="swV"></div>'+
+    '<div class="field"><div class="label">What was done</div><input class="inp" id="swW" placeholder="e.g. sludge removed, diffuser pipe fixed"></div>'+
+    '<div class="field"><div class="label">Parts replaced (if any)</div><input class="inp" id="swP"></div>'+
+    '<div class="field two"><div><div class="label">Cost (₹)</div><input class="inp" id="swC" inputmode="numeric"></div><div><div class="label">Bill / invoice no.</div><input class="inp" id="swI"></div></div>'+
+    (adm?'<label class="spck"><input type="checkbox" id="swPa"> Entered from a paper record (old book / bill)</label>':'')+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="swSv" onclick="stpWorkSave()">Save</button></div>'); }
+function stpWorkSave(){ stpDo('stpWorkSave',[{k:$('swK').value,date:$('swD').value,by:$('swB').value,vendor:$('swV').value,what:$('swW').value,parts:$('swP').value,cost:$('swC').value,bill:$('swI').value,paper:!!($('swPa')&&$('swPa').checked)}],'swSv','Save'); }
+function stpTimeline(ev,live){ var adm=isMgr()&&S.isAdmin;
+  var list=ev.slice().reverse();
+  return '<div class="card sptl"><div class="tname">'+(live?'Today\'s entries':'Entries')+'</div>'+(list.length?list.map(function(e){ var on=e.a==='ON'||e.a==='OPEN';
+    return '<div class="sptlr"><b>'+spT12(e.t)+'</b><span class="spa '+(on?'on':'off')+'">'+e.a+'</span><div class="rmain"><div class="rname">'+esc(e.eq)+(e.use?' <span class="rsub">→ '+esc(e.use)+'</span>':'')+'</div><div class="rsub">'+esc(e.op)+(e.by&&e.by!==e.op?' · entered by '+esc(e.by):'')+(e.min!==''&&!on?' · ran '+spDur(e.min):'')+(e.why?' · '+esc(e.why):'')+(e.src&&e.src!=='App'?' · '+esc(e.src):'')+'</div></div>'+
+      (adm?'<button class="spx" onclick="stpDelEv(\''+e.id+'\')" aria-label="Delete">×</button>':'')+'</div>'; }).join(''):'<div class="rsub" style="padding:8px 0">Nothing yet</div>')+'</div>'; }
+function stpDelEv(id){ if(!confirm('Delete this entry? Running hours and the live status are worked out again.')) return; call('stpEventDel',stpArgs().concat([id,S.stp.day]),stpGot); }
+/* ---------------------------------------------------------------- live map (same drawing as the preview) */
+function stpMap(){ var P=S.stp, on=spOn, st=P.state||{}, rw=st.RW||{}, rwA=on('RW')&&rw.use!==P.uses[1], rwS=on('RW')&&rw.use===P.uses[1];
+  var bl=on('B1')||on('B2')||on('B3'), fp=on('F1')||on('F2'), oh=on('OH1')||on('OH2');
+  var nb=P.eq.filter(function(e){return !e.valve&&on(e.k)}).length, vo=P.eq.filter(function(e){return e.valve&&on(e.k)}).length;
+  var pipe=function(d,c,f){ return '<path d="'+d+'" class="pc"/><path d="'+d+'" class="pi"/>'+(f?'<path class="fl" d="'+d+'" stroke="'+c+'"/>':''); };
+  var tank=function(x,y,w,h,l,s,g,n){ var wy=y+h*(1-l); return '<g filter="url(#spsh)"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" class="gl" stroke="'+s+'"/></g><rect x="'+(x+2.5)+'" y="'+wy+'" width="'+(w-5)+'" height="'+(y+h-wy-2.5)+'" rx="7" fill="url(#'+g+')"/><rect x="'+(x+5)+'" y="'+(y+6)+'" width="3" height="'+(h-14)+'" rx="1.5" fill="#fff" opacity=".55"/><text class="tl" x="'+(x+w/2)+'" y="'+(y-6)+'" text-anchor="middle">'+n+'</text>'; };
+  var node=function(cx,cy,s,lab,lx,ly){ var col={run:'#2FA36B',stop:'#C0392B',open:'#2E86D1'}[s], g={run:'spng',stop:'spnr',open:'spnb'}[s];
+    var o=(s!=='stop'?'<circle class="halo" cx="'+cx+'" cy="'+cy+'" r="8" fill="none" stroke="'+col+'" stroke-width="2"/>':'')+'<circle cx="'+cx+'" cy="'+cy+'" r="8.5" class="rg" filter="url(#spsh)"/><circle cx="'+cx+'" cy="'+cy+'" r="6" fill="url(#'+g+')"/>';
+    o+=s==='open'?'<g stroke="#fff" stroke-width="1.2" stroke-linecap="round"><circle cx="'+cx+'" cy="'+cy+'" r="3.4" fill="none"/><path d="M'+(cx-3.4)+' '+cy+'h6.8M'+cx+' '+(cy-3.4)+'v6.8"/></g>':s==='run'?'<path d="M'+(cx-1.6)+' '+(cy-2.6)+'L'+(cx+2.8)+' '+cy+'L'+(cx-1.6)+' '+(cy+2.6)+'Z" fill="#fff"/>':'<rect x="'+(cx-2.2)+'" y="'+(cy-2.2)+'" width="4.4" height="4.4" rx="1" fill="#fff"/>';
+    if(lab){ lx=lx==null?cx:lx; ly=ly==null?cy+19:ly; var w=lab.length*5.6+10; o+='<rect x="'+(lx-w/2)+'" y="'+(ly-8.5)+'" width="'+w+'" height="12" rx="6" fill="'+col+'" opacity=".14"/><text x="'+lx+'" y="'+(ly+.5)+'" text-anchor="middle" style="fill:'+col+';font-size:8px;font-weight:800">'+lab+'</text>'; }
+    return o; };
+  var lab=function(a,b,c){ return on(a)?a:on(b)?b:c; };
+  var s='<svg viewBox="-14 0 374 252" width="100%"><defs><pattern id="spdots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" class="gd"/></pattern>'+
+    '<filter id="spsh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#0F3D46" flood-opacity=".16"/></filter>'+
+    [['spgr','#D9B88F','#9C7550'],['spga','#B4DEB0','#56A066'],['spgd','#BFE6E4','#4FAEAD'],['spgf','#B5DDF4','#3E8ED0']].map(function(g){return '<linearGradient id="'+g[0]+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></linearGradient>'}).join('')+
+    [['spng','#6FD69C','#238A55'],['spnr','#EC8A7F','#B0322A'],['spnb','#86C4F0','#1F6FB2']].map(function(g){return '<radialGradient id="'+g[0]+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></radialGradient>'}).join('')+
+    '</defs><rect x="-14" y="0" width="374" height="252" fill="url(#spdots)"/>'+
+    pipe('M-12 52 H10','#9A6A3A',true)+pipe('M86 70 H118','#B8875A',rwA)+pipe('M206 58 H236','#5FA36A',on('DV'))+pipe('M272 100 V146','#2A9D9F',on('FV'))+pipe('M236 186 H210','#2A9D9F',fp)+
+    pipe('M118 186 H82','#3E8ED0',oh)+pipe('M164 214 V240','#3E8ED0',on('GP'))+pipe('M32 100 V128','#B8875A',rwS)+pipe('M150 104 V114','#E8EEF0',bl)+pipe('M84 100 V114','#B8875A',false)+
+    tank(10,30,76,70,.62,'#B8875A','spgr','Raw tank')+tank(118,24,88,76,.74,'#5FA36A','spga','Aeration tank')+
+    (bl?'<g class="bub">'+[130,143,156,169,182,195].map(function(x,i){return '<circle cx="'+x+'" cy="92" r="'+(1.6+(i%3)*.4)+'" style="animation-delay:'+(i*.37)+'s"/>'}).join('')+'</g>':'')+
+    tank(236,30,72,70,.55,'#2A9D9F','spgd','Decant tank')+
+    [238,268].map(function(x){ return '<g filter="url(#spsh)"><rect x="'+x+'" y="146" width="22" height="60" rx="11" class="gl" stroke="#2A9D9F"/></g><rect x="'+(x+3)+'" y="156" width="16" height="46" rx="8" fill="url(#spgd)" opacity=".8"/>'; }).join('')+
+    '<text class="tl" x="264" y="140" text-anchor="middle">PSF · ACF</text>'+tank(118,152,92,62,.7,'#3E8ED0','spgf','Final water tank')+tank(10,160,72,44,oh?.55:.35,'#3E8ED0','spgf','Overhead tank')+
+    '<text class="ts" x="178" y="244">Garden</text><text class="ts" x="-12" y="143">↓ main sewer (excess)</text><text class="ts" x="-12" y="46">in</text>'+
+    node(102,70,on('RW')?'run':'stop','RW')+node(221,58,on('DV')?'open':'stop','DV')+node(272,122,on('FV')?'open':'stop','FV',284,126)+node(223,186,fp?'run':'stop',lab('F1','F2','F'))+
+    node(100,186,oh?'run':'stop',lab('OH1','OH2','OH'))+node(164,230,on('GP')?'run':'stop','G',150,234)+node(32,114,rwS?'run':'stop','')+node(150,114,bl?'run':'stop',bl?(on('B1')?'B1':on('B2')?'B2':'B3'):'B',150,133)+
+    node(84,114,on('SP1')||on('SP2')?'run':'stop','SP',84,133)+node(300,224,on('DP')?'run':'stop','DP',300,243)+'</svg>';
+  return '<div class="card spmap"><div class="mh"><div class="mk"><i class="lv"></i>LIVE STP</div><div class="pills"><span class="pl g">'+nb+' running</span>'+(vo?'<span class="pl b">'+vo+' valve'+(vo>1?'s':'')+' open</span>':'')+'</div></div>'+s+
+    '<div class="lg"><span><i style="background:#2FA36B"></i>Running</span><span><i style="background:#C0392B"></i>Stopped</span><span><i style="background:#2E86D1"></i>Valve open</span><span><i style="background:#9A6A3A"></i>Sewage in 24×7</span></div></div>'; }
+/* ---------------------------------------------------------------- day log & calendar */
+function spIntervals(events, before, day, nowDt){        // ON→OFF pairs for one log day (7 am to 7 am), clipped to the day
+  var w0=day+' 07:00', w1=isoAdd(day,1)+' 07:00', end=nowDt&&nowDt<w1?nowDt:w1, out={}, open={};
+  Object.keys(before||{}).forEach(function(k){ if(before[k].on) open[k]={on:before[k].at,use:before[k].use,pre:1,onBy:''}; });
+  events.forEach(function(e){ var q=spEqOf(e.k), on=q&&q.valve?e.a==='OPEN':e.a==='ON';
+    if(on){ open[e.k]={on:e.t,use:e.use,onBy:e.op}; return; }
+    var o=open[e.k]; (out[e.k]=out[e.k]||[]).push({on:o?o.on:'',off:e.t,use:o?o.use:e.use,pre:o&&o.pre,onBy:o?o.onBy:'',offBy:e.op}); open[e.k]=null; });
+  Object.keys(open).forEach(function(k){ var o=open[k]; if(o) (out[k]=out[k]||[]).push({on:o.on,off:'',use:o.use,pre:o.pre,onBy:o.onBy,still:1}); });
+  Object.keys(out).forEach(function(k){ out[k].forEach(function(r){ var a=r.on&&r.on>w0?r.on:w0, b=r.off||end; if(b>end) b=end; r.mins=Math.max(0,spMin(b)-spMin(a)); }); });
+  return out; }
+function spEqOf(k){ return (S.stp&&S.stp.eq||STP_EQ_C).filter(function(e){return e.k===k})[0]; }
+var STP_EQ_C=[];
+function renderStpDay(){ var P=S.stp, d=P.day, mgr=isMgr()&&S.isAdmin;
+  var h='<div class="sphero"><div><div class="spt">STP log book</div><div class="sps">Day log · '+fmtD(d)+' '+d.slice(0,4)+' (7 am to 7 am)</div></div></div>'+spTabs();
+  h+='<div class="spgrid"><div class="spcol">'+stpCal()+'</div><div class="spcol">'+
+    '<div class="card spdnav"><button class="btn2" onclick="stpDay(\''+isoAdd(d,-1)+'\')">‹ Prev</button><input class="inp" type="date" value="'+d+'" max="'+P.cur.day+'" onchange="stpDay(this.value)"><button class="btn2" '+(d>=P.cur.day?'disabled':'')+' onclick="stpDay(\''+isoAdd(d,1)+'\')">Next ›</button></div>'+
+    stpDayBody(P.events,P.before,P.shifts,P.check,d,d===P.cur.day?stpNow():'')+
+    (mgr?'<button class="btn2 full" style="margin-top:10px" onclick="stpMissedForm()">＋ Add a missed entry</button>':'')+stpTimeline(P.events,false)+(mgr?stpYearCard():'')+
+    (d!==P.cur.day||1?stpCheckCard(d):'')+'</div></div>';
+  $('view').innerHTML=h; }
+function stpDay(d){ if(!d) return; S.sday=d; S.sv='day'; S.stp=null; renderStp(); }
+function stpDayBody(ev,before,shifts,check,d,nowDt){ var P=S.stp, iv=spIntervals(ev,before,d,nowDt), rows='';
+  P.eq.forEach(function(e){ var l=iv[e.k]||[]; if(!l.length) return; var tot=l.reduce(function(a,b){return a+b.mins},0);
+    var split=''; if(e.use){ var at=0,sl=0; l.forEach(function(r){ if(r.use===P.uses[1]) sl+=r.mins; else at+=r.mins; }); split=' <span class="rsub">(AT '+spHM(at)+' · SL '+spHM(sl)+')</span>'; }
+    rows+='<tr><td><b>'+esc(e.n)+'</b></td><td>'+l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.onBy?' <i>'+spIni(r.onBy)+'</i>':''))+' → '+(r.still?(nowDt?'running':'after 7 am'):spT12(r.off)+(r.offBy?' <i>'+spIni(r.offBy)+'</i>':''))+(e.use&&r.use?' <span class="spdest'+(r.use===P.uses[1]?' sew':'')+'">'+(r.use===P.uses[1]?'SL':'AT')+'</span>':''); }).join('<br>')+'</td><td class="num">'+spHM(tot)+split+'</td></tr>'; });
+  var sh=[1,2,3].map(function(s){ var r=shifts.filter(function(x){return x.s===s})[0];
+    return '<tr><td>Shift '+s+'<div class="rsub">'+P.shiftNames[s]+'</div></td><td>'+(r?esc(r.op):'—')+'</td><td>'+(r&&r.f0!==''?r.f0:'—')+' → '+(r&&r.f1!==''?r.f1:'—')+'</td><td class="num">'+(r&&r.water!==''?r.water+' m³':'—')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh+' kWh':'—')+'</td><td>'+(r?(r.status==='Signed'?'<span class="pill ok">'+esc(r.sign)+'</span>':r.status==='Open'?'<span class="pill blue">On now</span>':'<span class="pill bad">Not signed</span>'):'')+'</td></tr>'; }).join('');
+  var c=check||{};
+  return '<div class="card"><div class="tname">Motors &amp; valves</div>'+(rows?'<div class="sptbw"><table class="sptb"><tr><th>Equipment</th><th>ON → OFF (initials)</th><th>Hours</th></tr>'+rows+'</table></div>':'<div class="rsub" style="padding:6px 0">No motor or valve entries this day</div>')+'</div>'+
+    '<div class="card"><div class="tname">Shifts</div><div class="sptbw"><table class="sptb"><tr><th>Shift</th><th>Operator</th><th>Flow meter</th><th>Water</th><th>Energy</th><th>Sign</th></tr>'+sh+'</table></div></div>'+
+    '<div class="card"><div class="tname">Daily checks</div><div class="kv"><b>MLSS</b><span>'+(c.mlss?esc(c.mlss)+' ml/L':'—')+'</span><b>Bar screen chamber cleaned</b><span>'+(c.bar||'—')+'</span><b>Chemical added</b><span>'+esc(c.chem||'—')+'</span><b>Sludge removed</b><span>'+(c.sludge||'—')+'</span><b>Remarks</b><span>'+esc(c.rem||'—')+'</span></div></div>'; }
+function stpCal(){ var P=S.stp, ym=(S.scal||P.day.slice(0,7)), D=(S.stpMon&&S.stpMon.ym===ym)?S.stpMon.days:null;
+  if(!D){ var fromP=P.days||{}; if(Object.keys(fromP).some(function(k){return k.slice(0,7)===ym}) || ym===P.cur.day.slice(0,7)) D=fromP;
+    else { call('stpMonth',stpArgs().concat([ym]),function(r){ S.stpMon=r; if(S.tab==='stp'&&S.sv==='day') renderStpDay(); }); D={}; } }
+  var p=ym.split('-'), first=new Date(Date.UTC(+p[0],+p[1]-1,1)).getUTCDay(), n=new Date(Date.UTC(+p[0],+p[1],0)).getUTCDate(), cells='';
+  for(var i=0;i<first;i++) cells+='<div></div>';
+  for(var d=1;d<=n;d++){ var iso=ym+'-'+('0'+d).slice(-2), x=D[iso], fut=iso>P.cur.day, cls=fut?'fut':!x?'none':x.sg>=3?'full':(x.sg||x.ev)?'part':'none';
+    cells+='<button class="spcd '+cls+(iso===P.day?' sel':'')+'" '+(fut?'disabled':'onclick="stpDay(\''+iso+'\')"')+'><b>'+d+'</b>'+(x&&!fut?'<span>'+(x.sg?x.sg+'/3 ✓':'')+(x.ns?' '+x.ns+'✗':'')+'</span>'+(x.w?'<span>'+x.w+' m³</span>':''):'')+'</button>'; }
+  var mv=function(k){ var y=+p[0], m=+p[1]+k; if(m<1){m=12;y--;} if(m>12){m=1;y++;} return y+'-'+('0'+m).slice(-2); };
+  return '<div class="card spcal"><div class="spcalh"><button class="btn2" onclick="S.scal=\''+mv(-1)+'\';renderStpDay()">‹</button><b>'+['January','February','March','April','May','June','July','August','September','October','November','December'][+p[1]-1]+' '+p[0]+'</b><button class="btn2" '+(mv(1)>P.cur.day.slice(0,7)?'disabled':'')+' onclick="S.scal=\''+mv(1)+'\';renderStpDay()">›</button></div>'+
+    '<div class="spcg">'+['S','M','T','W','T','F','S'].map(function(w){return '<div class="spwd">'+w+'</div>'}).join('')+cells+'</div>'+
+    '<div class="lg" style="margin-top:8px"><span><i style="background:#2E7D52"></i>All 3 shifts signed</span><span><i style="background:#D9A441"></i>Part</span><span><i style="background:#C9CFD0"></i>No entries</span></div></div>'; }
+function stpMissedForm(){ var P=S.stp;
+  openSheet('<h3>Add a missed entry</h3><div class="rsub">When someone forgot to press the button. The time you type is saved.</div>'+
+    '<div class="field"><div class="label">Motor / valve</div><select class="inp" id="smK" onchange="$(\'smUw\').style.display=this.value===\'RW\'?\'block\':\'none\'">'+P.eq.map(function(e){return '<option value="'+e.k+'">'+esc(e.n)+'</option>'}).join('')+'</select></div>'+
+    '<div class="field two"><div><div class="label">Action</div><select class="inp" id="smA"><option value="ON">ON / OPEN</option><option value="OFF">OFF / CLOSE</option></select></div><div><div class="label">Date &amp; time</div><input class="inp" type="datetime-local" id="smT" value="'+P.day+'T07:00" max="'+stpNow().replace(' ','T')+'"></div></div>'+
+    '<div class="field" id="smUw" style="display:'+(P.eq[0].k==='RW'?'block':'none')+'"><div class="label">Raw water to</div><select class="inp" id="smU">'+P.uses.map(function(u){return '<option>'+esc(u)+'</option>'}).join('')+'</select></div>'+
+    '<div class="field"><div class="label">Note</div><input class="inp" id="smN" placeholder="why it was missed"></div><label class="spck"><input type="checkbox" id="smP"> Entered from a paper record</label>'+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="smB" onclick="stpMissedGo()">Add entry</button></div>'); }
+function stpMissedGo(){ var k=$('smK').value, e=spEq(k), a=$('smA').value; if(e.valve) a=a==='ON'?'OPEN':'CLOSE';
+  stpDo('stpAddMissed',[{k:k,a:a,dt:$('smT').value,use:$('smU').value,note:$('smN').value,paper:$('smP').checked}],'smB','Add entry'); }
+/* ---------------------------------------------------------------- periodic works register */
+function renderStpWorks(){ var P=S.stp, mgr=isMgr()&&S.isAdmin, L=P.workLog||[];
+  var h='<div class="sphero"><div><div class="spt">STP log book</div><div class="sps">Periodic works register</div></div><button class="btn2 pri" onclick="stpWorkForm(\'\')">＋ Record work done</button></div>'+spTabs();
+  h+='<div class="card"><div class="sptbw"><table class="sptb"><tr><th>Work</th><th>Every</th><th>Last done</th><th>Next due</th><th></th></tr>'+P.works.map(function(w){ var s=spWState(w);
+    return '<tr><td><b>'+esc(w.n)+'</b><div class="rsub">'+w.count+' time'+(w.count===1?'':'s')+' recorded</div></td><td>'+(mgr?'<button class="btn2 sm" onclick="stpFreqAsk(\''+w.k+'\','+w.months+')">'+w.months+' mo ✎</button>':w.months+' mo')+'</td><td>'+(w.last?fmtDN(w.last.date)+'<div class="rsub">'+esc(w.last.by==='Vendor'?w.last.vendor:'In-house')+'</div>':'—')+'</td><td><span class="pill '+s[0]+'">'+s[1]+'</span></td><td><button class="btn2 sm" onclick="stpWorkForm(\''+w.k+'\')">Record</button></td></tr>'; }).join('')+'</table></div></div>';
+  h+='<div class="h2">History</div>'+(L.length?'<div class="card"><div class="sptbw"><table class="sptb"><tr><th>Date</th><th>Work</th><th>Done by</th><th>What was done</th><th>Cost</th><th>Bill</th>'+(mgr?'<th></th>':'')+'</tr>'+L.map(function(r){
+    return '<tr><td>'+fmtDN(r.date)+'</td><td>'+esc(r.work)+(r.src&&r.src!=='App'?'<div class="rsub">'+esc(r.src)+'</div>':'')+'</td><td>'+esc(r.by==='Vendor'?r.vendor:'In-house')+'</td><td>'+esc(r.what||'—')+(r.parts?'<div class="rsub">Parts: '+esc(r.parts)+'</div>':'')+'</td><td class="num">'+(r.cost!==''?'₹'+Number(r.cost).toLocaleString('en-IN'):'—')+'</td><td>'+esc(r.bill||'—')+'</td>'+(mgr?'<td><button class="spx" onclick="stpWorkDel(\''+r.id+'\')">×</button></td>':'')+'</tr>'; }).join('')+'</table></div></div>':'<div class="card empty">No periodic work recorded yet</div>');
+  if(mgr) h+='<div class="h2">Who can use the STP log</div><div class="card"><div class="rsub">Nobody ticked = all staff can use it.</div><div class="spops" style="margin-top:8px">'+(P.staff||[]).map(function(n){ return '<label class="spck"><input type="checkbox" class="spwho" value="'+esc(n)+'"'+((P.who||[]).indexOf(n)>=0?' checked':'')+'> '+esc(n)+'</label>'; }).join('')+'</div><button class="btn2" id="spWhoB" onclick="stpDo(\'stpSetWho\',[[].slice.call(document.querySelectorAll(\'.spwho:checked\')).map(function(c){return c.value})],\'spWhoB\',\'Save\')">Save</button></div>';
+  $('view').innerHTML=h; }
+function stpFreqAsk(k,m){ var v=prompt('Every how many months?',m); if(v==null) return; call('stpSetFreq',stpArgs().concat([k,v]),stpGot); }
+function stpWorkDel(id){ if(!confirm('Delete this work entry?')) return; call('stpWorkDel',stpArgs().concat([id]),stpGot); }
+/* ---------------------------------------------------------------- PDF */
+function stpPrintAsk(){ var t=(S.stp&&S.stp.cur.day)||S.data.todayIso;
+  openSheet('<h3>STP log PDF</h3><div class="field"><div class="label">What to print</div><select class="inp" id="spPk"><option value="day">Daily log book (one page per day)</option><option value="works">Periodic works register</option></select></div>'+
+    '<div class="field two"><div><div class="label">From</div><input class="inp" type="date" id="spPf" value="'+t+'" max="'+t+'"></div><div><div class="label">To</div><input class="inp" type="date" id="spPt" value="'+t+'" max="'+t+'"></div></div>'+
+    '<div class="rsub">Up to 3 months at a time. Days with no entries are skipped.</div><div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="spPb" onclick="stpPrintGo()">Make PDF</button></div>'); }
+function stpPrintGo(){ var k=$('spPk').value, f=$('spPf').value, t=$('spPt').value; if(!f||!t||f>t) return toast('Pick the dates');
+  btnBusy('spPb','Preparing…'); call('stpRange',stpArgs().concat([f,t]),function(r){ stpPrint(r,k); },failBtn('spPb','Make PDF')); }
+function stpPrint(R,kind){ var html='';
+  var head=spHead;
+  if (kind==='works') {
+    html='<div class="spp">'+head('STP Periodic Works Register','Printed '+fmtDN(S.data.todayIso))+
+      '<table class="spt"><tr><th>Work</th><th>Every</th><th>Last done</th><th>Next due</th></tr>'+R.works.map(function(w){ return '<tr><td>'+esc(w.n)+'</td><td>'+w.months+' months</td><td>'+(w.last?fmtDN(w.last.date):'—')+'</td><td>'+(w.next?fmtDN(w.next)+(w.state==='late'?' (overdue)':''):'—')+'</td></tr>'; }).join('')+'</table>'+
+      '<div class="sph2">History</div><table class="spt"><tr><th>Date</th><th>Work</th><th>Done by</th><th>What was done / parts</th><th>Cost (₹)</th><th>Bill no.</th></tr>'+(R.workLog.length?R.workLog.map(function(r){ return '<tr><td>'+fmtDN(r.date)+'</td><td>'+esc(r.work)+(r.src&&r.src!=='App'?'<br><i>'+esc(r.src)+'</i>':'')+'</td><td>'+esc(r.by==='Vendor'?r.vendor:'In-house')+'</td><td>'+esc(r.what||'')+(r.parts?'<br>Parts: '+esc(r.parts):'')+'</td><td class="num">'+(r.cost!==''?Number(r.cost).toLocaleString('en-IN'):'')+'</td><td>'+esc(r.bill||'')+'</td></tr>'; }).join(''):'<tr><td colspan="6">No periodic work recorded yet</td></tr>')+'</table>'+
+      '<div class="spsig"><span>Facility Manager</span><span>Committee member</span></div></div>';
+  } else {
+    var pages=[];
+    spDays(R,function(d,ev,startSt,sh,ck){ pages.push(stpPrintDay(R,d,ev,startSt,sh,ck,head)); });
+    html=pages.length?pages.join(''):'<div class="spp">'+head('STP Daily Log Book',fmtDN(R.from)+' – '+fmtDN(R.to))+'<p>No entries in these dates.</p></div>';
+  }
+  stpPrintOut(html); }
+function spHead(title,sub){ return '<div class="sph"><img src="'+VCH_LOGO+'"><div><div class="spht">Sethna Power Tower Apartment Owners\' Association</div><div class="sphs">'+title+'</div></div><div class="sphd">'+sub+'</div></div>'; }
+function spDays(R,cb){                                  // walk day by day, carrying the motor/valve status from one day to the next
+  var st=JSON.parse(JSON.stringify(R.before||{})), d=R.from; STP_EQ_C=R.eq;
+  while(d<=R.to){ var ev=R.events.filter(function(e){return e.day===d}), sh=R.shifts.filter(function(x){return x.day===d}), ck=R.checks.filter(function(c){return c.day===d})[0];
+    var startSt=JSON.parse(JSON.stringify(st));
+    ev.forEach(function(e){ var q=R.eq.filter(function(z){return z.k===e.k})[0]; st[e.k]={on:q.valve?e.a==='OPEN':e.a==='ON',at:e.t,use:e.use}; });
+    var anyOn=Object.keys(startSt).some(function(k){return startSt[k].on});
+    if(ev.length||sh.length||ck||anyOn) cb(d,ev,startSt,sh,ck);
+    d=isoAdd(d,1); } }
+function stpPrintOut(html){
+  closeSheet(); printClear(); var el=document.createElement('div'); el.id='stpPrint'; el.innerHTML='<div class="pp-wm"></div>'+html; document.body.appendChild(el); document.body.classList.add('stpmode'); setPage('portrait');
+  var imgs=[].slice.call(el.querySelectorAll('img')), done=false, go=function(){ if(done) return; done=true; window.print(); };
+  Promise.all(imgs.map(function(i){ return (i.complete&&i.naturalWidth)?Promise.resolve():new Promise(function(r){ i.onload=i.onerror=r; }); }))
+    .then(function(){ return Promise.all(imgs.map(function(i){ return i.decode?i.decode().catch(function(){}):0; })); }).then(function(){ setTimeout(go,150); });
+  setTimeout(go,2500); }
+function stpPrintDay(R,d,ev,before,sh,ck,head){ var iv=spIntervals(ev,before,d,R.now&&R.now<isoAdd(d,1)+' 07:00'?R.now:''), rows='', uses=['Aeration tank','Main sewer (excess)'];
+  R.eq.forEach(function(e){ var l=iv[e.k]||[], tot=l.reduce(function(a,b){return a+b.mins},0), split='';
+    if(e.use&&l.length){ var at=0,sl=0; l.forEach(function(r){ if(r.use===uses[1]) sl+=r.mins; else at+=r.mins; }); split='<br><i>AT '+spHM(at)+' · SL '+spHM(sl)+'</i>'; }
+    rows+='<tr><td>'+esc(e.n)+(e.hp?' <i>'+e.hp+'</i>':'')+'</td><td>'+(l.length?l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.onBy?' ('+spIni(r.onBy)+')':''))+' → '+(r.still?'running':spT12(r.off)+(r.offBy?' ('+spIni(r.offBy)+')':''))+(e.use&&r.use?' '+(r.use===uses[1]?'SL':'AT'):''); }).join('<br>'):'—')+'</td><td class="num">'+(l.length?spHM(tot)+split:'—')+'</td></tr>'; });
+  var srows=[1,2,3].map(function(s){ var r=sh.filter(function(x){return x.s===s})[0];
+    return '<tr><td>Shift '+s+'<br><i>'+R.shiftNames[s]+'</i></td><td>'+(r?esc(r.op):'')+'</td><td class="num">'+(r&&r.f0!==''?r.f0:'')+'</td><td class="num">'+(r&&r.f1!==''?r.f1:'')+'</td><td class="num">'+(r&&r.water!==''?r.water:'')+'</td><td class="num">'+(r&&r.e0!==''?r.e0:'')+'</td><td class="num">'+(r&&r.e1!==''?r.e1:'')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh:'')+'</td><td>'+(r?(r.status==='Signed'?esc(r.sign)+'<br><i>'+spT12(r.closed)+'</i>':r.status==='Open'?'on now':'not signed'):'')+'</td></tr>'; }).join('');
+  var c=ck||{}, paper=ev.some(function(e){return e.src==='Entered from paper record'});
+  return '<div class="spp">'+head('STP Daily Log Book',fmtD(d)+' '+d.slice(0,4)+'<br><i>7 am to 7 am next day</i>')+
+    '<div class="sph2">Motors &amp; valves — ON / OFF times (operator initials) and running hours</div><table class="spt"><tr><th style="width:30%">Equipment</th><th>ON → OFF</th><th style="width:16%">Hours (h:mm)</th></tr>'+rows+'</table>'+
+    '<div class="spnote">AT = raw water to aeration tank · SL = raw water to main sewer line (excess)</div>'+
+    '<div class="sph2">Shifts — water treated and energy</div><table class="spt"><tr><th>Shift</th><th>Operator</th><th>Flow start (m³)</th><th>Flow end (m³)</th><th>Water (m³)</th><th>Energy start</th><th>Energy end</th><th>kWh</th><th>Sign</th></tr>'+srows+'</table>'+
+    '<div class="sph2">Daily checks</div><table class="spt"><tr><th>MLSS (ml/L)</th><th>Bar screen chamber cleaned</th><th>Chemical added</th><th>Sludge removed</th><th>Remarks</th></tr><tr><td>'+esc(c.mlss||'')+'</td><td>'+(c.bar||'')+'</td><td>'+esc(c.chem||'')+'</td><td>'+(c.sludge||'')+'</td><td>'+esc(c.rem||'')+'</td></tr></table>'+
+    (paper?'<div class="spnote">Some entries on this page were entered from the paper log book.</div>':'')+
+    '<div class="spsig"><span>Operator</span><span>Facility Manager</span></div></div>'; }
+window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('stpPrint'); if(el) el.remove(); document.body.classList.remove('stpmode'); }, 1500); });
+
+/* ---------------------------------------------------------------- yearly log book (manager): print the year → optional Excel copy → delete that year's daily log */
+function stpYearCard(){ var Y=S.stp.years; if(!Y) return '';
+  var log=Y.log||[];
+  return '<div class="card spyear"><div class="tname">Yearly log book</div><div class="rsub">Print a whole year as one book, then delete that year\'s daily log (motor/valve entries, shifts, daily checks) to keep the app light. Periodic works and meter history are never deleted. The last 12 months always stay in the app.</div>'+
+    (Y.list.length?Y.list.map(function(y){ return '<div class="spyr"><div class="rmain"><div class="rname">'+y.year+'</div><div class="rsub">'+y.days+' day'+(y.days===1?'':'s')+' · '+y.ev+' entries · '+y.sh+' shifts · '+y.ck+' checks'+(y.del?' · '+y.del+' older than 12 months':'')+'</div></div>'+
+      '<button class="btn2 sm" onclick="stpYearPrint(\''+y.year+'\')">🖨 Year book</button><button class="btn2 sm" onclick="stpYearExcel(\''+y.year+'\')">⤓ Excel</button>'+(y.del?'<button class="btn2 sm spdel" onclick="stpYearDelAsk(\''+y.year+'\','+y.del+')">Delete old</button>':'')+'</div>'; }).join(''):'<div class="rsub" style="padding:6px 0">No daily log yet</div>')+
+    (log.length?'<div class="rsub" style="margin-top:8px">'+log.map(function(l){ return l.year+': deleted '+fmtDN(l.on.slice(0,10))+' by '+esc(l.by)+' ('+l.ev+' entries, '+l.sh+' shifts, '+l.ck+' checks, up to '+fmtDN(l.upto)+')'; }).join('<br>')+'</div>':'')+'</div>'; }
+function stpYearGet(y,then){ toast('Preparing '+y+'…'); call('stpYear',stpArgs().concat([y]),then); }
+function stpYearPrint(y){ stpYearGet(y,function(R){
+  var pages=[], hrs={}, at=0, sl=0, water=0, kwh=0, sg=0, ns=0, days=0, first='', last='', mlss=[], uses=['Aeration tank','Main sewer (excess)'];
+  spDays(R,function(d,ev,startSt,sh,ck){ days++; if(!first) first=d; last=d;
+    var iv=spIntervals(ev,startSt,d,R.now&&R.now<isoAdd(d,1)+' 07:00'?R.now:'');
+    Object.keys(iv).forEach(function(k){ iv[k].forEach(function(r){ hrs[k]=(hrs[k]||0)+r.mins; if(k==='RW'){ if(r.use===uses[1]) sl+=r.mins; else at+=r.mins; } }); });
+    sh.forEach(function(r){ if(r.water!=='') water+=r.water; if(r.kwh!=='') kwh+=r.kwh; if(r.status==='Signed') sg++; else if(r.status==='Not signed') ns++; });
+    if(ck&&ck.mlss!=='') mlss.push(+ck.mlss);
+    pages.push(stpPrintDay(R,d,ev,startSt,sh,ck,spHead)); });
+  var avg=mlss.length?Math.round(mlss.reduce(function(a,b){return a+b},0)/mlss.length):'';
+  var cover='<div class="spp">'+spHead('STP Log Book — Year '+y,first?fmtDN(first)+' to '+fmtDN(last):'')+
+    '<div class="sph2">Summary of the year</div><table class="spt"><tr><td>Days logged</td><td class="num">'+days+'</td><td>Water treated (from shift readings)</td><td class="num">'+(Math.round(water*100)/100).toLocaleString('en-IN')+' m³</td></tr>'+
+    '<tr><td>Shifts signed</td><td class="num">'+sg+'</td><td>Energy used (from shift readings)</td><td class="num">'+(Math.round(kwh*100)/100).toLocaleString('en-IN')+' kWh</td></tr>'+
+    '<tr><td>Shifts not signed</td><td class="num">'+ns+'</td><td>Average MLSS ('+mlss.length+' readings)</td><td class="num">'+(avg===''?'—':avg+' ml/L')+'</td></tr></table>'+
+    '<div class="sph2">Running hours by motor / valve</div><table class="spt"><tr><th>Equipment</th><th>Hours (h:mm)</th></tr>'+R.eq.map(function(e){ return '<tr><td>'+esc(e.n)+(e.hp?' <i>'+e.hp+'</i>':'')+'</td><td class="num">'+(hrs[e.k]?spHM(hrs[e.k])+(e.k==='RW'?' <i>(AT '+spHM(at)+' · SL '+spHM(sl)+')</i>':''):'—')+'</td></tr>'; }).join('')+'</table>'+
+    '<div class="sph2">Periodic works done in '+y+'</div><table class="spt"><tr><th>Date</th><th>Work</th><th>Done by</th><th>What was done / parts</th><th>Cost (₹)</th><th>Bill no.</th></tr>'+(R.workLog.length?R.workLog.slice().reverse().map(function(r){ return '<tr><td>'+fmtDN(r.date)+'</td><td>'+esc(r.work)+(r.src&&r.src!=='App'?'<br><i>'+esc(r.src)+'</i>':'')+'</td><td>'+esc(r.by==='Vendor'?r.vendor:'In-house')+'</td><td>'+esc(r.what||'')+(r.parts?'<br>Parts: '+esc(r.parts):'')+'</td><td class="num">'+(r.cost!==''?Number(r.cost).toLocaleString('en-IN'):'')+'</td><td>'+esc(r.bill||'')+'</td></tr>'; }).join(''):'<tr><td colspan="6">None recorded</td></tr>')+'</table>'+
+    '<div class="spnote">The daily pages follow, one page per day (7 am to 7 am). AT = raw water to aeration tank · SL = raw water to main sewer line.</div>'+
+    '<div class="spsig"><span>Facility Manager</span><span>Committee member</span></div></div>';
+  stpPrintOut(cover+pages.join('')); }); }
+function stpYearExcel(y){ stpYearGet(y,function(R){
+  var x=function(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var sheet=function(name,head,rows){ return '<Worksheet ss:Name="'+x(name)+'"><Table><Row>'+head.map(function(h){return '<Cell ss:StyleID="h"><Data ss:Type="String">'+x(h)+'</Data></Cell>'}).join('')+'</Row>'+
+    rows.map(function(r){ return '<Row>'+r.map(function(v){ return typeof v==='number'?'<Cell><Data ss:Type="Number">'+v+'</Data></Cell>':'<Cell><Data ss:Type="String">'+x(v)+'</Data></Cell>'; }).join('')+'</Row>'; }).join('')+'</Table></Worksheet>'; };
+  var xml='<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/></Style></Styles>'+
+    sheet('STP Log',['Log day','Time','Shift','Equipment','Action','Used for','Reason','Operator','Entered by','Run minutes','Source','Note'],R.events.map(function(e){ return [e.day,e.t,e.s,e.eq,e.a,e.use,e.why,e.op,e.by,e.min===''?'':e.min,e.src,e.note]; }))+
+    sheet('STP Shifts',['Log day','Shift','Operator','Started at','Flow start (m3)','Flow end (m3)','Water (m3)','Energy start (kWh)','Energy end (kWh)','Energy used (kWh)','Closed at','Signed by','Status','Note'],R.shifts.map(function(r){ return [r.day,r.s,r.op,r.start,r.f0,r.f1,r.water,r.e0,r.e1,r.kwh,r.closed,r.sign,r.status,r.note]; }))+
+    sheet('STP Daily Checks',['Log day','MLSS (ml/L)','Bar screen chamber cleaned','Chemical added','Sludge removed','Remarks','Entered by'],R.checks.map(function(c){ return [c.day,c.mlss===''?'':(isNaN(+c.mlss)?c.mlss:+c.mlss),c.bar,c.chem,c.sludge,c.rem,c.by]; }))+
+    sheet('Periodic Works '+y,['Date done','Work','Done by','Vendor','What was done','Parts replaced','Cost','Bill no.','Entered by','Source'],R.workLog.map(function(w){ return [w.date,w.work,w.by,w.vendor,w.what,w.parts,w.cost,w.bill,w.entered,w.src]; }))+'</Workbook>';
+  var a=document.createElement('a'); a.download='STP Log Book '+y+'.xls'; a.href=URL.createObjectURL(new Blob([xml],{type:'application/vnd.ms-excel'})); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+  toast('Excel copy of '+y+' downloaded ✓'); }); }
+function stpYearDelAsk(y,n){
+  openSheet('<h3>Delete '+y+' daily log?</h3><div class="spwarn">This deletes '+n+' rows from '+y+' that are older than 12 months: motor/valve entries, shifts and daily checks. <b>Print the year book first</b> (and the Excel copy if you want it) — deleted rows can\'t come back.</div>'+
+    '<div class="rsub" style="margin-top:8px">Not deleted: periodic works, meter history, anything else in the app, and the last 12 months. Motors that are running and the valve status stay as they are.</div>'+
+    '<div class="field"><div class="label">Type '+y+' to confirm</div><input class="inp" id="spYd" inputmode="numeric" autocomplete="off"></div>'+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 spdel" id="spYdB" onclick="if($(\'spYd\').value.trim()!==\''+y+'\') return toast(\'Type '+y+' to confirm\'); stpDo(\'stpYearDelete\',[\''+y+'\',$(\'spYd\').value],\'spYdB\',\'Delete\')">Delete '+y+' daily log</button></div>'); }
+/* ---------------------------------------------------------------- STP 3D view (manager only) — drawn on a canvas, live from the log */
+var SP3={};
+function stp3dStop(){ if(SP3.raf) cancelAnimationFrame(SP3.raf); SP3.raf=0; }
+function renderStp3d(){
+  if(!(isMgr()&&S.isAdmin)) { S.sv='live'; return renderStp(); }
+  var h='<div class="sphero"><div><div class="spt">STP 3D view</div><div class="sps">Live from the STP log · drag to turn · pinch or scroll to zoom · tap a tank or motor</div></div>'+
+    '<div class="sp3b"><button class="btn2" onclick="SP3.auto=!SP3.auto;this.classList.toggle(\'pri\',SP3.auto)">⟲ Show mode</button><button class="btn2" onclick="SP3.a=0;SP3.e=.72;SP3.z=1;SP3.sel=null">⌂ Reset</button><button class="btn2" onclick="stp3dFull()">⛶ Full screen</button><button class="btn2" onclick="stp3dSave()">⤓ Save picture</button></div></div>'+spTabs()+
+    '<div class="card sp3w" id="sp3w"><canvas id="sp3c"></canvas><div class="sp3card" id="sp3card" style="display:none"></div><div class="sp3hint">Names are hidden for a clear view — tap any tank or motor · <b style="color:#9A6A3A">brown = sewage</b></div></div>';
+  $('view').innerHTML=h; stp3dInit();
+}
+function stp3dFull(){ var w=$('sp3w'); if(!w) return; if(document.fullscreenElement) document.exitFullscreen(); else if(w.requestFullscreen) w.requestFullscreen(); }
+function stp3dSave(){ var c=$('sp3c'); if(!c) return; var a=document.createElement('a'); a.download='Sethna STP 3D '+S.stp.cur.day+'.png'; a.href=c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
+function stp3dInit(){
+  var c=$('sp3c'), w=$('sp3w'); if(!c) return;
+  if(SP3.a==null){ SP3.a=0; SP3.e=.72; SP3.z=1; }
+  SP3.t0=performance.now(); SP3.sel=null;
+  var size=function(){ var W=w.clientWidth, H=document.fullscreenElement===w?w.clientHeight:Math.max(320,Math.min(640,Math.round(W*.62))), r=Math.min(2,window.devicePixelRatio||1);
+    c.style.width=W+'px'; c.style.height=H+'px'; c.width=W*r; c.height=H*r; SP3.W=W; SP3.H=H; SP3.r=r; };
+  size(); SP3.size=size; window.removeEventListener('resize',stp3dResize); window.addEventListener('resize',stp3dResize);
+  var pts={}, down=null, moved=0, pinch0=0;
+  c.onpointerdown=function(e){ c.setPointerCapture(e.pointerId); pts[e.pointerId]={x:e.clientX,y:e.clientY}; down={x:e.clientX,y:e.clientY,a:SP3.a,e:SP3.e}; moved=0;
+    var k=Object.keys(pts); if(k.length===2){ var p=pts[k[0]],q=pts[k[1]]; pinch0=Math.hypot(p.x-q.x,p.y-q.y)/SP3.z; } };
+  c.onpointermove=function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId]={x:e.clientX,y:e.clientY}; var k=Object.keys(pts);
+    if(k.length===2&&pinch0){ var p=pts[k[0]],q=pts[k[1]]; SP3.z=Math.max(.6,Math.min(3,Math.hypot(p.x-q.x,p.y-q.y)/pinch0)); moved=99; return; }
+    if(!down) return; var dx=e.clientX-down.x, dy=e.clientY-down.y; moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+    SP3.a=down.a+dx*.006; SP3.e=Math.max(.25,Math.min(1.35,down.e+dy*.004)); SP3.auto=false; };
+  c.onpointerup=c.onpointercancel=function(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch0=0;
+    if(down&&moved<6&&e.type==='pointerup'){ var b=c.getBoundingClientRect(); stp3dPick(e.clientX-b.left,e.clientY-b.top); } if(!Object.keys(pts).length) down=null; };
+  c.onwheel=function(e){ e.preventDefault(); SP3.z=Math.max(.6,Math.min(3,SP3.z*(e.deltaY<0?1.1:.9))); };
+  stp3dStop(); var loop=function(now){ if(S.tab!=='stp'||S.sv!=='3d'||!document.body.contains(c)){ SP3.raf=0; return; } if(SP3.auto) SP3.a+=.003; stp3dDraw((now-SP3.t0)/1000); SP3.raf=requestAnimationFrame(loop); };
+  SP3.raf=requestAnimationFrame(loop);
+}
+function stp3dResize(){ if(SP3.size&&$('sp3c')) SP3.size(); }
+document.addEventListener('fullscreenchange',function(){ setTimeout(stp3dResize,80); });
+function stp3dPick(x,y){ var best=null,bd=40; (SP3.picks||[]).forEach(function(p){ var d=Math.hypot(p.sx-x,p.sy-y); if(d<bd){bd=d;best=p;} });
+  SP3.sel=best; var el=$('sp3card'); if(!el) return; if(!best){ el.style.display='none'; return; }
+  el.innerHTML=stp3dInfo(best)+'<button class="spx" onclick="SP3.sel=null;$(\'sp3card\').style.display=\'none\'">×</button>'; el.style.display='block'; }
+function stp3dInfo(p){ var P=S.stp, st=P.state||{}, now=stpNow(), w=function(k){ return (P.works||[]).filter(function(x){return x.k===k})[0]; }, wl=function(k){ var x=w(k); return x&&x.last?fmtDN(x.last.date):'—'; }, wn=function(k){ var x=w(k); return x&&x.next?fmtDN(x.next)+(x.state==='late'?' · overdue':''):'—'; };
+  if(p.k){ var e=spEq(p.k), s=st[p.k]||{}, on=!!s.on;
+    return '<div class="tname">'+esc(e.n)+(e.hp?' <span class="sphp">'+e.hp+'</span>':'')+'</div><div class="'+(on?'sprun':'spoff')+'">● '+(e.valve?(on?'OPEN':'CLOSED'):(on?'RUNNING':'STOPPED'))+(on&&s.at?' · '+spDur(spMin(now)-spMin(s.at)):'')+'</div>'+
+      '<div class="kv"><b>'+(on?'Switched on':'Last change')+'</b><span>'+(s.at?spT12(s.at)+(s.at.slice(0,10)!==now.slice(0,10)?' · '+fmtD(s.at.slice(0,10),false):''):'—')+(s.op?' · '+esc(s.op):'')+'</span>'+(s.use?'<b>Water to</b><span>'+esc(s.use)+'</span>':'')+
+      (/^B/.test(p.k)?'<b>Last service</b><span>'+wl('BL')+'</span><b>Next service</b><span>'+wn('BL')+'</span>':'')+'</div>'; }
+  var T={raw:['Raw tank · 1.75 L ltr (underground)','Sewage coming in 24×7',[['Last cleaning',wl('RT')],['Next cleaning',wn('RT')],['Diffusers last done',wl('RD')],['Sludge pumps',(spOn('SP1')||spOn('SP2'))?'running':'stopped']]],
+    aer:['Aeration tank · 85K ltr',(spOn('B1')||spOn('B2')||spOn('B3'))?'Air ON · '+['B1','B2','B3'].filter(spOn).map(function(k){return spEq(k).n}).join(', '):'Air OFF — no blower running',[['MLSS today',P.check&&P.check.mlss?P.check.mlss+' ml/L':'—'],['Last cleaning & sludge removal',wl('AT')],['Diffusers last done',wl('AD')]]],
+    dec:['Decant tanks · 2 × 10K ltr',spOn('DV')?'Decanting valve OPEN':'Decanting valve closed',[['Last cleaning',wl('DT')],['Next cleaning',wn('DT')]]],
+    fil:['Filter room · PSF & ACF',spOn('F1')||spOn('F2')?'Filtration running':'Filtration stopped',[['Last chemical wash',wl('CW')],['Next chemical wash',wn('CW')]]],
+    fin:['Treated water tanks · 2 × 10K ltr','Final water',[['Last cleaning',wl('FT')],['Next cleaning',wn('FT')]]],
+    oht:['Overhead tank (building roof)',spOn('OH1')||spOn('OH2')?'Filling now':'Not filling now',[['Pumps','OH 1 / OH 2 · 10 HP']]],
+    blr:['Blower room','3 air blowers · 5 HP each',[['Last blower service',wl('BL')],['Next blower service',wn('BL')]]],
+    owc:['Motor & OWC room','Overhead tank pumps, garden pump, OWC',[]]}[p.t]||[p.t,'',[]];
+  return '<div class="tname">'+T[0]+'</div><div class="sprun">'+esc(T[1])+'</div><div class="kv">'+T[2].map(function(r){return '<b>'+r[0]+'</b><span>'+esc(r[1])+'</span>'}).join('')+'</div>'; }
+function stp3dDraw(t){
+  var c=$('sp3c'); if(!c) return; var X=c.getContext('2d'), W=SP3.W, H=SP3.H; X.setTransform(SP3.r,0,0,SP3.r,0,0);
+  var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var hex=function(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]};
+  var nrm=function(v){var l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]}, Lt=nrm([-.45,1,.35]);
+  var sub=function(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}, crs=function(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}, lerp=function(a,b,u){return a.map(function(v,i){return v+(b[i]-v)*u})};
+  var faces=[],lines=[],parts=[],picks=[];
+  var face=function(p,col,o){ o=o||{}; if(p.length===4&&!o.ns){ var d1=Math.hypot.apply(null,sub(p[1],p[0])),d2=Math.hypot.apply(null,sub(p[3],p[0])),n=Math.max(1,Math.ceil(d1/6)),m=Math.max(1,Math.ceil(d2/6));
+      if(n>1||m>1){ var N=crs(sub(p[1],p[0]),sub(p[2],p[0])); for(var i=0;i<n;i++)for(var j=0;j<m;j++){ var P=function(u,v){return lerp(lerp(p[0],p[1],u),lerp(p[3],p[2],u),v)};
+        faces.push({p:[P(i/n,j/m),P((i+1)/n,j/m),P((i+1)/n,(j+1)/m),P(i/n,(j+1)/m)],c:hex(col),a:o.a==null?1:o.a,g:o.g,bg:o.bg,r:o.r,n:N}); } return; } }
+    faces.push({p:p,c:hex(col),a:o.a==null?1:o.a,g:o.g,bg:o.bg,r:o.r}); };
+  var box=function(x0,y0,z0,x1,y1,z1,col,o){ o=o||{}; face([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],col,o); face([[x1,y0,z1],[x0,y0,z1],[x0,y1,z1],[x1,y1,z1]],col,o);
+    face([[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1]],col,o); face([[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],col,o); if(!o.open) face([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],o.top||col,o); };
+  var cyl=function(cx,cz,r,y0,y1,col,o){ o=o||{}; var n=o.n||18; for(var i=0;i<n;i++){ var a=i/n*6.2832,b=(i+1)/n*6.2832; face([[cx+r*Math.cos(a),y0,cz+r*Math.sin(a)],[cx+r*Math.cos(b),y0,cz+r*Math.sin(b)],[cx+r*Math.cos(b),y1,cz+r*Math.sin(b)],[cx+r*Math.cos(a),y1,cz+r*Math.sin(a)]],col,{ns:1,g:o.g,a:o.a}); }
+    var tp=[]; for(i=n-1;i>=0;i--){ a=i/n*6.2832; tp.push([cx+r*Math.cos(a),y1,cz+r*Math.sin(a)]); } face(tp,o.top||col,{g:o.g,a:o.a}); };
+  var room=function(x0,z0,x1,z1,h,doors){ var t=.5,wc='#E8D98A'; box(x0,0,z0,x1,.3,z1,'#B9B4A6',{bg:1.5}); box(x0,0,z0,x1,h,z0+t,wc); box(x0,0,z1-t,x1,2.6,z1,wc); box(x0,0,z0,x0+t,h,z1,wc); box(x1-t,0,z0,x1,h,z1,wc);
+    (doors||[]).forEach(function(d){ face(d,'#5A2A22',{ns:1}); }); face([[x0-.6,h+.8,z0-.6],[x1+.6,h+.8,z0-.6],[x1+.6,h,z1+.6],[x0-.6,h,z1+.6]],'#AEB7BB',{a:.26,r:1}); };
+  var motor=function(x,z,k,o){ o=o||{}; var on=spOn(k), r=o.r||.9, h=o.h||1.8; box(x-r-.3,0,z-r-.3,x+r+.3,.5,z+r+.3,'#7E878B'); cyl(x,z,r,.5,.5+h,on?'#36B073':(o.col||'#C2473C'),{top:on?'#79DDA5':'#E58B80',g:on,n:12});
+    if(o.cap) box(x-r*1.1,.5+h,z-r*1.1,x+r*1.1,.5+h+.9,z+r*1.1,o.cap); picks.push({k:k,p:[x,.5+h+1.6,z],dot:on?'run':'stop'}); };
+  var pipe=function(pts,col,on,top){ lines.push({pts:pts,col:col,on:on,top:top}); };
+  var infra=function(cx,cz){ cyl(cx,cz,3.6,0,7.6,'#2E3336',{top:'#3A4044',n:20}); box(cx-1.2,7.6,cz-1.2,cx+1.2,8.6,cz+1.2,'#2E3336'); };
+  var P=S.stp, st=P.state||{}, rw=st.RW||{}, rwA=spOn('RW')&&rw.use!==P.uses[1], rwS=spOn('RW')&&rw.use===P.uses[1], bl=spOn('B1')||spOn('B2')||spOn('B3'), fp=spOn('F1')||spOn('F2'), oh=spOn('OH1')||spOn('OH2');
+  // ground + boundary
+  face([[-4,-.02,-30],[128,-.02,-30],[128,-.02,50],[-4,-.02,50]],dark?'#2D3A36':'#9DB98A',{bg:3,ns:1});
+  face([[0,0,2],[88.6,0,2],[88.6,0,44.6],[0,0,44.6]],dark?'#4A4A42':'#C9BBA3',{bg:2.5,ns:1});
+  box(-1,0,0,0,6,44.6,'#D9CFB8'); box(-1,0,44.6,89,3,45.6,'#D9CFB8');
+  // raw tank (underground slab), dummy tank
+  box(29,0,6.3,54.3,1.2,19.7,'#8C9096',{top:'#555C62',bg:1.2}); [35.5,41.5,48].forEach(function(x){ cyl(x,10.5,.35,1.2,4,'#C9CED0',{n:8}); }); picks.push({t:'raw',p:[41.6,3,13]});
+  box(5.1,0,21.5,22,1,31.1,'#9A9EA2',{top:'#6C7276',bg:1.1});
+  // aeration tank, open top
+  var ah=8; box(24.1,0,21.3,45.3,ah,21.8,'#4F9FD8'); box(24.1,0,31,45.3,ah,31.5,'#4F9FD8'); box(24.1,0,21.3,24.6,ah,31.5,'#5AAEE6'); box(44.8,0,21.3,45.3,ah,31.5,'#5AAEE6');
+  var wl=ah-1.3; for(var i=0;i<8;i++){ (function(a,b){ var y=function(k){return wl+Math.sin(k*.7+t*2.4)*.12}; face([[a,y(a),21.8],[b,y(b),21.8],[b,y(b),31],[a,y(a),31]],'#6CBB7B',{a:.97,ns:1}); })(24.6+20.2*i/8,24.6+20.2*(i+1)/8); }
+  if(bl) for(i=0;i<50;i++){ var pp=(t*.7+i*.29)%1; parts.push([25.5+(i*.137%1)*18.5,wl+pp*.9,22.5+(i*.618%1)*8,1-pp]); }
+  for(var k=0;k<6;k++) box(40,k*1.4,31.5,42,k*1.4+.15,31.7,'#7DBDE8'); picks.push({t:'aer',p:[34.7,ah+1,26.4]});
+  infra(16.9,16.1); infra(24.9,15.3); picks.push({t:'dec',p:[20.9,9,15.7]}); infra(23.5,35.9); infra(32.8,35.9); picks.push({t:'fin',p:[28.2,9,35.9]});
+  room(5.1,6.9,12.1,19.4,8,[[[12.1,.3,15],[12.1,.3,12],[12.1,6.5,12],[12.1,6.5,15]]]); [12.6,16.2].forEach(function(z){ cyl(8.4,z,1.5,.3,6.3,'#C8A548',{top:'#D9BD6A',n:14}); });
+  motor(7.2,8.6,'F1',{r:.6,h:1}); motor(9.6,8.6,'F2',{r:.6,h:1}); motor(10.6,18.2,'DP',{r:.4,h:.8}); picks.push({t:'fil',p:[8.6,8.5,15]});
+  room(50.7,22.2,59.4,29.1,8,[[[53,.3,29.1],[56,.3,29.1],[56,6.8,29.1],[53,6.8,29.1]]]); picks.push({t:'blr',p:[55,9,23]});
+  motor(52.4,25.5,'B1',{r:.7,h:3.2,col:'#7E98A4',cap:'#D2542E'}); motor(55,25.5,'B2',{r:.7,h:3.2,col:'#7E98A4',cap:'#D2542E'}); motor(57.6,25.5,'B3',{r:.7,h:3.2,col:'#7E98A4',cap:'#D2542E'});
+  motor(47.8,26.5,'RW',{r:.7,h:1.2}); motor(33,8.2,'SP1',{r:.45,h:.4}); motor(36,8.2,'SP2',{r:.45,h:.4});
+  room(59.4,25.4,87.8,38.8,9,[[[64,.3,25.4],[68,.3,25.4],[68,7.5,25.4],[64,7.5,25.4]],[[70,.3,25.4],[74,.3,25.4],[74,7.5,25.4],[70,7.5,25.4]]]); picks.push({t:'owc',p:[76,10,30]});
+  motor(61.3,33.5,'OH1',{r:1,h:1.7}); motor(65,33.5,'OH2',{r:1,h:1.7}); motor(68.6,33.5,'GP',{r:.75,h:1.2});
+  box(80,.3,27.5,86.4,5.5,37.2,'#B7BEC2'); box(76.3,.3,34.8,79.5,3.6,37,'#E5DD48'); [29.5,32.5,35.5].forEach(function(z){ cyl(73.5,z,1,.3,3,'#2C66B8',{n:10}); });
+  room(78.6,20.3,87.8,25.4,8,[]);
+  // building + overhead tank (height not to scale)
+  var bx0=100,bx1=122,bz0=-26,bz1=-8,bh=28; box(bx0,0,bz0,bx1,bh,bz1,'#EFE6D4',{top:'#D9CFBD'});
+  for(var y=3;y<bh-1;y+=2.4) box(bx0-.6,y,bz0-.6,bx1+.6,y+.5,bz1+.6,'#C99E86'); [bx0,bx0+7,bx0+14,bx1-1.2].forEach(function(x){ box(x,0,bz1,x+1.2,bh+1,bz1+.9,'#B47E68'); });
+  box(105,bh,-22,114,bh+3.5,-14,'#D7D2C6',{top:'#C2BDB2'}); picks.push({t:'oht',p:[109.5,bh+4.5,-18]});
+  // pipes
+  pipe([[113,28.5,-6.3],[113,1.2,-6.3],[113,1.2,19.6],[54.3,1.2,19.6],[52,1.2,17.5]],'#9A6A3A',true,1);
+  pipe([[47.8,1.4,27.6],[47.8,1.4,46.8],[47.8,1.4,49]],'#9A6A3A',rwS,1);
+  pipe([[47,1.4,19.7],[47.8,1.4,24.5]],'#C08A55',spOn('RW')); pipe([[47.8,2,26.5],[46,2,26.5],[46,7,26.5],[45.3,7,26.5]],'#C08A55',rwA);
+  pipe([[50.7,2,24.5],[46.5,2,24.5],[46.5,8.6,24.5],[40,8.6,24.5]],'#E8EEF0',bl);
+  pipe([[28,ah+.6,21.3],[28,ah+.6,19.5],[26,7,17.8]],'#5FBF79',spOn('DV'));
+  pipe([[14,4,16.4],[12.1,4,16.4]],'#4FB3B1',spOn('FV'));
+  pipe([[5.1,2,17.5],[3,2,17.5],[3,2,33.5],[19.9,2,33.5]],'#4FB3B1',fp);
+  pipe([[36.4,1.5,35.9],[59.4,1.5,35.9],[60.5,1.5,35.9]],'#4C9BE0',oh);
+  pipe([[61.3,2.5,35],[61.3,2.5,41.5],[96,2.5,41.5],[96,2.5,-6],[99.5,2.5,-6],[99.5,bh+1.5,-6],[99.5,bh+1.5,-18],[105,bh+1.5,-18]],'#4C9BE0',oh);
+  pipe([[68.6,1.5,35],[68.6,1.5,43]],'#4C9BE0',spOn('GP'));
+  // camera
+  var ca=Math.cos(SP3.a),sa=Math.sin(SP3.a),ce=Math.cos(SP3.e),se=Math.sin(SP3.e),f=1290*W/1280*SP3.z*(W<600?1.25:1),cxv=62,cyv=10,czv=12,d=178;
+  var proj=function(p){ var x=p[0]-cxv,y=p[1]-cyv,z=-(p[2]-czv), x2=x*ca-z*sa, z2=x*sa+z*ca, y2=y*ce+z2*se, z3=-y*se+z2*ce+d, s=f/z3; return [W/2+x2*s,H*.56-y2*s,z3]; };
+  var g=X.createLinearGradient(0,0,0,H); g.addColorStop(0,dark?'#0E2A31':'#D6E9EB'); g.addColorStop(1,dark?'#0B1D22':'#EEF2EC'); X.fillStyle=g; X.fillRect(0,0,W,H);
+  var items=[];
+  faces.forEach(function(F){ var Pp=F.p.map(proj), n=nrm(F.n||crs(sub(F.p[1],F.p[0]),sub(F.p[2],F.p[0]))), sh=.74+.3*Math.max(0,n[0]*Lt[0]+n[1]*Lt[1]+n[2]*Lt[2]); if(dark) sh*=.72;
+    var z=0; Pp.forEach(function(q){z+=q[2]}); items.push({k:0,P:Pp,z:F.bg?1e6*F.bg:z/Pp.length-(F.r?2:0),F:F,sh:sh}); });
+  lines.forEach(function(l){ for(var i=0;i<l.pts.length-1;i++){ var a=proj(l.pts[i]),b=proj(l.pts[i+1]); items.push({k:1,a:a,b:b,z:l.top?-1e9:Math.min(a[2],b[2])-.5,l:l}); } });
+  parts.forEach(function(p){ var q=proj(p); items.push({k:2,q:q,z:q[2]-.3,o:p[3]}); });
+  items.sort(function(a,b){return b.z-a.z});
+  items.forEach(function(it){
+    if(it.k===0){ var c0=it.F.c; X.beginPath(); it.P.forEach(function(p,i){ if(i) X.lineTo(p[0],p[1]); else X.moveTo(p[0],p[1]); }); X.closePath();
+      X.fillStyle='rgba('+(Math.min(255,c0[0]*it.sh)|0)+','+(Math.min(255,c0[1]*it.sh)|0)+','+(Math.min(255,c0[2]*it.sh)|0)+','+it.F.a+')'; X.fill(); X.strokeStyle='rgba(0,0,0,.05)'; X.lineWidth=.6; X.stroke();
+      if(it.F.g){ X.save(); X.shadowColor='rgba(70,230,140,.95)'; X.shadowBlur=14+5*Math.sin(t*4); X.fill(); X.restore(); } }
+    else if(it.k===1){ var a=it.a,b=it.b,l=it.l,w=Math.max(2.2,520*SP3.z/a[2]*W/1280); X.lineCap='round'; X.strokeStyle='#76858B'; X.lineWidth=w+2.5; X.beginPath(); X.moveTo(a[0],a[1]); X.lineTo(b[0],b[1]); X.stroke();
+      X.strokeStyle='#D3DADC'; X.lineWidth=w; X.stroke(); if(l.on){ X.strokeStyle=l.col; X.lineWidth=w*.75; X.setLineDash([2,w*2.4]); X.lineDashOffset=-t*50; X.stroke(); X.setLineDash([]); } }
+    else { X.fillStyle='rgba(255,255,255,'+(.9*it.o)+')'; X.beginPath(); X.arc(it.q[0],it.q[1],1.8,0,7); X.fill(); } });
+  picks.forEach(function(p){ var q=proj(p.p); p.sx=q[0]; p.sy=q[1];
+    if(p.dot){ X.fillStyle='#fff'; X.beginPath(); X.arc(q[0],q[1],6,0,7); X.fill(); X.fillStyle=p.dot==='run'?'#2FA36B':'#C0392B'; X.beginPath(); X.arc(q[0],q[1],4.2,0,7); X.fill(); } });
+  SP3.picks=picks;
+  if(SP3.sel){ var q=proj(SP3.sel.p); X.strokeStyle='#E2BE6A'; X.lineWidth=3; X.beginPath(); X.arc(q[0],q[1],11+2*Math.sin(t*5),0,7); X.stroke(); }
+  var nb=P.eq.filter(function(e){return !e.valve&&spOn(e.k)}).length;
+  X.font='700 13px Poppins,Arial'; var txt='● '+nb+' running · live from STP log', tw=X.measureText(txt).width+26; X.fillStyle='rgba(255,255,255,.9)'; X.beginPath(); if(X.roundRect) X.roundRect(W-tw-12,12,tw,30,15); else X.rect(W-tw-12,12,tw,30); X.fill(); X.fillStyle='#2E7D52'; X.fillText(txt,W-tw+1,32);
+}
 
 /* ------------------------------------------------------------ start */
 function start(){
