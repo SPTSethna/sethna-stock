@@ -556,6 +556,8 @@ body>.app,body>.nav{position:relative;z-index:1}
 .spmap svg{display:block}.spmap .gl{fill:var(--gl);stroke-width:1.6}.spmap .pc{stroke:var(--pc);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}.spmap .pi{stroke:var(--pi);stroke-width:4;fill:none;stroke-linecap:round}
 .spmap .fl{stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:3 7;animation:spflow 1s linear infinite}.spmap .tl{fill:var(--lab);font-size:9.5px;font-weight:700}.spmap .ts{fill:var(--sub);font-size:8px;font-weight:600}.spmap .gd{fill:var(--gd)}.spmap .rg{fill:var(--rg)}
 .spmap .halo{transform-box:fill-box;transform-origin:center;animation:sphalo 1.6s ease-out infinite}.spmap .bub circle{fill:#fff;animation:spbub 2.4s linear infinite}
+/* filling / emptying arrow on a tank */
+.spmap .spdir{animation:spdir 1.4s ease-in-out infinite}.spmap .spdir path{animation:inherit}@keyframes spdir{50%{opacity:.55}}
 @keyframes spflow{to{stroke-dashoffset:-20}} @keyframes sphalo{from{transform:scale(1);opacity:.55}to{transform:scale(2.1);opacity:0}} @keyframes spbub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-44px);opacity:0}}
 .spmap .mh{display:flex;justify-content:space-between;align-items:center;margin:0 6px 4px}.spmap .mk{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);display:flex;align-items:center;gap:7px}
 .spmap .mk i{width:8px;height:8px;border-radius:50%;background:#2FA36B;animation:splv 1.2s ease-out infinite}@keyframes splv{from{box-shadow:0 0 0 0 rgba(47,163,107,.5)}to{box-shadow:0 0 0 8px rgba(47,163,107,0)}}
@@ -603,6 +605,19 @@ body>.app,body>.nav{position:relative;z-index:1}
 .sp3hint{position:absolute;left:12px;bottom:12px;font-size:11.5px;color:#55605F;background:rgba(255,255,255,.88);padding:6px 12px;border-radius:99px;max-width:calc(100% - 24px)}
 .sp3card{position:absolute;left:12px;top:12px;width:280px;max-width:calc(100% - 24px);background:var(--surface);border-radius:16px;box-shadow:0 14px 34px rgba(15,61,70,.25);padding:14px 16px;font-size:12.5px}.sp3card .spx{position:absolute;right:8px;top:6px}
 .spyr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}.spyr:last-of-type{border:0}.btn2.spdel{background:#FBE4E1!important;color:#B03A2E!important;border-color:#F3C2BC!important}
+.sppw.busy,.spvw.busy{animation:spbusy .9s ease-in-out infinite}@keyframes spbusy{50%{box-shadow:0 0 0 7px rgba(226,190,106,.45)}}
+.sprwc{display:flex;flex-direction:column;gap:8px;margin:12px 0}.sprwc .btn2{padding:14px;font-size:15px}
+#spUndo{position:fixed;left:50%;width:max-content;transform:translateX(-50%);bottom:92px;z-index:60;display:none;align-items:center;gap:14px;background:#0E3B45;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
+#spUndo button{border:0;background:#E2BE6A;color:#0E3B45;font-weight:800;border-radius:10px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+@media screen and (min-width:1100px){ #spUndo{bottom:28px} }
+.splv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 8px}.splvb{border:0;border-radius:16px;padding:14px 0 10px;background:rgba(62,142,208,.12);color:#1F6FB2;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.splvb b{font-size:24px;font-weight:800;line-height:1}.splvb span{font-size:11px;font-weight:700;opacity:.8}.splvb.low{background:rgba(224,138,60,.14);color:#B5651D}.splvb.full{background:rgba(46,125,82,.14);color:#2E7D52}.splvb:active{transform:scale(.94)}
+.spohtl{display:flex;gap:14px;align-items:center;margin-top:8px}.spohtg{width:34px;height:70px;border-radius:9px;border:2px solid #3E8ED0;position:relative;overflow:hidden;background:var(--line);flex:none}.spohtg i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#8CC6F0,#3E8ED0);transition:height .6s}
+.spohtp{font:700 26px var(--serif);color:#1F6FB2}.spohta{display:flex;flex-direction:column;gap:3px;font-size:12px;margin-top:10px;color:var(--muted)}.spohta b{color:var(--ink);font-weight:700}.spohta i{font-style:normal}
+.spfill{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}.spfill:last-child{border:0}.spfill b{color:#1F6FB2}
+@media (prefers-color-scheme: dark){ .splvb{color:#8CC6F0}.spohtp,.spfill b{color:#8CC6F0} }
+.spspl{display:flex;align-items:center;gap:2px;margin-top:4px;font-size:12px}.spspl .spnum{margin-left:0}.spspl .sprun,.spspl .spoff{margin:0 0 0 8px}
+.sppw .pwi{width:22px;height:22px;display:block}.sppw.big .pwi{width:32px;height:32px}
 #stpPrint{display:none}
 @media print{
   body.stpmode > *:not(#stpPrint){display:none!important}
@@ -619,6 +634,25 @@ body>.app,body>.nav{position:relative;z-index:1}
   #stpPrint .spnote{font-size:9.5px;color:#555;margin-top:4px}
   #stpPrint .spsig{display:flex;justify-content:space-between;margin-top:34px}#stpPrint .spsig span{border-top:1px solid #333;padding-top:4px;width:38%;text-align:center}
 }
+.spfrom{font-size:11px;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0}
+.spcq{white-space:nowrap}.spcq strong{font-weight:600}
+/* v6.2: smoother desktop — same picture, cheaper to draw.
+   The page background used to be "fixed" (whole screen repainted on every scroll step); now it sits on its own still layer. */
+html{background:#EEF2EE}
+body{background:transparent}
+html:before{content:'';position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background:radial-gradient(900px 380px at 90% -140px,rgba(226,190,106,.20),transparent 70%),linear-gradient(165deg,#E1EEED 0%,#ECF2EF 38%,#F5F1E9 100%) #EEF2EE}
+@media (prefers-color-scheme:dark){
+  html{background:#0B1D22} body{background:transparent}
+  html:before{background:radial-gradient(900px 380px at 90% -140px,rgba(226,190,106,.12),transparent 70%),linear-gradient(165deg,#0C2A30,#0B1D22) #0B1D22}
+}
+/* animations out of sight (header scrolled away, STP map scrolled away, app in a hidden tab) wait instead of running */
+.offs,.offs *{animation-play-state:paused!important}
+html.hid *{animation-play-state:paused!important}
+/* v6.2 app health */
+.hlbar{height:6px;border-radius:4px;background:rgba(15,61,70,.10);overflow:hidden;margin-top:5px}.hlbar i{display:block;height:100%;border-radius:4px;background:#2E7D52}
+.hlbar i.w{background:#C9A24C}.hlbar i.b{background:#C0392B}
+.hlnote{font-size:13px;line-height:1.45;color:var(--muted);margin:2px 6px 0}
 </style>
 </head>
 <body>
@@ -1096,6 +1130,7 @@ function renderAdmin(){
   if (S.av==='mp') return S.adm?renderMp():loadAdm(renderMp);
   if (S.av==='wm') return renderWm();
   if (S.av==='vch') return renderVch();
+  if (S.av==='health') return renderHealth();
   var low=[], due=[], attn=[], t=S.data.todayIso, soon=isoAdd(t,30);
   S.data.cats.forEach(function(c){ c.items.forEach(function(it){
     if (!c.asset && (it.st==='LOW'||it.st==='OUT')) low.push({c:c,it:it});
@@ -1133,7 +1168,7 @@ function renderAdmin(){
     '<div class="h2">Service due</div>'+li(due,function(x){ return '<div class="row"><div class="rmain"><div class="rname">'+esc(x.it.n)+' <span class="rsub">· '+esc(x.c.name)+'</span></div><div class="rsub '+(x.over?'late':'')+'">'+(x.over?'Overdue since ':'Due ')+esc(x.it.due)+'</div></div><span class="pill '+(x.over?'bad':'warn')+'">'+(x.over?'Overdue':'Soon')+'</span></div>'; })+
     '<div class="h2">Repair / not working</div>'+li(attn,function(x){ return '<div class="row"><div class="rmain"><div class="rname">'+esc(x.it.n)+' <span class="rsub">· '+esc(x.c.name)+'</span></div><div class="rsub">'+(x.it.rep?x.it.rep+' in repair':'')+(x.it.rep&&x.it.cond?' · ':'')+esc(x.it.cond)+'</div></div><span class="pill bad">Attention</span></div>'; })+
     '<div class="h2">Today — entries by staff ('+st.todayCount+')</div>'+(tb?'<div class="list">'+tb+'</div>':'<div class="card empty">No entries yet today.</div>')+
-    '<div class="lock"><button class="more" onclick="adminLock()">Lock admin on this phone</button></div>';
+    '<div class="lock"><button class="more" onclick="S.hl=null;S.av=\'health\';renderAdmin();window.scrollTo(0,0)">App health</button> <button class="more" onclick="adminLock()">Lock admin on this phone</button></div>';
 }
 function idx(c){ return S.data.cats.indexOf(c); }
 function loadSpend(){ if (S.spendLoading) return; S.spendLoading=true;
@@ -2910,7 +2945,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.1';
+var APP_VER='6.2';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -3371,6 +3406,7 @@ function spIni(n){ return String(n||'').split(/\s+/).filter(Boolean).map(functio
 function spEq(k){ return (S.stp&&S.stp.eq||[]).filter(function(e){return e.k===k})[0]; }
 function spOn(k){ var s=(S.stp.state||{})[k]; return !!(s&&s.on); }
 var SP_SEC={1:['Raw sewage','#A0784A'],2:['Aeration','#4E9A5E'],3:['Filtration','#2A9D9F'],4:['Treated water out','#3E8ED0']};
+var SP_POW='<svg viewBox="0 0 24 24" class="pwi" aria-hidden="true"><path d="M12 3.2v8.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M7.1 6.3a7.8 7.8 0 1 0 9.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';   // drawn, so it shows on every phone
 var SP_WHEEL='<svg viewBox="0 0 40 40" class="whl"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="20" cy="20" r="3.6" fill="currentColor"/><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 /* ---------------------------------------------------------------- router */
 function renderStp(){
@@ -3396,8 +3432,8 @@ function renderStpLive(){
   var h='<div class="sphero"><div><div class="spt">STP log book</div><div class="sps">'+fmtD(cur.day)+' · Shift '+cur.s+' ('+P.shiftNames[cur.s]+')'+(sh?' · '+esc(sh.op):'')+'</div></div>'+
     '<div class="spcount"><b>'+run+'</b> running'+(vo?' · <b>'+vo+'</b> valve'+(vo>1?'s':'')+' open':'')+'</div></div>'+spTabs();
   h+='<div class="spgrid"><div class="spcol">'+stpMap()+(sh?stpShiftBar():stpStartCard())+stpEqCards()+'</div>'+
-     '<div class="spcol">'+(sh?stpCloseCard():'')+stpCheckCard()+stpWorksCard()+stpTimeline(P.events,true)+'</div></div>';
-  $('view').innerHTML=h;
+     '<div class="spcol">'+(sh?stpCloseCard():'')+stpOhtCard()+stpCheckCard()+stpWorksCard()+stpTimeline(P.events,true)+'</div></div>';
+  $('view').innerHTML=h; spLvlStart();
 }
 function stpStartCard(){ var P=S.stp, pr=P.present||[], opts=pr.slice();
   (P.staff||[]).forEach(function(n){ if(opts.indexOf(n)<0) opts.push(n); });
@@ -3417,35 +3453,70 @@ function stpChangeOp(){ var P=S.stp, opts=(P.present||[]).slice(); (P.staff||[])
     '<input class="inp" id="spCoX" placeholder="Or type a name" style="margin-top:8px"><div class="btns"><button class="btn2 full pri" id="spCoB" onclick="stpDo(\'stpStartShift\',[($(\'spCoX\').value.trim()||$(\'spCo\').value)],\'spCoB\',\'Save\')">Save</button></div>'); }
 function stpEqCards(){ var P=S.stp, out='';
   [1,2,3,4].forEach(function(sec){ var list=P.eq.filter(function(e){return e.sec===sec});
-    out+='<div class="h2 spsec"><i style="background:'+SP_SEC[sec][1]+'"></i>'+sec+' · '+SP_SEC[sec][0]+'</div><div class="card speqs" style="border-left-color:'+SP_SEC[sec][1]+'">'+list.map(stpEqRow).join('')+'</div>'; });
+    out+='<div class="h2 spsec"><i style="background:'+SP_SEC[sec][1]+'"></i>'+sec+' · '+SP_SEC[sec][0]+'</div><div class="card speqs" style="border-left-color:'+SP_SEC[sec][1]+'">'+list.map(function(e){ return e.k==='SP1'?stpSpRow():e.k==='SP2'?'':stpEqRow(e); }).join('')+'</div>'; });
   return out; }
-function stpEqRow(e){ var st=(S.stp.state||{})[e.k]||{}, on=!!st.on, num=(e.n.match(/ (\d)$/)||[])[1], name=num?e.n.replace(/ \d$/,''):e.n;
+function stpEqRow(e){ var on=spOn(e.k), b=S.spPend&&S.spPend[e.k]?' busy':'';
+  var btn=e.valve?'<button class="spvw '+(on?'op':'cl')+b+'" onclick="stpTap(\''+e.k+'\')" aria-label="'+esc(e.n)+'">'+SP_WHEEL+'</button>'
+    :'<button class="sppw '+(on?'on':'off')+b+'" onclick="stpTap(\''+e.k+'\')" aria-label="'+esc(e.n)+'">'+SP_POW+'</button>';
+  var ic=e.icon&&SP_IC[e.icon]?'<div class="spic '+e.icon+(on?' run':'')+'">'+SP_IC[e.icon]+'</div>':'';
+  return '<div class="speq" id="spr_'+e.k+'">'+btn+'<div class="rmain">'+spRowMain(e)+'</div>'+ic+'</div>'; }
+function spRowMain(e){ var st=(S.stp.state||{})[e.k]||{}, on=!!st.on, num=(e.n.match(/ (\d)$/)||[])[1], name=num?e.n.replace(/ \d$/,''):e.n;
   var mins=on&&st.at?spMin(stpNow())-spMin(st.at):0;
   var stat=e.valve?(on?'<div class="sprun vb">● OPEN · '+spDur(mins)+'</div>':'<div class="spoff">● CLOSED</div>')
     :(on?'<div class="sprun">● RUNNING · '+spDur(mins)+'</div>':'<div class="spoff">● STOPPED</div>');
   var sub=e.k==='RW'?(on?'Raw tank → <span class="spdest'+(st.use===S.stp.uses[1]?' sew':'')+'">'+esc(st.use||'')+'</span>':'Raw tank → aeration tank or main sewer')
-    :{SP1:'Raw tank → sludge tanker',SP2:'Raw tank → sludge tanker',B1:'Aeration tank',B2:'Aeration tank',B3:'Aeration tank',DV:'Aeration tank → decant tank',FV:'Decant tank → filters',F1:'Decant tank → PSF / ACF',F2:'Decant tank → PSF / ACF',DP:'Chlorine',OH1:'Final tank → overhead tank',OH2:'Final tank → overhead tank',GP:'Final tank → garden'}[e.k]||'';
-  var btn=e.valve?'<button class="spvw '+(on?'op':'cl')+'" onclick="stpTap(\''+e.k+'\')" aria-label="'+esc(e.n)+'">'+SP_WHEEL+'</button>'
-    :'<button class="sppw '+(on?'on':'off')+'" onclick="stpTap(\''+e.k+'\')" aria-label="'+esc(e.n)+'">⏻</button>';
-  var ic=e.icon&&SP_IC[e.icon]?'<div class="spic '+e.icon+(on?' run':'')+'">'+SP_IC[e.icon]+'</div>':'';
-  return '<div class="speq">'+btn+'<div class="rmain"><div class="rname">'+esc(name)+(num?'<span class="spnum">'+num+'</span>':'')+(e.hp?'<span class="sphp">'+e.hp+'</span>':'')+'</div><div class="rsub">'+sub+'</div>'+stat+'</div>'+ic+'</div>'; }
-function stpTap(k){ var P=S.stp, e=spEq(k), on=spOn(k), st=P.state[k]||{};
+    :{SP1:'Raw tank → aeration tank (sludge + water)',SP2:'Raw tank → aeration tank (sludge + water)',B1:'Aeration tank',B2:'Aeration tank',B3:'Aeration tank',DV:'Aeration tank → decant tank',FV:'Decant tank → filters',F1:'Decant tank → PSF / ACF',F2:'Decant tank → PSF / ACF',DP:'Chlorine',OH1:'Final tank → overhead tank',OH2:'Final tank → overhead tank',GP:'Final tank → garden'}[e.k]||'';
+  return '<div class="rname">'+esc(name)+(num?'<span class="spnum">'+num+'</span>':'')+(e.hp?'<span class="sphp">'+e.hp+'</span>':'')+'</div><div class="rsub">'+sub+'</div>'+stat; }
+function spRowRefresh(e){ if(e.k==='SP1'||e.k==='SP2') return spSpRefresh(); var row=$('spr_'+e.k); if(!row) return; var on=spOn(e.k), b=row.querySelector('button'), busy=S.spPend&&S.spPend[e.k]?' busy':'';
+  var cls=e.valve?'spvw '+(on?'op':'cl')+busy:'sppw '+(on?'on':'off')+busy;
+  if(b.className!==cls){ var was=b.className; b.className=cls; if(!e.valve && was.replace(' busy','')!==cls.replace(' busy','')){ b.classList.add('pushed'); setTimeout(function(){ b.classList.remove('pushed'); },160); } }
+  row.querySelector('.rmain').innerHTML=spRowMain(e); var ic=row.querySelector('.spic'); if(ic) ic.classList.toggle('run',on); }
+function spLiveRefresh(){ var P=S.stp; if(S.tab!=='stp'||(S.sv||'live')!=='live'||!P) return;
+  P.eq.forEach(spRowRefresh);
+  var m=document.querySelector('.spmap'); if(m) m.outerHTML=stpMap(); spLvlStart();
+  var run=P.eq.filter(function(e){return !e.valve&&spOn(e.k)}).length, vo=P.eq.filter(function(e){return e.valve&&spOn(e.k)}).length, c=document.querySelector('.spcount');
+  if(c) c.innerHTML='<b>'+run+'</b> running'+(vo?' · <b>'+vo+'</b> valve'+(vo>1?'s':'')+' open':'');
+  var tl=document.querySelector('.sptl'); if(tl) tl.outerHTML=stpTimeline(P.events,true);
+  var oc=document.querySelector('.spoht'); if(oc) oc.outerHTML=stpOhtCard(); }
+/* one tap = ON/OFF straight away. The screen changes at once; the server saves it in the background (one at a time, in order). */
+function stpTap(k){ var P=S.stp, e=spEq(k), on=spOn(k);
   if (stpNow()>=spShiftEnd(P.cur.day,P.cur.s)) { toast('New shift has started — loading'); S.stp=null; return renderStp(); }
   if (!P.shift) { toast('Start the shift first'); var b=$('spStartB'); if(b) b.scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  var act=e.valve?(on?'CLOSE':'OPEN'):(on?'OFF':'ON'), verb=e.valve?(on?'Close':'Open'):(on?'Turn OFF':'Turn ON');
-  var others=e.grp&&!on?P.eq.filter(function(o){return o.grp===e.grp&&o.k!==k&&spOn(o.k)}):[];
-  var h='<div class="spsheet"><div class="'+(e.valve?'spvw big '+(on?'op':'cl'):'sppw big '+(on?'on':'off'))+'">'+(e.valve?SP_WHEEL:'⏻')+'</div><h3>'+verb+' '+esc(e.n)+'?</h3>'+
-    (on?'<div class="rsub">'+(e.valve?'Open':'Running')+' since '+spT12(st.at)+' · '+spDur(spMin(stpNow())-spMin(st.at))+(st.use?' · '+esc(st.use):'')+'</div>':'<div class="rsub">Time is saved now: '+spT12(stpNow())+' · '+esc(P.shift.op)+'</div>');
-  if (e.use && !on) h+='<div class="label" style="margin-top:12px">Where is the water going?</div><div class="spuse">'+P.uses.map(function(u,i){ return '<button class="chip'+(i===0?' on':'')+'" data-u="'+esc(u)+'" onclick="document.querySelectorAll(\'.spuse .chip\').forEach(function(c){c.classList.remove(\'on\')});this.classList.add(\'on\');$(\'spWhyW\').style.display='+(i?'\'block\'':'\'none\'')+'">'+esc(u)+'</button>'; }).join('')+'</div>'+
-    '<div id="spWhyW" style="display:none"><div class="label">Why to the main sewer?</div><input class="inp" id="spWhy" placeholder="e.g. raw tank overflowing"></div>';
-  if (others.length) h+='<div class="spwarn">'+others.map(function(o){return esc(o.n)}).join(', ')+(others.length>1?' are':' is')+' running. It will be turned OFF at the same time (change-over).</div>';
-  h+='<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="spTapB" onclick="stpTapGo(\''+k+'\',\''+act+'\')">'+verb+'</button></div></div>';
-  openSheet(h); }
-function stpTapGo(k,act){ var opt={}, e=spEq(k);
-  if (e.use && act==='ON') { var c=document.querySelector('.spuse .chip.on'); opt.use=c?c.dataset.u:''; opt.reason=($('spWhy')||{}).value||''; if(opt.use===S.stp.uses[1]&&!opt.reason.trim()) return toast('Write why it is going to the main sewer'); }
-  if (e.grp && act==='ON') opt.alsoOff=S.stp.eq.filter(function(o){return o.grp===e.grp&&o.k!==k&&spOn(o.k)}).map(function(o){return o.k});
-  var b=$('spTapB'); if(b) b.classList.add('pushed');
-  stpDo('stpToggle',[k,act,opt],'spTapB','Try again'); }
+  if (S.spPend&&S.spPend[k]) return;
+  if (k==='SP1'||k==='SP2') on=spOn('SP1')||spOn('SP2');
+  var act=e.valve?(on?'CLOSE':'OPEN'):(on?'OFF':'ON');
+  if (e.use && !on) return spRwAsk();
+  if (/^OH/.test(k)) return spOhtAsk(k,act);
+  spGo(k,act,{}); }
+function spRwAsk(){ var u=S.stp.uses;
+  openSheet('<div class="spsheet"><h3>Raw water motor ON</h3><div class="rsub">Where is the water going?</div><div class="sprwc">'+
+    '<button class="btn2 pri" onclick="closeSheet();spGo(\'RW\',\'ON\',{use:S.stp.uses[0]})">→ '+esc(u[0])+'</button>'+
+    '<button class="btn2" onclick="$(\'spWhyW\').style.display=\'block\';$(\'spWhy\').focus()">→ '+esc(u[1])+'</button></div>'+
+    '<div id="spWhyW" style="display:none;text-align:left"><div class="label">Why to the main sewer?</div><input class="inp" id="spWhy" placeholder="e.g. raw tank overflowing">'+
+    '<button class="save" onclick="var w=$(\'spWhy\').value.trim(); if(!w) return toast(\'Write why it is going to the main sewer\'); closeSheet(); spGo(\'RW\',\'ON\',{use:S.stp.uses[1],reason:w})">Start → main sewer</button></div>'+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button></div></div>'); }
+function spLocal(k,on,use){ S.stp.state[k]={on:on,at:stpNow(),by:S.who,op:S.stp.shift?S.stp.shift.op:'',use:on?(use||''):''}; }
+function spGo(k,act,opt){ var P=S.stp, e=spEq(k), turnOn=act==='ON'||act==='OPEN';
+  var off=turnOn&&e.grp?P.eq.filter(function(o){return o.grp===e.grp&&o.k!==k&&spOn(o.k)}).map(function(o){return o.k}):[];
+  opt.alsoOff=off; S.spPend=S.spPend||{}; S.spPend[k]={on:turnOn,use:opt.use,off:off};
+  if(k==='SP1'||k==='SP2'){ ['SP1','SP2'].forEach(function(p){ spLocal(p,turnOn); }); S.spPend.SP1=S.spPend.SP2=S.spPend[k]; } else spLocal(k,turnOn,opt.use);
+  off.forEach(function(o){ spLocal(o,false); }); spLiveRefresh();
+  var q=S.spQ||Promise.resolve();
+  S.spQ=q.then(function(){ return new Promise(function(done){
+    call('stpToggle',stpArgs().concat([k,act,opt]),function(r){
+      delete S.spPend[k]; if(k==='SP1'||k==='SP2'){ delete S.spPend.SP1; delete S.spPend.SP2; } S.stp=r; S.stpT0=Date.now();
+      Object.keys(S.spPend).forEach(function(p){ var x=S.spPend[p]; spLocal(p,x.on,(p==='SP1'||p==='SP2')?'':x.use); x.off.forEach(function(o){ spLocal(o,false); }); });   // keep taps still waiting
+      spLiveRefresh(); spUndoBar(r.msg,r.done); done(); },
+    function(err){
+      delete S.spPend[k]; if(k==='SP1'||k==='SP2'){ delete S.spPend.SP1; delete S.spPend.SP2; } toast((err&&err.message)||'Not saved — try again');
+      call('stpGet',stpArgs().concat(['']),function(r){ S.stp=r; S.stpT0=Date.now(); spLiveRefresh(); done(); },function(){ done(); });   // show what the server really has
+    }); }); }); }
+function spUndoBar(msg,ids){ var u=$('spUndo'); if(!u){ u=document.createElement('div'); u.id='spUndo'; document.body.appendChild(u); }
+  clearTimeout(u._h); u.innerHTML='<span>'+esc(msg||'Saved ✓')+'</span>'+(ids&&ids.length?'<button onclick="stpUndo()">Undo</button>':''); u._ids=ids||[]; u.style.display='flex';
+  u._h=setTimeout(function(){ u.style.display='none'; u._ids=[]; },8000); }
+function stpUndo(){ var u=$('spUndo'), ids=u&&u._ids||[]; if(!ids.length) return; u.style.display='none'; u._ids=[];
+  var q=S.spQ||Promise.resolve(); S.spQ=q.then(function(){ return new Promise(function(done){
+    call('stpUndo',stpArgs().concat([ids]),function(r){ S.stp=r; S.stpT0=Date.now(); spLiveRefresh(); toast(r.msg); done(); },function(err){ toast((err&&err.message)||'Could not undo'); done(); }); }); }); }
 function stpCloseCard(){ var sh=S.stp.shift;
   return '<div class="card spclose"><div class="tname">Close shift '+sh.s+' &amp; sign</div><div class="rsub">At the end of the shift: flow meter, energy meter and your sign. Start readings come from the last shift.</div>'+
     '<div class="sprd"><span>Flow start <b>'+(sh.f0===''?'—':sh.f0+' m³')+'</b></span><span>Energy start <b>'+(sh.e0===''?'—':sh.e0+' kWh')+'</b></span></div>'+
@@ -3494,9 +3565,14 @@ function stpDelEv(id){ if(!confirm('Delete this entry? Running hours and the liv
 /* ---------------------------------------------------------------- live map (same drawing as the preview) */
 function stpMap(){ var P=S.stp, on=spOn, st=P.state||{}, rw=st.RW||{}, rwA=on('RW')&&rw.use!==P.uses[1], rwS=on('RW')&&rw.use===P.uses[1];
   var bl=on('B1')||on('B2')||on('B3'), fp=on('F1')||on('F2'), oh=on('OH1')||on('OH2');
+  var DIR=spDirs();
   var nb=P.eq.filter(function(e){return !e.valve&&on(e.k)}).length, vo=P.eq.filter(function(e){return e.valve&&on(e.k)}).length;
   var pipe=function(d,c,f){ return '<path d="'+d+'" class="pc"/><path d="'+d+'" class="pi"/>'+(f?'<path class="fl" d="'+d+'" stroke="'+c+'"/>':''); };
-  var tank=function(x,y,w,h,l,s,g,n){ var wy=y+h*(1-l); return '<g filter="url(#spsh)"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" class="gl" stroke="'+s+'"/></g><rect x="'+(x+2.5)+'" y="'+wy+'" width="'+(w-5)+'" height="'+(y+h-wy-2.5)+'" rx="7" fill="url(#'+g+')"/><rect x="'+(x+5)+'" y="'+(y+6)+'" width="3" height="'+(h-14)+'" rx="1.5" fill="#fff" opacity=".55"/><text class="tl" x="'+(x+w/2)+'" y="'+(y-6)+'" text-anchor="middle">'+n+'</text>'; };
+  var tank=function(x,y,w,h,l,s,g,n,key){ S.spLvl=S.spLvl||{}; if(key&&S.spLvl[key]==null) S.spLvl[key]=l; var lv=key?S.spLvl[key]:l, d=key?(DIR[key]||0):0, wy=y+h*(1-lv);
+    return '<g filter="url(#spsh)"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" class="gl" stroke="'+s+'"/></g>'+
+      '<rect'+(key?' id="spw_'+key+'" data-y="'+y+'" data-h="'+h+'" data-d="'+d+'"':'')+' x="'+(x+2.5)+'" y="'+wy+'" width="'+(w-5)+'" height="'+Math.max(0,y+h-wy-2.5)+'" rx="7" fill="url(#'+g+')"/>'+
+      '<rect x="'+(x+5)+'" y="'+(y+6)+'" width="3" height="'+(h-14)+'" rx="1.5" fill="#fff" opacity=".55"/><text class="tl" x="'+(x+w/2)+'" y="'+(y-6)+'" text-anchor="middle">'+n+'</text>'+
+      (d?'<g class="spdir '+(d>0?'up':'dn')+'" transform="translate('+(x+w-13)+','+(y+9)+')"><circle r="7.5" fill="'+(d>0?'#2FA36B':'#E08A3C')+'"/><path d="'+(d>0?'M0 -4 L4 1 H1.5 V4 H-1.5 V1 H-4 Z':'M0 4 L4 -1 H1.5 V-4 H-1.5 V-1 H-4 Z')+'" fill="#fff"/></g>':''); };
   var node=function(cx,cy,s,lab,lx,ly){ var col={run:'#2FA36B',stop:'#C0392B',open:'#2E86D1'}[s], g={run:'spng',stop:'spnr',open:'spnb'}[s];
     var o=(s!=='stop'?'<circle class="halo" cx="'+cx+'" cy="'+cy+'" r="8" fill="none" stroke="'+col+'" stroke-width="2"/>':'')+'<circle cx="'+cx+'" cy="'+cy+'" r="8.5" class="rg" filter="url(#spsh)"/><circle cx="'+cx+'" cy="'+cy+'" r="6" fill="url(#'+g+')"/>';
     o+=s==='open'?'<g stroke="#fff" stroke-width="1.2" stroke-linecap="round"><circle cx="'+cx+'" cy="'+cy+'" r="3.4" fill="none"/><path d="M'+(cx-3.4)+' '+cy+'h6.8M'+cx+' '+(cy-3.4)+'v6.8"/></g>':s==='run'?'<path d="M'+(cx-1.6)+' '+(cy-2.6)+'L'+(cx+2.8)+' '+cy+'L'+(cx-1.6)+' '+(cy+2.6)+'Z" fill="#fff"/>':'<rect x="'+(cx-2.2)+'" y="'+(cy-2.2)+'" width="4.4" height="4.4" rx="1" fill="#fff"/>';
@@ -3509,26 +3585,34 @@ function stpMap(){ var P=S.stp, on=spOn, st=P.state||{}, rw=st.RW||{}, rwA=on('R
     [['spng','#6FD69C','#238A55'],['spnr','#EC8A7F','#B0322A'],['spnb','#86C4F0','#1F6FB2']].map(function(g){return '<radialGradient id="'+g[0]+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></radialGradient>'}).join('')+
     '</defs><rect x="-14" y="0" width="374" height="252" fill="url(#spdots)"/>'+
     pipe('M-12 52 H10','#9A6A3A',true)+pipe('M86 70 H118','#B8875A',rwA)+pipe('M206 58 H236','#5FA36A',on('DV'))+pipe('M272 100 V146','#2A9D9F',on('FV'))+pipe('M236 186 H210','#2A9D9F',fp)+
-    pipe('M118 186 H82','#3E8ED0',oh)+pipe('M164 214 V240','#3E8ED0',on('GP'))+pipe('M32 100 V128','#B8875A',rwS)+pipe('M150 104 V114','#E8EEF0',bl)+pipe('M84 100 V114','#B8875A',false)+
-    tank(10,30,76,70,.62,'#B8875A','spgr','Raw tank')+tank(118,24,88,76,.74,'#5FA36A','spga','Aeration tank')+
+    pipe('M118 186 H82','#3E8ED0',oh)+pipe('M164 214 V240','#3E8ED0',on('GP'))+pipe('M32 100 V128','#B8875A',rwS)+pipe('M150 104 V114','#E8EEF0',bl)+pipe('M68 100 V114','#B8875A',false)+pipe('M102 100 V114','#B8875A',false)+pipe('M76 114 H94','#5C4033',on('SP1')||on('SP2'))+pipe('M110 114 H113 V86 H118','#5C4033',on('SP1')||on('SP2'))+
+    tank(10,30,76,70,.62,'#B8875A','spgr','Raw tank','raw')+tank(118,24,88,76,.74,'#5FA36A','spga','Aeration tank','aer')+
     (bl?'<g class="bub">'+[130,143,156,169,182,195].map(function(x,i){return '<circle cx="'+x+'" cy="92" r="'+(1.6+(i%3)*.4)+'" style="animation-delay:'+(i*.37)+'s"/>'}).join('')+'</g>':'')+
-    tank(236,30,72,70,.55,'#2A9D9F','spgd','Decant tank')+
+    tank(236,30,72,70,.55,'#2A9D9F','spgd','Decant tank','dec')+
     [238,268].map(function(x){ return '<g filter="url(#spsh)"><rect x="'+x+'" y="146" width="22" height="60" rx="11" class="gl" stroke="#2A9D9F"/></g><rect x="'+(x+3)+'" y="156" width="16" height="46" rx="8" fill="url(#spgd)" opacity=".8"/>'; }).join('')+
-    '<text class="tl" x="264" y="140" text-anchor="middle">PSF · ACF</text>'+tank(118,152,92,62,.7,'#3E8ED0','spgf','Final water tank')+tank(10,160,72,44,oh?.55:.35,'#3E8ED0','spgf','Overhead tank')+
+    '<text class="tl" x="264" y="140" text-anchor="middle">PSF · ACF</text>'+tank(118,152,92,62,.7,'#3E8ED0','spgf','Final water tank','fin')+(function(){ var o=spOhtNow(); if(o){ S.spLvl=S.spLvl||{}; S.spLvl.oht=Math.max(.06,Math.min(.98,o.pct/100)); } return tank(10,160,72,44,.45,'#3E8ED0','spgf','Overhead tank'+(o?' · '+(o.est?'~':'')+o.pct+'%':''),'oht'); })()+
     '<text class="ts" x="178" y="244">Garden</text><text class="ts" x="-12" y="143">↓ main sewer (excess)</text><text class="ts" x="-12" y="46">in</text>'+
-    node(102,70,on('RW')?'run':'stop','RW')+node(221,58,on('DV')?'open':'stop','DV')+node(272,122,on('FV')?'open':'stop','FV',284,126)+node(223,186,fp?'run':'stop',lab('F1','F2','F'))+
+    node(102,70,on('RW')?'run':'stop','RW',102,53)+node(221,58,on('DV')?'open':'stop','DV')+node(272,122,on('FV')?'open':'stop','FV',284,126)+node(223,186,fp?'run':'stop',lab('F1','F2','F'))+
     node(100,186,oh?'run':'stop',lab('OH1','OH2','OH'))+node(164,230,on('GP')?'run':'stop','G',150,234)+node(32,114,rwS?'run':'stop','')+node(150,114,bl?'run':'stop',bl?(on('B1')?'B1':on('B2')?'B2':'B3'):'B',150,133)+
-    node(84,114,on('SP1')||on('SP2')?'run':'stop','SP',84,133)+node(300,224,on('DP')?'run':'stop','DP',300,243)+'</svg>';
+    node(68,114,on('SP1')?'run':'stop','SP1',68,133)+node(102,114,on('SP2')?'run':'stop','SP2',102,133)+node(300,224,on('DP')?'run':'stop','DP',300,243)+'</svg>';
   return '<div class="card spmap"><div class="mh"><div class="mk"><i class="lv"></i>LIVE STP</div><div class="pills"><span class="pl g">'+nb+' running</span>'+(vo?'<span class="pl b">'+vo+' valve'+(vo>1?'s':'')+' open</span>':'')+'</div></div>'+s+
-    '<div class="lg"><span><i style="background:#2FA36B"></i>Running</span><span><i style="background:#C0392B"></i>Stopped</span><span><i style="background:#2E86D1"></i>Valve open</span><span><i style="background:#9A6A3A"></i>Sewage in 24×7</span></div></div>'; }
+    '<div class="lg"><span><i style="background:#2FA36B"></i>Running</span><span><i style="background:#C0392B"></i>Stopped</span><span><i style="background:#2E86D1"></i>Valve open</span><span><i style="background:#9A6A3A"></i>Sewage in 24×7</span><span><i style="background:#5C4033"></i>Sludge to aeration</span><span><i style="background:#2FA36B"></i>Filling</span><span><i style="background:#E08A3C"></i>Emptying</span></div></div>'; }
+/* tank level effect: no level sensors, so the level only shows the DIRECTION — rising while water goes in, falling while it goes out (between 25% and 92%) */
+function spLvlTick(){ var el=document.querySelectorAll('[id^="spw_"]'); if(!el.length){ S.spLvlT=0; return; }
+  if(!document.hidden) el.forEach(function(r){ var k=r.id.slice(4), d=+r.dataset.d; if(!d) return;
+    if(k==='oht'&&spOhtNow()) return;                   // real meter reading: no made-up movement
+    var v=Math.max(.25,Math.min(.92,(S.spLvl[k]||.5)+d*.004)); S.spLvl[k]=v; var y=+r.dataset.y, h=+r.dataset.h, wy=y+h*(1-v);
+    r.setAttribute('y',wy.toFixed(1)); r.setAttribute('height',Math.max(0,y+h-wy-2.5).toFixed(1)); });
+  S.spLvlT=setTimeout(spLvlTick,250); }
+function spLvlStart(){ if(!S.spLvlT) S.spLvlT=setTimeout(spLvlTick,250); }
 /* ---------------------------------------------------------------- day log & calendar */
 function spIntervals(events, before, day, nowDt){        // ON→OFF pairs for one log day (7 am to 7 am), clipped to the day
   var w0=day+' 07:00', w1=isoAdd(day,1)+' 07:00', end=nowDt&&nowDt<w1?nowDt:w1, out={}, open={};
   Object.keys(before||{}).forEach(function(k){ if(before[k].on) open[k]={on:before[k].at,use:before[k].use,pre:1,onBy:''}; });
   events.forEach(function(e){ var q=spEqOf(e.k), on=q&&q.valve?e.a==='OPEN':e.a==='ON';
-    if(on){ open[e.k]={on:e.t,use:e.use,onBy:e.op}; return; }
-    var o=open[e.k]; (out[e.k]=out[e.k]||[]).push({on:o?o.on:'',off:e.t,use:o?o.use:e.use,pre:o&&o.pre,onBy:o?o.onBy:'',offBy:e.op}); open[e.k]=null; });
-  Object.keys(open).forEach(function(k){ var o=open[k]; if(o) (out[k]=out[k]||[]).push({on:o.on,off:'',use:o.use,pre:o.pre,onBy:o.onBy,still:1}); });
+    if(on){ open[e.k]={on:e.t,use:e.use,onBy:e.op,lvOn:e.lvl}; return; }
+    var o=open[e.k]; (out[e.k]=out[e.k]||[]).push({on:o?o.on:'',off:e.t,use:o?o.use:e.use,pre:o&&o.pre,onBy:o?o.onBy:'',offBy:e.op,lvOn:o?o.lvOn:'',lvOff:e.lvl}); open[e.k]=null; });
+  Object.keys(open).forEach(function(k){ var o=open[k]; if(o) (out[k]=out[k]||[]).push({on:o.on,off:'',use:o.use,pre:o.pre,onBy:o.onBy,still:1,lvOn:o.lvOn}); });
   Object.keys(out).forEach(function(k){ out[k].forEach(function(r){ var a=r.on&&r.on>w0?r.on:w0, b=r.off||end; if(b>end) b=end; r.mins=Math.max(0,spMin(b)-spMin(a)); }); });
   return out; }
 function spEqOf(k){ return (S.stp&&S.stp.eq||STP_EQ_C).filter(function(e){return e.k===k})[0]; }
@@ -3545,13 +3629,13 @@ function stpDay(d){ if(!d) return; S.sday=d; S.sv='day'; S.stp=null; renderStp()
 function stpDayBody(ev,before,shifts,check,d,nowDt){ var P=S.stp, iv=spIntervals(ev,before,d,nowDt), rows='';
   P.eq.forEach(function(e){ var l=iv[e.k]||[]; if(!l.length) return; var tot=l.reduce(function(a,b){return a+b.mins},0);
     var split=''; if(e.use){ var at=0,sl=0; l.forEach(function(r){ if(r.use===P.uses[1]) sl+=r.mins; else at+=r.mins; }); split=' <span class="rsub">(AT '+spHM(at)+' · SL '+spHM(sl)+')</span>'; }
-    rows+='<tr><td><b>'+esc(e.n)+'</b></td><td>'+l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.onBy?' <i>'+spIni(r.onBy)+'</i>':''))+' → '+(r.still?(nowDt?'running':'after 7 am'):spT12(r.off)+(r.offBy?' <i>'+spIni(r.offBy)+'</i>':''))+(e.use&&r.use?' <span class="spdest'+(r.use===P.uses[1]?' sew':'')+'">'+(r.use===P.uses[1]?'SL':'AT')+'</span>':''); }).join('<br>')+'</td><td class="num">'+spHM(tot)+split+'</td></tr>'; });
+    rows+='<tr><td><b>'+esc(e.n)+'</b></td><td>'+l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.lvOn!==''&&r.lvOn!=null?' ('+r.lvOn+'%)':'')+(r.onBy?' <i>'+spIni(r.onBy)+'</i>':''))+' → '+(r.still?(nowDt?'running':'after 7 am'):spT12(r.off)+(r.lvOff!==''&&r.lvOff!=null?' ('+r.lvOff+'%)':'')+(r.offBy?' <i>'+spIni(r.offBy)+'</i>':''))+(e.use&&r.use?' <span class="spdest'+(r.use===P.uses[1]?' sew':'')+'">'+(r.use===P.uses[1]?'SL':'AT')+'</span>':''); }).join('<br>')+'</td><td class="num">'+spHM(tot)+split+'</td></tr>'; });
   var sh=[1,2,3].map(function(s){ var r=shifts.filter(function(x){return x.s===s})[0];
     return '<tr><td>Shift '+s+'<div class="rsub">'+P.shiftNames[s]+'</div></td><td>'+(r?esc(r.op):'—')+'</td><td>'+(r&&r.f0!==''?r.f0:'—')+' → '+(r&&r.f1!==''?r.f1:'—')+'</td><td class="num">'+(r&&r.water!==''?r.water+' m³':'—')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh+' kWh':'—')+'</td><td>'+(r?(r.status==='Signed'?'<span class="pill ok">'+esc(r.sign)+'</span>':r.status==='Open'?'<span class="pill blue">On now</span>':'<span class="pill bad">Not signed</span>'):'')+'</td></tr>'; }).join('');
   var c=check||{};
   return '<div class="card"><div class="tname">Motors &amp; valves</div>'+(rows?'<div class="sptbw"><table class="sptb"><tr><th>Equipment</th><th>ON → OFF (initials)</th><th>Hours</th></tr>'+rows+'</table></div>':'<div class="rsub" style="padding:6px 0">No motor or valve entries this day</div>')+'</div>'+
     '<div class="card"><div class="tname">Shifts</div><div class="sptbw"><table class="sptb"><tr><th>Shift</th><th>Operator</th><th>Flow meter</th><th>Water</th><th>Energy</th><th>Sign</th></tr>'+sh+'</table></div></div>'+
-    '<div class="card"><div class="tname">Daily checks</div><div class="kv"><b>MLSS</b><span>'+(c.mlss?esc(c.mlss)+' ml/L':'—')+'</span><b>Bar screen chamber cleaned</b><span>'+(c.bar||'—')+'</span><b>Chemical added</b><span>'+esc(c.chem||'—')+'</span><b>Sludge removed</b><span>'+(c.sludge||'—')+'</span><b>Remarks</b><span>'+esc(c.rem||'—')+'</span></div></div>'; }
+    '<div class="card"><div class="tname">Daily checks</div><div class="kv"><b>MLSS</b><span>'+(c.mlss?esc(c.mlss)+' ml/L':'—')+'</span><b>Bar screen chamber cleaned</b><span>'+(c.bar||'—')+'</span><b>Chemical added</b><span>'+esc(c.chem||'—')+'</span><b>Chemicals used<div class="spfrom">from STP stock</div></b><span>'+spChemTxt(P.chem)+'</span><b>Sludge removed</b><span>'+(c.sludge||'—')+'</span><b>Remarks</b><span>'+esc(c.rem||'—')+'</span></div></div>'; }
 function stpCal(){ var P=S.stp, ym=(S.scal||P.day.slice(0,7)), D=(S.stpMon&&S.stpMon.ym===ym)?S.stpMon.days:null;
   if(!D){ var fromP=P.days||{}; if(Object.keys(fromP).some(function(k){return k.slice(0,7)===ym}) || ym===P.cur.day.slice(0,7)) D=fromP;
     else { call('stpMonth',stpArgs().concat([ym]),function(r){ S.stpMon=r; if(S.tab==='stp'&&S.sv==='day') renderStpDay(); }); D={}; } }
@@ -3610,7 +3694,7 @@ function spDays(R,cb){                                  // walk day by day, carr
     var startSt=JSON.parse(JSON.stringify(st));
     ev.forEach(function(e){ var q=R.eq.filter(function(z){return z.k===e.k})[0]; st[e.k]={on:q.valve?e.a==='OPEN':e.a==='ON',at:e.t,use:e.use}; });
     var anyOn=Object.keys(startSt).some(function(k){return startSt[k].on});
-    if(ev.length||sh.length||ck||anyOn) cb(d,ev,startSt,sh,ck);
+    if(ev.length||sh.length||ck||anyOn||(R.chem&&R.chem[d])) cb(d,ev,startSt,sh,ck);
     d=isoAdd(d,1); } }
 function stpPrintOut(html){
   closeSheet(); printClear(); var el=document.createElement('div'); el.id='stpPrint'; el.innerHTML='<div class="pp-wm"></div>'+html; document.body.appendChild(el); document.body.classList.add('stpmode'); setPage('portrait');
@@ -3621,7 +3705,7 @@ function stpPrintOut(html){
 function stpPrintDay(R,d,ev,before,sh,ck,head){ var iv=spIntervals(ev,before,d,R.now&&R.now<isoAdd(d,1)+' 07:00'?R.now:''), rows='', uses=['Aeration tank','Main sewer (excess)'];
   R.eq.forEach(function(e){ var l=iv[e.k]||[], tot=l.reduce(function(a,b){return a+b.mins},0), split='';
     if(e.use&&l.length){ var at=0,sl=0; l.forEach(function(r){ if(r.use===uses[1]) sl+=r.mins; else at+=r.mins; }); split='<br><i>AT '+spHM(at)+' · SL '+spHM(sl)+'</i>'; }
-    rows+='<tr><td>'+esc(e.n)+(e.hp?' <i>'+e.hp+'</i>':'')+'</td><td>'+(l.length?l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.onBy?' ('+spIni(r.onBy)+')':''))+' → '+(r.still?'running':spT12(r.off)+(r.offBy?' ('+spIni(r.offBy)+')':''))+(e.use&&r.use?' '+(r.use===uses[1]?'SL':'AT'):''); }).join('<br>'):'—')+'</td><td class="num">'+(l.length?spHM(tot)+split:'—')+'</td></tr>'; });
+    rows+='<tr><td>'+esc(e.n)+(e.hp?' <i>'+e.hp+'</i>':'')+'</td><td>'+(l.length?l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.lvOn!==''&&r.lvOn!=null?' ['+r.lvOn+'%]':'')+(r.onBy?' ('+spIni(r.onBy)+')':''))+' → '+(r.still?'running':spT12(r.off)+(r.lvOff!==''&&r.lvOff!=null?' ['+r.lvOff+'%]':'')+(r.offBy?' ('+spIni(r.offBy)+')':''))+(e.use&&r.use?' '+(r.use===uses[1]?'SL':'AT'):''); }).join('<br>'):'—')+'</td><td class="num">'+(l.length?spHM(tot)+split:'—')+'</td></tr>'; });
   var srows=[1,2,3].map(function(s){ var r=sh.filter(function(x){return x.s===s})[0];
     return '<tr><td>Shift '+s+'<br><i>'+R.shiftNames[s]+'</i></td><td>'+(r?esc(r.op):'')+'</td><td class="num">'+(r&&r.f0!==''?r.f0:'')+'</td><td class="num">'+(r&&r.f1!==''?r.f1:'')+'</td><td class="num">'+(r&&r.water!==''?r.water:'')+'</td><td class="num">'+(r&&r.e0!==''?r.e0:'')+'</td><td class="num">'+(r&&r.e1!==''?r.e1:'')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh:'')+'</td><td>'+(r?(r.status==='Signed'?esc(r.sign)+'<br><i>'+spT12(r.closed)+'</i>':r.status==='Open'?'on now':'not signed'):'')+'</td></tr>'; }).join('');
   var c=ck||{}, paper=ev.some(function(e){return e.src==='Entered from paper record'});
@@ -3629,7 +3713,7 @@ function stpPrintDay(R,d,ev,before,sh,ck,head){ var iv=spIntervals(ev,before,d,R
     '<div class="sph2">Motors &amp; valves — ON / OFF times (operator initials) and running hours</div><table class="spt"><tr><th style="width:30%">Equipment</th><th>ON → OFF</th><th style="width:16%">Hours (h:mm)</th></tr>'+rows+'</table>'+
     '<div class="spnote">AT = raw water to aeration tank · SL = raw water to main sewer line (excess)</div>'+
     '<div class="sph2">Shifts — water treated and energy</div><table class="spt"><tr><th>Shift</th><th>Operator</th><th>Flow start (m³)</th><th>Flow end (m³)</th><th>Water (m³)</th><th>Energy start</th><th>Energy end</th><th>kWh</th><th>Sign</th></tr>'+srows+'</table>'+
-    '<div class="sph2">Daily checks</div><table class="spt"><tr><th>MLSS (ml/L)</th><th>Bar screen chamber cleaned</th><th>Chemical added</th><th>Sludge removed</th><th>Remarks</th></tr><tr><td>'+esc(c.mlss||'')+'</td><td>'+(c.bar||'')+'</td><td>'+esc(c.chem||'')+'</td><td>'+(c.sludge||'')+'</td><td>'+esc(c.rem||'')+'</td></tr></table>'+
+    '<div class="sph2">Daily checks</div><table class="spt"><tr><th>MLSS (ml/L)</th><th>Bar screen chamber cleaned</th><th>Chemical added</th><th>Chemicals used (from STP stock)</th><th>Sludge removed</th><th>Remarks</th></tr><tr><td>'+esc(c.mlss||'')+'</td><td>'+(c.bar||'')+'</td><td>'+esc(c.chem||'')+'</td><td>'+spChemTxt(R.chem&&R.chem[d],'','<br>')+'</td><td>'+(c.sludge||'')+'</td><td>'+esc(c.rem||'')+'</td></tr></table>'+
     (paper?'<div class="spnote">Some entries on this page were entered from the paper log book.</div>':'')+
     '<div class="spsig"><span>Operator</span><span>Facility Manager</span></div></div>'; }
 window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('stpPrint'); if(el) el.remove(); document.body.classList.remove('stpmode'); }, 1500); });
@@ -3665,9 +3749,10 @@ function stpYearExcel(y){ stpYearGet(y,function(R){
   var sheet=function(name,head,rows){ return '<Worksheet ss:Name="'+x(name)+'"><Table><Row>'+head.map(function(h){return '<Cell ss:StyleID="h"><Data ss:Type="String">'+x(h)+'</Data></Cell>'}).join('')+'</Row>'+
     rows.map(function(r){ return '<Row>'+r.map(function(v){ return typeof v==='number'?'<Cell><Data ss:Type="Number">'+v+'</Data></Cell>':'<Cell><Data ss:Type="String">'+x(v)+'</Data></Cell>'; }).join('')+'</Row>'; }).join('')+'</Table></Worksheet>'; };
   var xml='<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/></Style></Styles>'+
-    sheet('STP Log',['Log day','Time','Shift','Equipment','Action','Used for','Reason','Operator','Entered by','Run minutes','Source','Note'],R.events.map(function(e){ return [e.day,e.t,e.s,e.eq,e.a,e.use,e.why,e.op,e.by,e.min===''?'':e.min,e.src,e.note]; }))+
+    sheet('STP Log',['Log day','Time','Shift','Equipment','Action','Used for','Reason','Operator','Entered by','Run minutes','Source','Note','Overhead tank %'],R.events.map(function(e){ return [e.day,e.t,e.s,e.eq,e.a,e.use,e.why,e.op,e.by,e.min===''?'':e.min,e.src,e.note,e.lvl===''||e.lvl==null?'':e.lvl]; }))+
     sheet('STP Shifts',['Log day','Shift','Operator','Started at','Flow start (m3)','Flow end (m3)','Water (m3)','Energy start (kWh)','Energy end (kWh)','Energy used (kWh)','Closed at','Signed by','Status','Note'],R.shifts.map(function(r){ return [r.day,r.s,r.op,r.start,r.f0,r.f1,r.water,r.e0,r.e1,r.kwh,r.closed,r.sign,r.status,r.note]; }))+
     sheet('STP Daily Checks',['Log day','MLSS (ml/L)','Bar screen chamber cleaned','Chemical added','Sludge removed','Remarks','Entered by'],R.checks.map(function(c){ return [c.day,c.mlss===''?'':(isNaN(+c.mlss)?c.mlss:+c.mlss),c.bar,c.chem,c.sludge,c.rem,c.by]; }))+
+    sheet('STP Chemicals used',['Day','Chemical','Quantity','Unit'],Object.keys(R.chem||{}).sort().reduce(function(a,d){ return a.concat(R.chem[d].map(function(c){ return [d,c.n,c.q,c.u]; })); },[]))+
     sheet('Periodic Works '+y,['Date done','Work','Done by','Vendor','What was done','Parts replaced','Cost','Bill no.','Entered by','Source'],R.workLog.map(function(w){ return [w.date,w.work,w.by,w.vendor,w.what,w.parts,w.cost,w.bill,w.entered,w.src]; }))+'</Workbook>';
   var a=document.createElement('a'); a.download='STP Log Book '+y+'.xls'; a.href=URL.createObjectURL(new Blob([xml],{type:'application/vnd.ms-excel'})); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
   toast('Excel copy of '+y+' downloaded ✓'); }); }
@@ -3676,14 +3761,56 @@ function stpYearDelAsk(y,n){
     '<div class="rsub" style="margin-top:8px">Not deleted: periodic works, meter history, anything else in the app, and the last 12 months. Motors that are running and the valve status stay as they are.</div>'+
     '<div class="field"><div class="label">Type '+y+' to confirm</div><input class="inp" id="spYd" inputmode="numeric" autocomplete="off"></div>'+
     '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 spdel" id="spYdB" onclick="if($(\'spYd\').value.trim()!==\''+y+'\') return toast(\'Type '+y+' to confirm\'); stpDo(\'stpYearDelete\',[\''+y+'\',$(\'spYd\').value],\'spYdB\',\'Delete\')">Delete '+y+' daily log</button></div>'); }
+
+/* which way the water is moving in each tank, from what is switched on (no level sensors) */
+function spDirs(){ var P=S.stp, on=spOn, st=P.state||{}, rw=st.RW||{}, rwA=on('RW')&&rw.use!==P.uses[1], fp=on('F1')||on('F2'), oh=on('OH1')||on('OH2');
+  var net=function(i,o){ return i&&!o?1:o&&!i?-1:0; };            // water in / water out → filling, emptying or steady (raw tank: the motor takes out faster than sewage comes in)
+  return {raw:(on('RW')||on('SP1')||on('SP2'))?-1:1, aer:net(rwA||on('SP1')||on('SP2'),on('DV')), dec:net(on('DV'),on('FV')&&fp), fin:net(fp&&on('FV'),oh||on('GP')), oht:oh?1:0}; }
+
+/* ---------------------------------------------------------------- overhead tank level (meter shows 00/20/40/60/80/100) */
+var SP_LV=[0,20,40,60,80,100];
+function spOhtAsk(k,act){ var e=spEq(k), on=act==='ON', o=spOhtNow(), av=(S.stp.oht&&S.stp.oht.avg||{})[k];
+  openSheet('<div class="spsheet"><h3>'+esc(e.n)+' '+(on?'ON':'OFF')+'</h3><div class="rsub">Overhead tank level on the meter now?</div>'+
+    '<div class="splv">'+SP_LV.map(function(v){ return '<button class="splvb'+(v<=20?' low':v>=100?' full':'')+'" onclick="closeSheet();spGo(\''+k+'\',\''+act+'\',{lvl:'+v+'})"><b>'+(v<10?'0'+v:v)+'</b><span>%</span></button>'; }).join('')+'</div>'+
+    (on&&av?'<div class="rsub">'+esc(e.n)+' usually takes about '+spDur(av.per20)+' for every 20%</div>':'')+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2" onclick="closeSheet();spGo(\''+k+'\',\''+act+'\',{})">Skip — can\'t see the meter</button></div></div>'); }
+function spOhtNow(){ var O=S.stp&&S.stp.oht, L=O&&O.last; if(!L) return null;      // last reading; while a pump runs, add the usual speed (shown as an estimate)
+  var run=['OH1','OH2'].filter(spOn)[0]; if(!run) return {pct:L.lvl,est:false,at:L.t};
+  var st=S.stp.state[run]||{}, av=(O.avg||{})[run], from=st.at&&st.at>=L.t?st.at:L.t;
+  if(!av||!av.per20) return {pct:L.lvl,est:false,at:L.t,run:run};
+  var add=Math.floor((spMin(stpNow())-spMin(from))/av.per20)*20; return {pct:Math.min(100,L.lvl+add),est:add>0,at:L.t,run:run}; }
+function stpOhtCard(){ var O=S.stp.oht||{}, L=O.last, now=spOhtNow(), F=(O.fills||[]).slice(0,5), A=O.avg||{};
+  var run=['OH1','OH2'].filter(spOn)[0], h='<div class="card spoht"><div class="tname">Overhead tank</div>';
+  if(!L) h+='<div class="rsub">No level yet. When an overhead tank pump is switched ON or OFF, tap the level shown on the meter (00 · 20 · 40 · 60 · 80 · 100).</div>';
+  else { h+='<div class="spohtl"><div class="spohtg"><i style="height:'+now.pct+'%"></i></div><div><div class="spohtp">'+(now.est?'~':'')+now.pct+'%</div><div class="rsub">'+(now.est?'estimate · last reading '+L.lvl+'% at '+spT12(L.t):'meter reading at '+spT12(L.t)+(L.t.slice(0,10)!==stpNow().slice(0,10)?' · '+fmtD(L.t.slice(0,10),false):''))+'</div>';
+    if(run){ var av=A[run], left=av?Math.ceil((100-now.pct)/20)*av.per20:0; h+='<div class="sprun">● '+esc(spEq(run).n)+' filling'+(av&&now.pct<100?' · usually full in about '+spDur(left):'')+'</div>'; }
+    h+='</div></div>'; }
+  var ks=Object.keys(A); if(ks.length) h+='<div class="spohta">'+ks.map(function(k){ return '<span><b>'+esc(spEq(k).n.replace('Overhead tank pump','OH pump'))+'</b> about '+spDur(A[k].per20)+' per 20% <i>('+A[k].n+' fill'+(A[k].n>1?'s':'')+')</i></span>'; }).join('')+'</div>';
+  if(F.length) h+='<div class="label" style="margin-top:10px">Last fills</div>'+F.map(function(f){ return '<div class="spfill"><span>'+fmtD(f.day,false)+' · '+spT12(f.on)+'</span><b>'+f.from+'% → '+f.to+'%</b><span>'+spDur(f.min)+' · '+f.k.replace('OH','OH ')+'</span></div>'; }).join('');
+  return h+'</div>'; }
+
+/* sludge pumps 1 & 2: one switch, each pump shown on its own line */
+function stpSpRow(){ var a=spOn('SP1'), b=spOn('SP2'), any=a||b, busy=S.spPend&&(S.spPend.SP1||S.spPend.SP2)?' busy':'';
+  var ic=SP_IC.sub?'<div class="spic sub'+(any?' run':'')+'">'+SP_IC.sub+'</div>':'';
+  return '<div class="speq spsp" id="spr_SP"><button class="sppw '+(any?'on':'off')+busy+'" onclick="stpTap(\'SP1\')" aria-label="Sludge pumps 1 and 2">'+SP_POW+'</button><div class="rmain">'+spSpMain()+'</div>'+ic+'</div>'; }
+function spSpMain(){ var line=function(k,n){ var st=(S.stp.state||{})[k]||{}, on=!!st.on, m=on&&st.at?spMin(stpNow())-spMin(st.at):0;
+    return '<div class="spspl"><span class="spnum">'+n+'</span><span class="sphp">5 HP</span>'+(on?'<span class="sprun">● RUNNING · '+spDur(m)+'</span>':'<span class="spoff">● STOPPED</span>')+'</div>'; };
+  return '<div class="rname">Sludge pumps <span class="rsub" style="font-weight:600">· one switch for both</span></div><div class="rsub">Raw tank → aeration tank (sludge + water)</div>'+line('SP1','1')+line('SP2','2'); }
+function spSpRefresh(){ var row=$('spr_SP'); if(!row) return; var any=spOn('SP1')||spOn('SP2'), b=row.querySelector('button'), busy=S.spPend&&(S.spPend.SP1||S.spPend.SP2)?' busy':'', cls='sppw '+(any?'on':'off')+busy;
+  if(b.className!==cls){ var was=b.className; b.className=cls; if(was.replace(' busy','')!==cls.replace(' busy','')){ b.classList.add('pushed'); setTimeout(function(){ b.classList.remove('pushed'); },160); } }
+  row.querySelector('.rmain').innerHTML=spSpMain(); var ic=row.querySelector('.spic'); if(ic) ic.classList.toggle('run',any); }
+function spChemTxt(l,none,sep){ return l&&l.length?l.map(function(c){ return '<span class="spcq">'+esc(c.n)+' <strong>'+c.q+(c.u?' '+esc(c.u):'')+'</strong></span>'; }).join(sep||'<br>'):(none==null?'—':none); }
 /* ---------------------------------------------------------------- STP 3D view (manager only) — drawn on a canvas, live from the log */
 var SP3={};
-function stp3dStop(){ if(SP3.raf) cancelAnimationFrame(SP3.raf); SP3.raf=0; }
+function stp3dStop(){ if(SP3.raf) cancelAnimationFrame(SP3.raf); SP3.raf=0; clearInterval(SP3.poll); }
+SP3.rate=.016;                                          // level change per second (same pace as the live map)
+function stp3dLevels(dt){ S.spLvl=S.spLvl||{}; var D=spDirs(), def={raw:.62,aer:.74,dec:.55,fin:.7,oht:.45};
+  Object.keys(def).forEach(function(k){ if(S.spLvl[k]==null) S.spLvl[k]=def[k]; if(k==='oht'){ var o=spOhtNow(); if(o){ S.spLvl.oht=Math.max(.06,Math.min(.98,o.pct/100)); return; } } if(D[k]&&dt) S.spLvl[k]=Math.max(.25,Math.min(.92,S.spLvl[k]+D[k]*SP3.rate*dt)); }); SP3.dir=D; }
 function renderStp3d(){
   if(!(isMgr()&&S.isAdmin)) { S.sv='live'; return renderStp(); }
   var h='<div class="sphero"><div><div class="spt">STP 3D view</div><div class="sps">Live from the STP log · drag to turn · pinch or scroll to zoom · tap a tank or motor</div></div>'+
     '<div class="sp3b"><button class="btn2" onclick="SP3.auto=!SP3.auto;this.classList.toggle(\'pri\',SP3.auto)">⟲ Show mode</button><button class="btn2" onclick="SP3.a=0;SP3.e=.72;SP3.z=1;SP3.sel=null">⌂ Reset</button><button class="btn2" onclick="stp3dFull()">⛶ Full screen</button><button class="btn2" onclick="stp3dSave()">⤓ Save picture</button></div></div>'+spTabs()+
-    '<div class="card sp3w" id="sp3w"><canvas id="sp3c"></canvas><div class="sp3card" id="sp3card" style="display:none"></div><div class="sp3hint">Names are hidden for a clear view — tap any tank or motor · <b style="color:#9A6A3A">brown = sewage</b></div></div>';
+    '<div class="card sp3w" id="sp3w"><canvas id="sp3c"></canvas><div class="sp3card" id="sp3card" style="display:none"></div><div class="sp3hint">Names are hidden for a clear view — tap any tank or motor · <b style="color:#9A6A3A">brown = sewage</b> · <b style="color:#5C4033">dark brown = sludge to aeration</b> · <b style="color:#2FA36B">⬆ filling</b> · <b style="color:#E08A3C">⬇ emptying</b></div></div>';
   $('view').innerHTML=h; stp3dInit();
 }
 function stp3dFull(){ var w=$('sp3w'); if(!w) return; if(document.fullscreenElement) document.exitFullscreen(); else if(w.requestFullscreen) w.requestFullscreen(); }
@@ -3705,7 +3832,11 @@ function stp3dInit(){
   c.onpointerup=c.onpointercancel=function(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2) pinch0=0;
     if(down&&moved<6&&e.type==='pointerup'){ var b=c.getBoundingClientRect(); stp3dPick(e.clientX-b.left,e.clientY-b.top); } if(!Object.keys(pts).length) down=null; };
   c.onwheel=function(e){ e.preventDefault(); SP3.z=Math.max(.6,Math.min(3,SP3.z*(e.deltaY<0?1.1:.9))); };
-  stp3dStop(); var loop=function(now){ if(S.tab!=='stp'||S.sv!=='3d'||!document.body.contains(c)){ SP3.raf=0; return; } if(SP3.auto) SP3.a+=.003; stp3dDraw((now-SP3.t0)/1000); SP3.raf=requestAnimationFrame(loop); };
+  stp3dStop(); SP3.last=0; var loop=function(now){ if(S.tab!=='stp'||S.sv!=='3d'||!document.body.contains(c)){ SP3.raf=0; clearInterval(SP3.poll); return; }
+    var dt=SP3.last?Math.min(.2,(now-SP3.last)/1000):0; SP3.last=now; stp3dLevels(dt);
+    if(SP3.auto) SP3.a+=.003; stp3dDraw((now-SP3.t0)/1000); SP3.raf=requestAnimationFrame(loop); };
+  clearInterval(SP3.poll); SP3.poll=setInterval(function(){ if(document.hidden||S.tab!=='stp'||S.sv!=='3d') return;   // pick up taps made on other phones
+    call('stpGet',stpArgs().concat(['']),function(r){ if(S.tab==='stp'&&S.sv==='3d'){ S.stp=r; S.stpT0=Date.now(); } },function(){}); },30000);
   SP3.raf=requestAnimationFrame(loop);
 }
 function stp3dResize(){ if(SP3.size&&$('sp3c')) SP3.size(); }
@@ -3719,7 +3850,7 @@ function stp3dInfo(p){ var P=S.stp, st=P.state||{}, now=stpNow(), w=function(k){
       '<div class="kv"><b>'+(on?'Switched on':'Last change')+'</b><span>'+(s.at?spT12(s.at)+(s.at.slice(0,10)!==now.slice(0,10)?' · '+fmtD(s.at.slice(0,10),false):''):'—')+(s.op?' · '+esc(s.op):'')+'</span>'+(s.use?'<b>Water to</b><span>'+esc(s.use)+'</span>':'')+
       (/^B/.test(p.k)?'<b>Last service</b><span>'+wl('BL')+'</span><b>Next service</b><span>'+wn('BL')+'</span>':'')+'</div>'; }
   var T={raw:['Raw tank · 1.75 L ltr (underground)','Sewage coming in 24×7',[['Last cleaning',wl('RT')],['Next cleaning',wn('RT')],['Diffusers last done',wl('RD')],['Sludge pumps',(spOn('SP1')||spOn('SP2'))?'running':'stopped']]],
-    aer:['Aeration tank · 85K ltr',(spOn('B1')||spOn('B2')||spOn('B3'))?'Air ON · '+['B1','B2','B3'].filter(spOn).map(function(k){return spEq(k).n}).join(', '):'Air OFF — no blower running',[['MLSS today',P.check&&P.check.mlss?P.check.mlss+' ml/L':'—'],['Last cleaning & sludge removal',wl('AT')],['Diffusers last done',wl('AD')]]],
+    aer:['Aeration tank · 85K ltr',(spOn('B1')||spOn('B2')||spOn('B3'))?'Air ON · '+['B1','B2','B3'].filter(spOn).map(function(k){return spEq(k).n}).join(', '):'Air OFF — no blower running',[['Sludge pumps (sludge + water in)',(spOn('SP1')||spOn('SP2'))?['SP1','SP2'].filter(spOn).length+' of 2 running':'off'],['MLSS today',P.check&&P.check.mlss?P.check.mlss+' ml/L':'—'],['Last cleaning & sludge removal',wl('AT')],['Diffusers last done',wl('AD')]]],
     dec:['Decant tanks · 2 × 10K ltr',spOn('DV')?'Decanting valve OPEN':'Decanting valve closed',[['Last cleaning',wl('DT')],['Next cleaning',wn('DT')]]],
     fil:['Filter room · PSF & ACF',spOn('F1')||spOn('F2')?'Filtration running':'Filtration stopped',[['Last chemical wash',wl('CW')],['Next chemical wash',wn('CW')]]],
     fin:['Treated water tanks · 2 × 10K ltr','Final water',[['Last cleaning',wl('FT')],['Next cleaning',wn('FT')]]],
@@ -3737,7 +3868,7 @@ function stp3dDraw(t){
   var face=function(p,col,o){ o=o||{}; if(p.length===4&&!o.ns){ var d1=Math.hypot.apply(null,sub(p[1],p[0])),d2=Math.hypot.apply(null,sub(p[3],p[0])),n=Math.max(1,Math.ceil(d1/6)),m=Math.max(1,Math.ceil(d2/6));
       if(n>1||m>1){ var N=crs(sub(p[1],p[0]),sub(p[2],p[0])); for(var i=0;i<n;i++)for(var j=0;j<m;j++){ var P=function(u,v){return lerp(lerp(p[0],p[1],u),lerp(p[3],p[2],u),v)};
         faces.push({p:[P(i/n,j/m),P((i+1)/n,j/m),P((i+1)/n,(j+1)/m),P(i/n,(j+1)/m)],c:hex(col),a:o.a==null?1:o.a,g:o.g,bg:o.bg,r:o.r,n:N}); } return; } }
-    faces.push({p:p,c:hex(col),a:o.a==null?1:o.a,g:o.g,bg:o.bg,r:o.r}); };
+    faces.push({p:p,c:hex(col),a:o.a==null?1:o.a,g:o.g,bg:o.bg,r:o.r,zb:o.zb}); };
   var box=function(x0,y0,z0,x1,y1,z1,col,o){ o=o||{}; face([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],col,o); face([[x1,y0,z1],[x0,y0,z1],[x0,y1,z1],[x1,y1,z1]],col,o);
     face([[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1]],col,o); face([[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],col,o); if(!o.open) face([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],o.top||col,o); };
   var cyl=function(cx,cz,r,y0,y1,col,o){ o=o||{}; var n=o.n||18; for(var i=0;i<n;i++){ var a=i/n*6.2832,b=(i+1)/n*6.2832; face([[cx+r*Math.cos(a),y0,cz+r*Math.sin(a)],[cx+r*Math.cos(b),y0,cz+r*Math.sin(b)],[cx+r*Math.cos(b),y1,cz+r*Math.sin(b)],[cx+r*Math.cos(a),y1,cz+r*Math.sin(a)]],col,{ns:1,g:o.g,a:o.a}); }
@@ -3748,6 +3879,12 @@ function stp3dDraw(t){
     if(o.cap) box(x-r*1.1,.5+h,z-r*1.1,x+r*1.1,.5+h+.9,z+r*1.1,o.cap); picks.push({k:k,p:[x,.5+h+1.6,z],dot:on?'run':'stop'}); };
   var pipe=function(pts,col,on,top){ lines.push({pts:pts,col:col,on:on,top:top}); };
   var infra=function(cx,cz){ cyl(cx,cz,3.6,0,7.6,'#2E3336',{top:'#3A4044',n:20}); box(cx-1.2,7.6,cz-1.2,cx+1.2,8.6,cz+1.2,'#2E3336'); };
+  var LV=S.spLvl||{}, DR=SP3.dir||{}, arrows=[];
+  var gauge=function(k,x,y0,y1,z,col){ var lv=LV[k]==null?.5:LV[k], yw=y0+(y1-y0)*lv;           // see-through level strip on the tank front
+    face([[x-.85,y0-.15,z],[x+.85,y0-.15,z],[x+.85,y1+.15,z],[x-.85,y1+.15,z]],'#1C2326',{ns:1,zb:2});
+    face([[x-.65,y0,z+.02],[x+.65,y0,z+.02],[x+.65,y1,z+.02],[x-.65,y1,z+.02]],'#E9F2F3',{ns:1,zb:2.2});
+    face([[x-.65,y0,z+.04],[x+.65,y0,z+.04],[x+.65,yw,z+.04],[x-.65,yw,z+.04]],col,{ns:1,zb:5});
+    if(DR[k]) arrows.push({p:[x,y1+.9,z],d:DR[k]}); };
   var P=S.stp, st=P.state||{}, rw=st.RW||{}, rwA=spOn('RW')&&rw.use!==P.uses[1], rwS=spOn('RW')&&rw.use===P.uses[1], bl=spOn('B1')||spOn('B2')||spOn('B3'), fp=spOn('F1')||spOn('F2'), oh=spOn('OH1')||spOn('OH2');
   // ground + boundary
   face([[-4,-.02,-30],[128,-.02,-30],[128,-.02,50],[-4,-.02,50]],dark?'#2D3A36':'#9DB98A',{bg:3,ns:1});
@@ -3758,15 +3895,17 @@ function stp3dDraw(t){
   box(5.1,0,21.5,22,1,31.1,'#9A9EA2',{top:'#6C7276',bg:1.1});
   // aeration tank, open top
   var ah=8; box(24.1,0,21.3,45.3,ah,21.8,'#4F9FD8'); box(24.1,0,31,45.3,ah,31.5,'#4F9FD8'); box(24.1,0,21.3,24.6,ah,31.5,'#5AAEE6'); box(44.8,0,21.3,45.3,ah,31.5,'#5AAEE6');
-  var wl=ah-1.3; for(var i=0;i<8;i++){ (function(a,b){ var y=function(k){return wl+Math.sin(k*.7+t*2.4)*.12}; face([[a,y(a),21.8],[b,y(b),21.8],[b,y(b),31],[a,y(a),31]],'#6CBB7B',{a:.97,ns:1}); })(24.6+20.2*i/8,24.6+20.2*(i+1)/8); }
+  var wl=1.2+(LV.aer==null?.74:LV.aer)*(ah-2); for(var i=0;i<8;i++){ (function(a,b){ var y=function(k){return wl+Math.sin(k*.7+t*2.4)*.12}; face([[a,y(a),21.8],[b,y(b),21.8],[b,y(b),31],[a,y(a),31]],'#6CBB7B',{a:.97,ns:1}); })(24.6+20.2*i/8,24.6+20.2*(i+1)/8); }
   if(bl) for(i=0;i<50;i++){ var pp=(t*.7+i*.29)%1; parts.push([25.5+(i*.137%1)*18.5,wl+pp*.9,22.5+(i*.618%1)*8,1-pp]); }
   for(var k=0;k<6;k++) box(40,k*1.4,31.5,42,k*1.4+.15,31.7,'#7DBDE8'); picks.push({t:'aer',p:[34.7,ah+1,26.4]});
   infra(16.9,16.1); infra(24.9,15.3); picks.push({t:'dec',p:[20.9,9,15.7]}); infra(23.5,35.9); infra(32.8,35.9); picks.push({t:'fin',p:[28.2,9,35.9]});
+  gauge('dec',16.9,.8,6.8,19.75,'#5FC0BE'); gauge('dec',24.9,.8,6.8,18.95,'#5FC0BE'); gauge('fin',23.5,.8,6.8,39.55,'#5BA3E0'); gauge('fin',32.8,.8,6.8,39.55,'#5BA3E0');
+  box(51,1.2,18.2,53,4.8,18.6,'#AEB7BB'); gauge('raw',52,1.3,4.4,18.62,'#B98D5E');
   room(5.1,6.9,12.1,19.4,8,[[[12.1,.3,15],[12.1,.3,12],[12.1,6.5,12],[12.1,6.5,15]]]); [12.6,16.2].forEach(function(z){ cyl(8.4,z,1.5,.3,6.3,'#C8A548',{top:'#D9BD6A',n:14}); });
   motor(7.2,8.6,'F1',{r:.6,h:1}); motor(9.6,8.6,'F2',{r:.6,h:1}); motor(10.6,18.2,'DP',{r:.4,h:.8}); picks.push({t:'fil',p:[8.6,8.5,15]});
   room(50.7,22.2,59.4,29.1,8,[[[53,.3,29.1],[56,.3,29.1],[56,6.8,29.1],[53,6.8,29.1]]]); picks.push({t:'blr',p:[55,9,23]});
   motor(52.4,25.5,'B1',{r:.7,h:3.2,col:'#7E98A4',cap:'#D2542E'}); motor(55,25.5,'B2',{r:.7,h:3.2,col:'#7E98A4',cap:'#D2542E'}); motor(57.6,25.5,'B3',{r:.7,h:3.2,col:'#7E98A4',cap:'#D2542E'});
-  motor(47.8,26.5,'RW',{r:.7,h:1.2}); motor(33,8.2,'SP1',{r:.45,h:.4}); motor(36,8.2,'SP2',{r:.45,h:.4});
+  motor(47.8,26.5,'RW',{r:.7,h:1.2}); motor(36.2,18,'SP1',{r:.45,h:.4}); motor(39.8,18,'SP2',{r:.45,h:.4});
   room(59.4,25.4,87.8,38.8,9,[[[64,.3,25.4],[68,.3,25.4],[68,7.5,25.4],[64,7.5,25.4]],[[70,.3,25.4],[74,.3,25.4],[74,7.5,25.4],[70,7.5,25.4]]]); picks.push({t:'owc',p:[76,10,30]});
   motor(61.3,33.5,'OH1',{r:1,h:1.7}); motor(65,33.5,'OH2',{r:1,h:1.7}); motor(68.6,33.5,'GP',{r:.75,h:1.2});
   box(80,.3,27.5,86.4,5.5,37.2,'#B7BEC2'); box(76.3,.3,34.8,79.5,3.6,37,'#E5DD48'); [29.5,32.5,35.5].forEach(function(z){ cyl(73.5,z,1,.3,3,'#2C66B8',{n:10}); });
@@ -3774,10 +3913,12 @@ function stp3dDraw(t){
   // building + overhead tank (height not to scale)
   var bx0=100,bx1=122,bz0=-26,bz1=-8,bh=28; box(bx0,0,bz0,bx1,bh,bz1,'#EFE6D4',{top:'#D9CFBD'});
   for(var y=3;y<bh-1;y+=2.4) box(bx0-.6,y,bz0-.6,bx1+.6,y+.5,bz1+.6,'#C99E86'); [bx0,bx0+7,bx0+14,bx1-1.2].forEach(function(x){ box(x,0,bz1,x+1.2,bh+1,bz1+.9,'#B47E68'); });
-  box(105,bh,-22,114,bh+3.5,-14,'#D7D2C6',{top:'#C2BDB2'}); picks.push({t:'oht',p:[109.5,bh+4.5,-18]});
+  box(105,bh,-22,114,bh+3.5,-14,'#D7D2C6',{top:'#C2BDB2'}); picks.push({t:'oht',p:[109.5,bh+4.5,-18]}); gauge('oht',109.5,bh+.3,bh+3.2,-13.98,'#5BA3E0');
   // pipes
   pipe([[113,28.5,-6.3],[113,1.2,-6.3],[113,1.2,19.6],[54.3,1.2,19.6],[52,1.2,17.5]],'#9A6A3A',true,1);
   pipe([[47.8,1.4,27.6],[47.8,1.4,46.8],[47.8,1.4,49]],'#9A6A3A',rwS,1);
+  pipe([[36.7,1.6,18],[39.3,1.6,18]],'#5C4033',spOn('SP1')||spOn('SP2'));
+  pipe([[38,1.6,18],[38,1.6,20.7],[38,9.1,20.7],[38,9.1,22.8],[38,7.6,22.8]],'#5C4033',spOn('SP1')||spOn('SP2'));   // sludge + water: up the aeration tank wall and bent over the top
   pipe([[47,1.4,19.7],[47.8,1.4,24.5]],'#C08A55',spOn('RW')); pipe([[47.8,2,26.5],[46,2,26.5],[46,7,26.5],[45.3,7,26.5]],'#C08A55',rwA);
   pipe([[50.7,2,24.5],[46.5,2,24.5],[46.5,8.6,24.5],[40,8.6,24.5]],'#E8EEF0',bl);
   pipe([[28,ah+.6,21.3],[28,ah+.6,19.5],[26,7,17.8]],'#5FBF79',spOn('DV'));
@@ -3792,7 +3933,7 @@ function stp3dDraw(t){
   var g=X.createLinearGradient(0,0,0,H); g.addColorStop(0,dark?'#0E2A31':'#D6E9EB'); g.addColorStop(1,dark?'#0B1D22':'#EEF2EC'); X.fillStyle=g; X.fillRect(0,0,W,H);
   var items=[];
   faces.forEach(function(F){ var Pp=F.p.map(proj), n=nrm(F.n||crs(sub(F.p[1],F.p[0]),sub(F.p[2],F.p[0]))), sh=.74+.3*Math.max(0,n[0]*Lt[0]+n[1]*Lt[1]+n[2]*Lt[2]); if(dark) sh*=.72;
-    var z=0; Pp.forEach(function(q){z+=q[2]}); items.push({k:0,P:Pp,z:F.bg?1e6*F.bg:z/Pp.length-(F.r?2:0),F:F,sh:sh}); });
+    var z=0; Pp.forEach(function(q){z+=q[2]}); items.push({k:0,P:Pp,z:F.bg?1e6*F.bg:z/Pp.length-(F.r?2:0)-(F.zb||0),F:F,sh:sh}); });
   lines.forEach(function(l){ for(var i=0;i<l.pts.length-1;i++){ var a=proj(l.pts[i]),b=proj(l.pts[i+1]); items.push({k:1,a:a,b:b,z:l.top?-1e9:Math.min(a[2],b[2])-.5,l:l}); } });
   parts.forEach(function(p){ var q=proj(p); items.push({k:2,q:q,z:q[2]-.3,o:p[3]}); });
   items.sort(function(a,b){return b.z-a.z});
@@ -3806,10 +3947,52 @@ function stp3dDraw(t){
   picks.forEach(function(p){ var q=proj(p.p); p.sx=q[0]; p.sy=q[1];
     if(p.dot){ X.fillStyle='#fff'; X.beginPath(); X.arc(q[0],q[1],6,0,7); X.fill(); X.fillStyle=p.dot==='run'?'#2FA36B':'#C0392B'; X.beginPath(); X.arc(q[0],q[1],4.2,0,7); X.fill(); } });
   SP3.picks=picks;
+  arrows.forEach(function(a){ var q=proj(a.p), up=a.d>0, pulse=.75+.25*Math.sin(t*4.5); X.globalAlpha=pulse; X.fillStyle=up?'#2FA36B':'#E08A3C'; X.beginPath(); X.arc(q[0],q[1],8,0,7); X.fill();
+    X.fillStyle='#fff'; X.beginPath(); if(up){ X.moveTo(q[0],q[1]-5); X.lineTo(q[0]+4.5,q[1]+.5); X.lineTo(q[0]+1.6,q[1]+.5); X.lineTo(q[0]+1.6,q[1]+4.5); X.lineTo(q[0]-1.6,q[1]+4.5); X.lineTo(q[0]-1.6,q[1]+.5); X.lineTo(q[0]-4.5,q[1]+.5); }
+    else { X.moveTo(q[0],q[1]+5); X.lineTo(q[0]+4.5,q[1]-.5); X.lineTo(q[0]+1.6,q[1]-.5); X.lineTo(q[0]+1.6,q[1]-4.5); X.lineTo(q[0]-1.6,q[1]-4.5); X.lineTo(q[0]-1.6,q[1]-.5); X.lineTo(q[0]-4.5,q[1]-.5); } X.closePath(); X.fill(); X.globalAlpha=1; });
   if(SP3.sel){ var q=proj(SP3.sel.p); X.strokeStyle='#E2BE6A'; X.lineWidth=3; X.beginPath(); X.arc(q[0],q[1],11+2*Math.sin(t*5),0,7); X.stroke(); }
   var nb=P.eq.filter(function(e){return !e.valve&&spOn(e.k)}).length;
   X.font='700 13px Poppins,Arial'; var txt='● '+nb+' running · live from STP log', tw=X.measureText(txt).width+26; X.fillStyle='rgba(255,255,255,.9)'; X.beginPath(); if(X.roundRect) X.roundRect(W-tw-12,12,tw,30,15); else X.rect(W-tw-12,12,tw,30); X.fill(); X.fillStyle='#2E7D52'; X.fillText(txt,W-tw+1,32);
 }
+/* ---------------------------------------------------------------- v6.2 speed + app health */
+var HL_NAMES={getAppData:'Load / refresh',submitEntry:'Stock entry',stpToggle:'STP motor/valve tap',stpGet:'STP page',stpStartShift:'STP start shift',stpCloseShift:'STP close shift',
+  stpUndo:'STP undo',stpSaveCheck:'STP daily check',addWork:'New work',setWorkStatus:'Work status',assignWork:'Assign work',attSave:'Attendance save',attGet:'Attendance page',
+  addTanker:'Water tanker',addMeterReading:'Meter reading',addRequest:'Purchase request',getSpend:'Spend summary',prjGet:'Projects page',payGet:'Payments page'};
+function hlName(f){ return HL_NAMES[f]||f.replace(/([A-Z])/g,' $1').replace(/^./,function(x){return x.toUpperCase();}); }
+var HL_DEV=[]; try{ HL_DEV=JSON.parse(localStorage.getItem('spt_hl')||'[]')||[]; }catch(e){ HL_DEV=[]; }
+function hlDev(fn,ms,ok){ if(fn==='appHealth') return; HL_DEV.push([fn,ms,ok?1:0,Date.now()]); if(HL_DEV.length>80) HL_DEV=HL_DEV.slice(-80);
+  try{ localStorage.setItem('spt_hl',JSON.stringify(HL_DEV)); }catch(e){} }
+(function(){ var c0=call; call=function(fn,args,ok,fail){ var t=Date.now();
+  return c0(fn,args,function(d){ hlDev(fn,Date.now()-t,1); if(ok) ok(d); },function(e){ hlDev(fn,Date.now()-t,0); (fail||onErr)(e); }); }; })();
+function hlGroup(list){ var g={}; list.forEach(function(x){ var o=g[x[0]]||(g[x[0]]={fn:x[0],n:0,sum:0,max:0,bad:0}); o.n++; o.sum+=x[1]; if(x[1]>o.max) o.max=x[1]; if(!x[2]) o.bad++; });
+  return Object.keys(g).map(function(k){ var o=g[k]; o.avg=o.sum/o.n; return o; }).sort(function(a,b){ return b.n-a.n; }); }
+function hlSec(ms){ return ms<1000?(Math.round(ms/100)/10||0.1)+' s':(Math.round(ms/100)/10)+' s'; }
+function hlRows(list){ if(!list.length) return '<div class="card empty">Nothing recorded yet — use the app for a while and come back.</div>';
+  return '<div class="list">'+hlGroup(list).map(function(o){ var pc=Math.min(100,o.avg/150), cl=o.avg>12000?'b':o.avg>6000?'w':'';
+    return '<div class="row"><div class="rmain"><div class="rname">'+esc(hlName(o.fn))+'</div><div class="rsub">'+o.n+' time'+(o.n===1?'':'s')+' · slowest '+hlSec(o.max)+(o.bad?' · '+o.bad+' failed':'')+'</div><div class="hlbar"><i class="'+cl+'" style="width:'+Math.max(3,pc)+'%"></i></div></div><span class="pill '+(cl==='b'?'bad':cl==='w'?'warn':'ok')+'">'+hlSec(o.avg)+'</span></div>'; }).join('')+'</div>'; }
+function renderHealth(){
+  var h=S.hl; if(!h){ $('view').innerHTML=backAdmin('home','Admin')+'<div class="card center"><div class="spin"></div>Checking the app…</div>';
+    call('appHealth',[S.pin,S.apin],function(d){ S.hl=d; if(S.tab==='admin'&&S.av==='health') renderHealth(); },function(e){ S.hl={calls:[],tabs:[],cells:0,limit:10000000,err:(e&&e.message)||'Could not check'}; if(S.tab==='admin'&&S.av==='health') renderHealth(); }); return; }
+  var all=h.calls||[], avg=all.length?all.reduce(function(s,x){return s+x[1];},0)/all.length:0, slow=all.reduce(function(m,x){return Math.max(m,x[1]);},0);
+  var used=h.cells/h.limit*100, ok=used<60&&avg<8000;
+  $('view').innerHTML=backAdmin('home','Admin')+
+    '<div class="stats"><div class="stat '+(avg>12000?'bad':avg>6000?'warn':'ok')+'"><b>'+(all.length?hlSec(avg):'–')+'</b><span>Average time (phone app)</span></div>'+
+      '<div class="stat '+(slow>20000?'warn':'')+'"><b>'+(all.length?hlSec(slow):'–')+'</b><span>Slowest of last '+all.length+'</span></div>'+
+      '<div class="stat '+(used>80?'bad':used>60?'warn':'ok')+'"><b>'+(Math.round(used*10)/10)+'%</b><span>Sheet space used (of 10 million cells)</span></div></div>'+
+    '<div class="hlnote" style="margin-top:12px">'+(h.err?esc(h.err):ok?'✓ The app is healthy. Google allows up to 10 million cells per sheet file — you have plenty of room.':'Some actions are slow or the sheet is getting big — share this page with the person who maintains the app.')+'</div>'+
+    '<div class="h2">Time per action — all phones (last '+all.length+')</div>'+hlRows(all)+
+    '<div class="h2">Time per action — this device</div>'+hlRows(HL_DEV)+
+    '<div class="h2">Biggest tabs</div>'+(h.tabs&&h.tabs.length?'<div class="list">'+h.tabs.slice(0,12).map(function(t){ var p=t.cells/h.limit*100;
+      return '<div class="row"><div class="rmain"><div class="rname">'+esc(t.n)+'</div><div class="rsub">'+t.rows.toLocaleString('en-IN')+' rows filled · '+t.cells.toLocaleString('en-IN')+' cells</div><div class="hlbar"><i class="'+(p>20?'w':'')+'" style="width:'+Math.max(2,Math.min(100,p*4))+'%"></i></div></div></div>'; }).join('')+'</div>':'<div class="card empty">–</div>')+
+    '<div class="lock"><button class="more" onclick="S.hl=null;renderHealth()">Check again</button></div>';
+}
+function perfInit(){ if(perfInit.d) return; perfInit.d=1;
+  document.addEventListener('visibilitychange',function(){ document.documentElement.classList.toggle('hid',document.hidden); });
+  if(!('IntersectionObserver' in window)||!('MutationObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('offs',!e.isIntersecting); }); });
+  var scan=function(){ var l=document.querySelectorAll('#top,.spmap'); for(var i=0;i<l.length;i++) if(!l[i].__io){ l[i].__io=1; io.observe(l[i]); } };
+  scan(); new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',perfInit); else perfInit();
 
 /* ------------------------------------------------------------ start */
 function start(){
