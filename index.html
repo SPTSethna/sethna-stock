@@ -636,6 +636,19 @@ body>.app,body>.nav{position:relative;z-index:1}
 }
 .spfrom{font-size:11px;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0}
 .spcq{white-space:nowrap}.spcq strong{font-weight:600}
+/* v6.3 overhead tank readings + charts */
+.splvs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.splvs .chip{min-width:52px;justify-content:center}
+.spnote{width:100%;margin-top:12px;border:1.5px dashed rgba(47,127,184,.55);background:rgba(47,127,184,.07);color:#1F5F8E;font-weight:700}
+.sprdl{margin-top:6px}.sprdl div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 2px;border-top:1px solid rgba(15,61,70,.07)}.sprdl div span{width:72px}.sprdl b{flex:0 0 46px;text-align:center}.sprdl i{flex:1;text-align:right;color:var(--muted);font-style:normal}
+.spempty{margin-top:8px;font-size:13px;color:#8A5A12;background:rgba(201,162,76,.13);border-radius:10px;padding:8px 10px}
+.spcm{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.spck{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.spck button{font:inherit;font-size:12px;padding:5px 9px;border-radius:9px;border:0;background:rgba(15,61,70,.07);color:inherit;cursor:pointer}.spck button.on{background:#C9A24C;color:#fff;font-weight:700}
+.spcseg{display:flex;background:rgba(15,61,70,.07);border-radius:12px;padding:3px;margin-top:10px}.spcseg button{flex:1;font:inherit;font-size:12px;white-space:nowrap;padding:7px 4px;border:0;border-radius:9px;background:transparent;color:inherit;cursor:pointer}.spcseg button.on{background:#fff;color:#0F3D46;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.spchero{display:flex;gap:18px;flex-wrap:wrap;margin:14px 2px 4px}.spchero b{display:block;font-size:20px}.spchero span{font-size:11px;color:var(--muted)}
+.spcbox{position:relative;margin-top:22px}.spcsvg{width:100%;height:auto;display:block}.spcg{stroke:currentColor;stroke-opacity:.08}.spca{font-size:9px;fill:currentColor;fill-opacity:.55}.spcx{stroke:currentColor;stroke-opacity:.3;stroke-dasharray:2 2}
+.spctip{position:absolute;top:-24px;background:#0F3D46;color:#fff;font-size:11.5px;padding:5px 9px;border-radius:9px;white-space:nowrap;z-index:2}
+.sptk{font-size:10.5px;line-height:1.5}
+@media (min-width:900px){.spchart{max-width:820px}}
 /* v6.2: smoother desktop — same picture, cheaper to draw.
    The page background used to be "fixed" (whole screen repainted on every scroll step); now it sits on its own still layer. */
 html{background:#EEF2EE}
@@ -2945,7 +2958,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.2';
+var APP_VER='6.3';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -3418,11 +3431,12 @@ function renderStp(){
   if (v==='day') return renderStpDay();
   if (v==='works') return renderStpWorks();
   if (v==='3d') return renderStp3d();
+  if (v==='chart') return renderStpCharts();
   if (S.stp.day!==S.stp.cur.day) { S.stp=null; return renderStp(); }
   renderStpLive();
 }
 function spTabs(){ var v=S.sv||'live', mgr=isMgr()&&S.isAdmin;
-  return '<div class="filters sptabs">'+[['live','Live'],['day','Day log & calendar'],['works','Periodic works']].concat(mgr?[['3d','3D view']]:[]).map(function(x){
+  return '<div class="filters sptabs">'+[['live','Live'],['day','Day log & calendar'],['works','Periodic works']].concat(mgr?[['3d','3D view'],['chart','Charts']]:[]).map(function(x){
     return '<button class="chip'+(v===x[0]?' on':'')+'" onclick="stpGo(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+
     '<button class="chip sppdf" onclick="stpPrintAsk()">🖨 PDF</button></div>'; }
 function stpGo(v){ S.sv=v; if(v==='live'&&S.stp&&S.stp.day!==S.stp.cur.day) S.stp=null; if(v==='day'&&!S.sday&&S.stp) S.sday=S.stp.cur.day; stp3dStop(); renderStp(); window.scrollTo(0,0); }
@@ -3442,8 +3456,9 @@ function stpStartCard(){ var P=S.stp, pr=P.present||[], opts=pr.slice();
     '<div class="label" style="margin-top:10px">Operator</div><div class="spops">'+opts.map(function(n){ return '<button class="chip'+(S.spOp===n?' on':'')+'" onclick="S.spOp=this.dataset.n;renderStpLive()" data-n="'+esc(n)+'">'+(pr.indexOf(n)>=0?'✓ ':'')+esc(n)+'</button>'; }).join('')+'</div>'+
     (pr.length?'<div class="rsub" style="margin-top:4px">✓ = marked present in today\'s attendance</div>':'<div class="rsub" style="margin-top:4px">Nobody is marked present in attendance yet — pick a name or type one.</div>')+
     '<input class="inp" id="spOpX" placeholder="Someone else — type the name" style="margin-top:8px" value="'+(S.spOp&&opts.indexOf(S.spOp)<0?esc(S.spOp):'')+'">'+
+    spLvlPick('spSL','Overhead tank level now (optional)')+
     '<button class="save" id="spStartB" onclick="stpStart()">Start shift '+P.cur.s+'</button></div>'; }
-function stpStart(){ var x=($('spOpX')||{}).value||''; var op=x.trim()||S.spOp||''; if(!op) return toast('Pick the operator'); stpDo('stpStartShift',[op],'spStartB','Start shift'); }
+function stpStart(){ var x=($('spOpX')||{}).value||''; var op=x.trim()||S.spOp||''; if(!op) return toast('Pick the operator'); stpDo('stpStartShift',[op,S.spSL==null?'':S.spSL],'spStartB','Start shift'); S.spSL=null; }
 function stpShiftBar(){ var P=S.stp, sh=P.shift;
   return '<div class="card spbar"><span class="pill ok">Shift '+sh.s+' on</span><div class="rmain"><div class="rname">'+esc(sh.op)+'</div><div class="rsub">Started '+spT12(sh.start)+(sh.startBy&&sh.startBy!==sh.op?' by '+esc(sh.startBy):'')+' · ends '+spT12(spShiftEnd(sh.day,sh.s))+'</div></div>'+
     '<button class="btn2" onclick="stpChangeOp()">Change</button></div>'; }
@@ -3521,14 +3536,15 @@ function stpCloseCard(){ var sh=S.stp.shift;
   return '<div class="card spclose"><div class="tname">Close shift '+sh.s+' &amp; sign</div><div class="rsub">At the end of the shift: flow meter, energy meter and your sign. Start readings come from the last shift.</div>'+
     '<div class="sprd"><span>Flow start <b>'+(sh.f0===''?'—':sh.f0+' m³')+'</b></span><span>Energy start <b>'+(sh.e0===''?'—':sh.e0+' kWh')+'</b></span></div>'+
     '<button class="save" onclick="stpCloseAsk()">Close shift &amp; sign</button></div>'; }
-function stpCloseAsk(){ var sh=S.stp.shift;
+function stpCloseAsk(){ var sh=S.stp.shift; S.spCL=null;
   openSheet('<h3>Close shift '+sh.s+' · '+esc(sh.op)+'</h3>'+
     '<div class="field two"><div><div class="label">Flow meter now (m³)</div><input class="inp" id="spF" inputmode="decimal" oninput="stpCalc()" placeholder="'+(sh.f0===''?'':sh.f0)+'"></div>'+
     '<div><div class="label">Energy meter now (kWh)</div><input class="inp" id="spE" inputmode="decimal" oninput="stpCalc()" placeholder="'+(sh.e0===''?'':sh.e0)+'"></div></div>'+
     '<div class="rsub" id="spCalc">'+(sh.f0===''?'First shift: this reading becomes the start for the next shift.':'Start: '+sh.f0+' m³'+(sh.e0!==''?' · '+sh.e0+' kWh':''))+'</div>'+
     '<div class="field"><div class="label">Sign — operator\'s name</div><input class="inp" id="spSg" value="'+esc(sh.op)+'"></div>'+
+    '<div class="field" id="spCLw">'+spLvlPick('spCL','Overhead tank level now (optional)')+'</div>'+
     '<div class="field"><div class="label">Note (optional)</div><input class="inp" id="spNt" placeholder="anything to hand over"></div>'+
-    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="spClB" onclick="stpDo(\'stpCloseShift\',[{flow:$(\'spF\').value,kwh:$(\'spE\').value,sign:$(\'spSg\').value,note:$(\'spNt\').value}],\'spClB\',\'Close & sign\')">Close &amp; sign</button></div>'); }
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="spClB" onclick="stpDo(\'stpCloseShift\',[{flow:$(\'spF\').value,kwh:$(\'spE\').value,sign:$(\'spSg\').value,note:$(\'spNt\').value,lvl:S.spCL==null?\'\':S.spCL}],\'spClB\',\'Close & sign\')">Close &amp; sign</button></div>'); }
 function stpCalc(){ var sh=S.stp.shift, f=parseFloat($('spF').value), e=parseFloat($('spE').value), t=[];
   if(sh.f0!==''&&!isNaN(f)) t.push((f<sh.f0?'⚠ lower than start':'Water this shift: '+(Math.round((f-sh.f0)*100)/100)+' m³ ('+Math.round((f-sh.f0)*1000).toLocaleString('en-IN')+' L)'));
   if(sh.e0!==''&&!isNaN(e)) t.push(e<sh.e0?'⚠ energy lower than start':'Energy: '+(Math.round((e-sh.e0)*100)/100)+' kWh');
@@ -3621,7 +3637,7 @@ function renderStpDay(){ var P=S.stp, d=P.day, mgr=isMgr()&&S.isAdmin;
   var h='<div class="sphero"><div><div class="spt">STP log book</div><div class="sps">Day log · '+fmtD(d)+' '+d.slice(0,4)+' (7 am to 7 am)</div></div></div>'+spTabs();
   h+='<div class="spgrid"><div class="spcol">'+stpCal()+'</div><div class="spcol">'+
     '<div class="card spdnav"><button class="btn2" onclick="stpDay(\''+isoAdd(d,-1)+'\')">‹ Prev</button><input class="inp" type="date" value="'+d+'" max="'+P.cur.day+'" onchange="stpDay(this.value)"><button class="btn2" '+(d>=P.cur.day?'disabled':'')+' onclick="stpDay(\''+isoAdd(d,1)+'\')">Next ›</button></div>'+
-    stpDayBody(P.events,P.before,P.shifts,P.check,d,d===P.cur.day?stpNow():'')+
+    stpDayBody(P.events,P.before,P.shifts,P.check,d,d===P.cur.day?stpNow():'')+spTankDay(P.tank)+
     (mgr?'<button class="btn2 full" style="margin-top:10px" onclick="stpMissedForm()">＋ Add a missed entry</button>':'')+stpTimeline(P.events,false)+(mgr?stpYearCard():'')+
     (d!==P.cur.day||1?stpCheckCard(d):'')+'</div></div>';
   $('view').innerHTML=h; }
@@ -3694,7 +3710,7 @@ function spDays(R,cb){                                  // walk day by day, carr
     var startSt=JSON.parse(JSON.stringify(st));
     ev.forEach(function(e){ var q=R.eq.filter(function(z){return z.k===e.k})[0]; st[e.k]={on:q.valve?e.a==='OPEN':e.a==='ON',at:e.t,use:e.use}; });
     var anyOn=Object.keys(startSt).some(function(k){return startSt[k].on});
-    if(ev.length||sh.length||ck||anyOn||(R.chem&&R.chem[d])) cb(d,ev,startSt,sh,ck);
+    if(ev.length||sh.length||ck||anyOn||(R.chem&&R.chem[d])||(R.tank||[]).some(function(t){return t.day===d})) cb(d,ev,startSt,sh,ck);
     d=isoAdd(d,1); } }
 function stpPrintOut(html){
   closeSheet(); printClear(); var el=document.createElement('div'); el.id='stpPrint'; el.innerHTML='<div class="pp-wm"></div>'+html; document.body.appendChild(el); document.body.classList.add('stpmode'); setPage('portrait');
@@ -3714,6 +3730,7 @@ function stpPrintDay(R,d,ev,before,sh,ck,head){ var iv=spIntervals(ev,before,d,R
     '<div class="spnote">AT = raw water to aeration tank · SL = raw water to main sewer line (excess)</div>'+
     '<div class="sph2">Shifts — water treated and energy</div><table class="spt"><tr><th>Shift</th><th>Operator</th><th>Flow start (m³)</th><th>Flow end (m³)</th><th>Water (m³)</th><th>Energy start</th><th>Energy end</th><th>kWh</th><th>Sign</th></tr>'+srows+'</table>'+
     '<div class="sph2">Daily checks</div><table class="spt"><tr><th>MLSS (ml/L)</th><th>Bar screen chamber cleaned</th><th>Chemical added</th><th>Chemicals used (from STP stock)</th><th>Sludge removed</th><th>Remarks</th></tr><tr><td>'+esc(c.mlss||'')+'</td><td>'+(c.bar||'')+'</td><td>'+esc(c.chem||'')+'</td><td>'+spChemTxt(R.chem&&R.chem[d],'','<br>')+'</td><td>'+(c.sludge||'')+'</td><td>'+esc(c.rem||'')+'</td></tr></table>'+
+    (function(){ var t=(R.tank||[]).filter(function(x){return x.day===d}); return t.length?'<div class="sph2">Overhead tank readings</div><div class="sptk">'+t.map(function(x){ return spT12(x.t)+' <b>'+x.lvl+'%</b> <i>('+esc(x.src)+(x.by?' · '+esc(spIni(x.by)):'')+')</i>'; }).join(' · ')+'</div>':''; })()+
     (paper?'<div class="spnote">Some entries on this page were entered from the paper log book.</div>':'')+
     '<div class="spsig"><span>Operator</span><span>Facility Manager</span></div></div>'; }
 window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('stpPrint'); if(el) el.remove(); document.body.classList.remove('stpmode'); }, 1500); });
@@ -3721,8 +3738,8 @@ window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(nav
 /* ---------------------------------------------------------------- yearly log book (manager): print the year → optional Excel copy → delete that year's daily log */
 function stpYearCard(){ var Y=S.stp.years; if(!Y) return '';
   var log=Y.log||[];
-  return '<div class="card spyear"><div class="tname">Yearly log book</div><div class="rsub">Print a whole year as one book, then delete that year\'s daily log (motor/valve entries, shifts, daily checks) to keep the app light. Periodic works and meter history are never deleted. The last 12 months always stay in the app.</div>'+
-    (Y.list.length?Y.list.map(function(y){ return '<div class="spyr"><div class="rmain"><div class="rname">'+y.year+'</div><div class="rsub">'+y.days+' day'+(y.days===1?'':'s')+' · '+y.ev+' entries · '+y.sh+' shifts · '+y.ck+' checks'+(y.del?' · '+y.del+' older than 12 months':'')+'</div></div>'+
+  return '<div class="card spyear"><div class="tname">Yearly log book</div><div class="rsub">Print a whole year as one book, then delete that year\'s daily log (motor/valve entries, shifts, daily checks) to keep the app light. Periodic works and meter history are never deleted. The last 2 months always stay in the app.</div>'+
+    (Y.list.length?Y.list.map(function(y){ return '<div class="spyr"><div class="rmain"><div class="rname">'+y.year+'</div><div class="rsub">'+y.days+' day'+(y.days===1?'':'s')+' · '+y.ev+' entries · '+y.sh+' shifts · '+y.ck+' checks'+(y.del?' · '+y.del+' older than 2 months':'')+'</div></div>'+
       '<button class="btn2 sm" onclick="stpYearPrint(\''+y.year+'\')">🖨 Year book</button><button class="btn2 sm" onclick="stpYearExcel(\''+y.year+'\')">⤓ Excel</button>'+(y.del?'<button class="btn2 sm spdel" onclick="stpYearDelAsk(\''+y.year+'\','+y.del+')">Delete old</button>':'')+'</div>'; }).join(''):'<div class="rsub" style="padding:6px 0">No daily log yet</div>')+
     (log.length?'<div class="rsub" style="margin-top:8px">'+log.map(function(l){ return l.year+': deleted '+fmtDN(l.on.slice(0,10))+' by '+esc(l.by)+' ('+l.ev+' entries, '+l.sh+' shifts, '+l.ck+' checks, up to '+fmtDN(l.upto)+')'; }).join('<br>')+'</div>':'')+'</div>'; }
 function stpYearGet(y,then){ toast('Preparing '+y+'…'); call('stpYear',stpArgs().concat([y]),then); }
@@ -3752,13 +3769,14 @@ function stpYearExcel(y){ stpYearGet(y,function(R){
     sheet('STP Log',['Log day','Time','Shift','Equipment','Action','Used for','Reason','Operator','Entered by','Run minutes','Source','Note','Overhead tank %'],R.events.map(function(e){ return [e.day,e.t,e.s,e.eq,e.a,e.use,e.why,e.op,e.by,e.min===''?'':e.min,e.src,e.note,e.lvl===''||e.lvl==null?'':e.lvl]; }))+
     sheet('STP Shifts',['Log day','Shift','Operator','Started at','Flow start (m3)','Flow end (m3)','Water (m3)','Energy start (kWh)','Energy end (kWh)','Energy used (kWh)','Closed at','Signed by','Status','Note'],R.shifts.map(function(r){ return [r.day,r.s,r.op,r.start,r.f0,r.f1,r.water,r.e0,r.e1,r.kwh,r.closed,r.sign,r.status,r.note]; }))+
     sheet('STP Daily Checks',['Log day','MLSS (ml/L)','Bar screen chamber cleaned','Chemical added','Sludge removed','Remarks','Entered by'],R.checks.map(function(c){ return [c.day,c.mlss===''?'':(isNaN(+c.mlss)?c.mlss:+c.mlss),c.bar,c.chem,c.sludge,c.rem,c.by]; }))+
+    sheet('Overhead tank levels',['Log day','Time','Level %','Taken at','Noted by','Operator'],(R.tank||[]).map(function(t){ return [t.day,t.t,t.lvl,t.src,t.by,t.op]; }))+
     sheet('STP Chemicals used',['Day','Chemical','Quantity','Unit'],Object.keys(R.chem||{}).sort().reduce(function(a,d){ return a.concat(R.chem[d].map(function(c){ return [d,c.n,c.q,c.u]; })); },[]))+
     sheet('Periodic Works '+y,['Date done','Work','Done by','Vendor','What was done','Parts replaced','Cost','Bill no.','Entered by','Source'],R.workLog.map(function(w){ return [w.date,w.work,w.by,w.vendor,w.what,w.parts,w.cost,w.bill,w.entered,w.src]; }))+'</Workbook>';
   var a=document.createElement('a'); a.download='STP Log Book '+y+'.xls'; a.href=URL.createObjectURL(new Blob([xml],{type:'application/vnd.ms-excel'})); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
   toast('Excel copy of '+y+' downloaded ✓'); }); }
 function stpYearDelAsk(y,n){
-  openSheet('<h3>Delete '+y+' daily log?</h3><div class="spwarn">This deletes '+n+' rows from '+y+' that are older than 12 months: motor/valve entries, shifts and daily checks. <b>Print the year book first</b> (and the Excel copy if you want it) — deleted rows can\'t come back.</div>'+
-    '<div class="rsub" style="margin-top:8px">Not deleted: periodic works, meter history, anything else in the app, and the last 12 months. Motors that are running and the valve status stay as they are.</div>'+
+  openSheet('<h3>Delete '+y+' daily log?</h3><div class="spwarn">This deletes '+n+' rows from '+y+' that are older than 2 months: motor/valve entries, shifts, daily checks and overhead tank readings. <b>Print the year book first</b> (and the Excel copy if you want it) — deleted rows can\'t come back.</div>'+
+    '<div class="rsub" style="margin-top:8px">Not deleted: periodic works, meter history, anything else in the app, and the last 2 months. Month totals are kept for the Charts. Motors that are running and the valve status stay as they are.</div>'+
     '<div class="field"><div class="label">Type '+y+' to confirm</div><input class="inp" id="spYd" inputmode="numeric" autocomplete="off"></div>'+
     '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 spdel" id="spYdB" onclick="if($(\'spYd\').value.trim()!==\''+y+'\') return toast(\'Type '+y+' to confirm\'); stpDo(\'stpYearDelete\',[\''+y+'\',$(\'spYd\').value],\'spYdB\',\'Delete\')">Delete '+y+' daily log</button></div>'); }
 
@@ -3786,6 +3804,7 @@ function stpOhtCard(){ var O=S.stp.oht||{}, L=O.last, now=spOhtNow(), F=(O.fills
     if(run){ var av=A[run], left=av?Math.ceil((100-now.pct)/20)*av.per20:0; h+='<div class="sprun">● '+esc(spEq(run).n)+' filling'+(av&&now.pct<100?' · usually full in about '+spDur(left):'')+'</div>'; }
     h+='</div></div>'; }
   var ks=Object.keys(A); if(ks.length) h+='<div class="spohta">'+ks.map(function(k){ return '<span><b>'+esc(spEq(k).n.replace('Overhead tank pump','OH pump'))+'</b> about '+spDur(A[k].per20)+' per 20% <i>('+A[k].n+' fill'+(A[k].n>1?'s':'')+')</i></span>'; }).join('')+'</div>';
+  h+=spOhtToday();
   if(F.length) h+='<div class="label" style="margin-top:10px">Last fills</div>'+F.map(function(f){ return '<div class="spfill"><span>'+fmtD(f.day,false)+' · '+spT12(f.on)+'</span><b>'+f.from+'% → '+f.to+'%</b><span>'+spDur(f.min)+' · '+f.k.replace('OH','OH ')+'</span></div>'; }).join('');
   return h+'</div>'; }
 
@@ -3800,6 +3819,66 @@ function spSpRefresh(){ var row=$('spr_SP'); if(!row) return; var any=spOn('SP1'
   if(b.className!==cls){ var was=b.className; b.className=cls; if(was.replace(' busy','')!==cls.replace(' busy','')){ b.classList.add('pushed'); setTimeout(function(){ b.classList.remove('pushed'); },160); } }
   row.querySelector('.rmain').innerHTML=spSpMain(); var ic=row.querySelector('.spic'); if(ic) ic.classList.toggle('run',any); }
 function spChemTxt(l,none,sep){ return l&&l.length?l.map(function(c){ return '<span class="spcq">'+esc(c.n)+' <strong>'+c.q+(c.u?' '+esc(c.u):'')+'</strong></span>'; }).join(sep||'<br>'):(none==null?'—':none); }
+
+/* ---------------------------------------------------------------- v6.3 overhead tank readings any time */
+function spLvlPick(key,label){ var cur=S[key];
+  return '<div class="label" style="margin-top:10px">'+label+'</div><div class="splvs" id="'+key+'w">'+SP_LV.map(function(v){ return '<button type="button" class="chip'+(cur===v?' on':'')+'" onclick="spLvlSet(\''+key+'\','+v+')">'+(v<10?'0'+v:v)+'%</button>'; }).join('')+'</div>'; }
+function spLvlSet(key,v){ S[key]=S[key]===v?null:v; var w=$(key+'w'); if(w) [].forEach.call(w.querySelectorAll('button'),function(b,i){ b.classList.toggle('on',S[key]===SP_LV[i]); }); }
+function spNoteAsk(){ openSheet('<div class="spsheet"><h3>Note the overhead tank level</h3><div class="rsub">Tap the % shown on the tank meter now</div>'+
+    '<div class="splv">'+SP_LV.map(function(v){ return '<button class="splvb'+(v<=20?' low':v>=100?' full':'')+'" onclick="spNote('+v+')"><b>'+(v<10?'0'+v:v)+'</b><span>%</span></button>'; }).join('')+'</div>'+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button></div></div>'); }
+function spNote(v){ closeSheet(); toast('Saving '+v+'%…');
+  call('stpNoteLevel',stpArgs().concat([v]),function(r){ S.stp=r; S.stpT0=Date.now(); if(S.tab==='stp'&&(S.sv||'live')==='live') spLiveRefresh(); spLvlUndoBar(r.msg,r.lvlId); },function(e){ toast((e&&e.message)||'Could not save'); }); }
+function spLvlUndoBar(msg,id){ var u=$('spUndo'); if(!u){ u=document.createElement('div'); u.id='spUndo'; document.body.appendChild(u); }
+  clearTimeout(u._h); u._ids=[]; u.innerHTML='<span>'+esc(msg||'Saved ✓')+'</span>'+(id?'<button onclick="spLvlUndo(\''+esc(id)+'\')">Undo</button>':''); u.style.display='flex';
+  u._h=setTimeout(function(){ u.style.display='none'; },8000); }
+function spLvlUndo(id){ var u=$('spUndo'); if(u) u.style.display='none';
+  call('stpLevelUndo',stpArgs().concat([id]),function(r){ S.stp=r; S.stpT0=Date.now(); spLiveRefresh(); toast(r.msg); },function(e){ toast((e&&e.message)||'Could not undo'); }); }
+function spOhtToday(){ var O=S.stp.oht||{}, T=O.today||[];
+  var h='<button class="btn2 full spnote" onclick="spNoteAsk()">＋ Note tank level now</button>';
+  if(T.length) h+='<div class="label" style="margin-top:12px">Today\'s readings</div><div class="sprdl">'+T.slice().reverse().map(function(x){ return '<div><span>'+spT12(x.t)+'</span><b>'+x.lvl+'%</b><i>'+esc(x.src==='Noted'?'noted':x.src.replace(/^OH(\d) /,'OH$1 '))+(x.by?' · '+esc(x.by):'')+'</i></div>'; }).join('')+'</div>';
+  if(O.emptyToday||O.empty) h+='<div class="spempty">💧 Tank going down about <b>20% every '+spDur(O.emptyToday||O.empty.per20)+'</b> when no pump runs'+(O.emptyToday?' (today)':' (usual)')+'</div>';
+  return h; }
+function spTankDay(T){ if(!T||!T.length) return '';
+  return '<div class="card"><div class="tname">Overhead tank readings</div><div class="sprdl">'+T.map(function(x){ return '<div><span>'+spT12(x.t)+'</span><b>'+x.lvl+'%</b><i>'+esc(x.src==='Noted'?'noted':x.src)+(x.by?' · '+esc(x.by):'')+'</i></div>'; }).join('')+'</div></div>'; }
+
+/* ---------------------------------------------------------------- v6.3 STP charts (Admin) — plain bars, one thing at a time */
+var SPC_M=[['w','Treated water','m³','#2F7FB8'],['kwh','Electricity','kWh','#C9A24C'],['eff','kWh per m³','kWh/m³','#1B5B63'],['run','Motor running hours','h','#2E7D52'],['oh','Overhead tank','%','#5BA3E0']];
+function spcVal(x,m,k){ if(!x) return null;
+  if(m==='w') return x.w===''?null:x.w; if(m==='kwh') return x.kwh===''?null:x.kwh;
+  if(m==='eff') return x.w!==''&&x.kwh!==''&&x.w>0?Math.round(x.kwh/x.w*100)/100:null;
+  if(m==='oh') return x.oh===''?null:x.oh;
+  var r=x.run||{}, mins=k&&k!=='all'?(r[k]||0):Object.keys(r).reduce(function(a,q){return a+r[q]},0); return mins?Math.round(mins/6)/10:(Object.keys(r).length||x.w!==''?0:null); }
+function spcFmt(v,m){ return v==null?'—':(m==='eff'?v.toFixed(2):(Math.round(v*10)/10).toLocaleString('en-IN')); }
+function renderStpCharts(){ var P=S.stp;
+  var h='<div class="sphero"><div><div class="spt">STP charts</div><div class="sps">Treated water, electricity, motor hours and the overhead tank</div></div></div>'+spTabs();
+  if(!S.spc){ $('view').innerHTML=h+'<div class="card loading"><div class="spin"></div>Loading charts…</div>';
+    return call('stpCharts',stpArgs(),function(r){ S.spc=r; if(S.tab==='stp'&&S.sv==='chart') renderStpCharts(); },function(e){ S.spc={err:(e&&e.message)||'Could not load',days:[],months:[],motors:[]}; if(S.tab==='stp'&&S.sv==='chart') renderStpCharts(); }); }
+  $('view').innerHTML=h+'<div class="card spchart" id="spcCard">'+spcCard()+'</div>'; }
+function spcCard(){ var C=S.spc, m=S.spcM||'w', per=S.spcP||'d', k=S.spcK||'all', M=SPC_M.filter(function(x){return x[0]===m})[0];
+  if(C.err) return '<div class="rsub">'+esc(C.err)+'</div>';
+  var L=per==='d'?C.days:C.months, v=L.map(function(x){ return spcVal(x,m,k); }), has=v.filter(function(x){return x!=null});
+  var h='<div class="tname">STP charts</div><div class="rsub">Tap what you want to see</div><div class="spcm">'+SPC_M.map(function(x){ return '<button class="chip'+(x[0]===m?' on':'')+'" onclick="S.spcM=\''+x[0]+'\';S.spcSel=null;spcRe()">'+x[1]+'</button>'; }).join('')+'</div>';
+  if(m==='run') h+='<div class="spck">'+[{k:'all',n:'All motors'}].concat(C.motors).map(function(x){ return '<button class="'+(x.k===k?'on':'')+'" onclick="S.spcK=\''+x.k+'\';S.spcSel=null;spcRe()">'+esc(x.n.replace('Overhead tank pump','OH').replace('Filtration pump','Filter').replace('Air blower','Blower').replace('Sludge pump','Sludge').replace('Raw water motor','Raw water').replace('Chemical dosing pump','Dosing').replace('Garden pump','Garden'))+'</button>'; }).join('')+'</div>';
+  h+='<div class="spcseg"><button class="'+(per==='d'?'on':'')+'" onclick="S.spcP=\'d\';S.spcSel=null;spcRe()">Day-wise · 30 days</button><button class="'+(per==='m'?'on':'')+'" onclick="S.spcP=\'m\';S.spcSel=null;spcRe()">Month-wise · 12 months</button></div>';
+  if(!has.length) return h+'<div class="card empty" style="margin-top:12px">No '+M[1].toLowerCase()+' data yet for this period.</div>';
+  var avgOnly=m==='eff'||m==='oh', sum=has.reduce(function(a,b){return a+b},0), avg=sum/has.length, mx=Math.max.apply(null,has), mi=v.indexOf(mx);
+  var lab=function(x,long){ return per==='d'?(long?fmtD(x.k):fmtD(x.k,false)):(MN[+x.k.slice(5,7)-1]+(long?' '+x.k.slice(0,4):'')); };
+  h+='<div class="spchero">'+(avgOnly?'':'<div><b>'+spcFmt(sum,m)+' '+M[2]+'</b><span>'+(per==='d'?'last 30 days':'last 12 months')+'</span></div>')+
+    '<div><b>'+spcFmt(avg,m)+' '+M[2]+'</b><span>average a '+(per==='d'?'day':'month')+'</span></div><div><b>'+spcFmt(mx,m)+' '+M[2]+'</b><span>highest · '+lab(L[mi])+'</span></div></div>';
+  var W=340,H=170,pl=34,top=Math.max(mx,0)*1.15||1, step=Math.pow(10,Math.floor(Math.log10(top))), nice=Math.ceil(top/step)*step, bw=(W-pl)/L.length, sel=S.spcSel;
+  var svg='<svg viewBox="0 0 '+W+' '+(H+22)+'" class="spcsvg">';
+  [0,.5,1].forEach(function(f){ var y=H-f*H*.92; svg+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" class="spcg"/><text x="'+(pl-5)+'" y="'+(y+3)+'" class="spca" text-anchor="end">'+spcFmt(nice*f,m==='eff'?'eff':'w')+'</text>'; });
+  L.forEach(function(x,i){ var val=v[i], X=pl+i*bw+bw*.18, w=bw*.64;
+    if(val!=null&&val>0){ var bh=Math.max(2,val/nice*H*.92), r=Math.min(3,w/2); svg+='<path d="M'+X+','+H+' V'+(H-bh+r)+' q0,-'+r+' '+r+',-'+r+' h'+(w-2*r)+' q'+r+',0 '+r+','+r+' V'+H+' Z" fill="'+M[3]+'" opacity="'+(sel==null||sel===i?1:.5)+'"/>'; }
+    svg+='<rect x="'+(pl+i*bw)+'" y="0" width="'+bw+'" height="'+H+'" fill="transparent" style="cursor:pointer" onclick="S.spcSel='+(sel===i?'null':i)+';spcRe()"/>';
+    if(per==='m'||i%5===0) svg+='<text x="'+(X+w/2)+'" y="'+(H+14)+'" class="spca" text-anchor="middle">'+(per==='m'?MN[+x.k.slice(5,7)-1]:lab(x))+'</text>'; });
+  if(sel!=null){ var sx=pl+sel*bw+bw/2; svg+='<line x1="'+sx+'" x2="'+sx+'" y1="4" y2="'+H+'" class="spcx"/>'; }
+  svg+='</svg>';
+  var tip=sel!=null?'<div class="spctip" style="left:'+Math.max(4,Math.min(56,(pl+sel*bw)/W*100-18))+'%">'+lab(L[sel],true)+' · <b>'+(v[sel]==null?'no data':spcFmt(v[sel],m)+' '+M[2])+'</b></div>':'';
+  return h+'<div class="spcbox">'+tip+svg+'</div>'+(m==='w'?'<div class="rsub">From the flow meter readings at shift close.</div>':m==='kwh'?'<div class="rsub">From the energy meter readings at shift close.</div>':m==='run'?'<div class="rsub">Counted when a motor is switched OFF.</div>':m==='oh'?'<div class="rsub">Average of the meter readings that day.</div>':'');
+}
+function spcRe(){ var c=$('spcCard'); if(c) c.innerHTML=spcCard(); }
 /* ---------------------------------------------------------------- STP 3D view (manager only) — drawn on a canvas, live from the log */
 var SP3={};
 function stp3dStop(){ if(SP3.raf) cancelAnimationFrame(SP3.raf); SP3.raf=0; clearInterval(SP3.poll); }
