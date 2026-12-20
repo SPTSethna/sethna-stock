@@ -649,6 +649,16 @@ body>.app,body>.nav{position:relative;z-index:1}
 .spctip{position:absolute;top:-24px;background:#0F3D46;color:#fff;font-size:11.5px;padding:5px 9px;border-radius:9px;white-space:nowrap;z-index:2}
 .sptk{font-size:10.5px;line-height:1.5}
 @media (min-width:900px){.spchart{max-width:820px}}
+/* v6.4 corrections */
+.spedit{font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border-radius:9px;border:0;background:rgba(15,61,70,.08);color:inherit;cursor:pointer;margin-left:6px;white-space:nowrap}
+.sptbw .spedit{display:block;margin:5px 0 0}
+.sptag{display:inline-block;font-size:10px;font-weight:700;background:rgba(201,162,76,.2);color:#9A7420;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.spaddm{margin-top:10px;border:1.5px dashed rgba(201,162,76,.6);background:transparent;color:#9A7420;font-weight:700}
+.sphint{font-size:12px;color:#8A5A12;background:rgba(201,162,76,.13);border-radius:10px;padding:8px 10px;margin-top:8px}
+.spdel{color:#C0392B}
+.sped{padding:9px 0;border-top:1px solid rgba(15,61,70,.08)}.sped:first-of-type{border-top:0}.sped div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px}.sped span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+@media (prefers-color-scheme:dark){.sptag{color:#E2BE6A}.spaddm{color:#E2BE6A}.sphint{color:#E2BE6A}}
+.sptb td:first-child .rsub{white-space:nowrap}
 /* v6.2: smoother desktop — same picture, cheaper to draw.
    The page background used to be "fixed" (whole screen repainted on every scroll step); now it sits on its own still layer. */
 html{background:#EEF2EE}
@@ -2203,7 +2213,7 @@ function renderMeterRep(){
       return '<div class="row"><div class="rmain"><div class="rname">'+fmtD(x.date)+(x.span>1?' <span class="rsub">('+x.span+' days)</span>':'')+'</div>'+
         '<div class="rsub">'+(x.prev!==''?kl(x.reading)+' − '+kl(x.prev):kl(x.reading)+' · starting reading')+' · '+esc(x.by)+(x.time?' · '+esc(x.time):'')+(x.photo?' · <a href="'+esc(x.photo)+'" target="_blank" style="color:var(--info)">photo</a>':'')+'</div>'+
         (x.note?'<div class="rsub">'+esc(x.note)+'</div>':'')+'</div><b style="font-family:var(--serif);font-size:17px">'+(x.diff!==''?kl(x.diff):'—')+'</b>'+
-        '<button class="chev" style="margin-left:10px" onclick="delMeter(\''+x.id+'\')">✕</button></div>'; }).join('')+'</div>':'<div class="card empty">No readings this month.</div>');
+        '<button class="spedit" style="margin-left:10px" onclick="mtrEditAsk(\''+x.id+'\')">Edit</button><button class="chev" style="margin-left:6px" onclick="delMeter(\''+x.id+'\')">✕</button></div>'; }).join('')+'</div>':'<div class="card empty">No readings this month.</div>');
 }
 function delMeter(id){ if(!confirm('Remove this reading? The next day will be worked out again from the reading before it.')) return;
   call('deleteMeterReading',[S.pin,S.apin,id,S.mr.meter,S.mr.ym], function(r){ S.mr=r; toast(r.msg); renderMeterRep(); refreshAll(); }); }
@@ -2958,7 +2968,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.3';
+var APP_VER='6.4';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -3443,7 +3453,7 @@ function stpGo(v){ S.sv=v; if(v==='live'&&S.stp&&S.stp.day!==S.stp.cur.day) S.st
 /* ---------------------------------------------------------------- live */
 function renderStpLive(){
   var P=S.stp, sh=P.shift, cur=P.cur, run=P.eq.filter(function(e){return !e.valve&&spOn(e.k)}).length, vo=P.eq.filter(function(e){return e.valve&&spOn(e.k)}).length;
-  var h='<div class="sphero"><div><div class="spt">STP log book</div><div class="sps">'+fmtD(cur.day)+' · Shift '+cur.s+' ('+P.shiftNames[cur.s]+')'+(sh?' · '+esc(sh.op):'')+'</div></div>'+
+  var h='<div class="sphero"><div><div class="spt">STP log book</div><div class="sps">'+fmtD(cur.day)+(sh?' · Shift '+sh.s+' · '+esc(sh.op):' · No shift on')+'</div></div>'+
     '<div class="spcount"><b>'+run+'</b> running'+(vo?' · <b>'+vo+'</b> valve'+(vo>1?'s':'')+' open':'')+'</div></div>'+spTabs();
   h+='<div class="spgrid"><div class="spcol">'+stpMap()+(sh?stpShiftBar():stpStartCard())+stpEqCards()+'</div>'+
      '<div class="spcol">'+(sh?stpCloseCard():'')+stpOhtCard()+stpCheckCard()+stpWorksCard()+stpTimeline(P.events,true)+'</div></div>';
@@ -3451,8 +3461,8 @@ function renderStpLive(){
 }
 function stpStartCard(){ var P=S.stp, pr=P.present||[], opts=pr.slice();
   (P.staff||[]).forEach(function(n){ if(opts.indexOf(n)<0) opts.push(n); });
-  return '<div class="card spstart"><div class="tname">Start shift '+P.cur.s+' · '+P.shiftNames[P.cur.s]+'</div>'+
-    '<div class="rsub">Pick who is running the STP this shift. Buttons work after the shift is started.</div>'+
+  return '<div class="card spstart"><div class="tname">Start shift '+P.cur.s+'</div>'+
+    '<div class="rsub">No shift is on. Start it when you begin and close it when you finish — the next person can start right away. Motors and valves work any time.</div>'+
     '<div class="label" style="margin-top:10px">Operator</div><div class="spops">'+opts.map(function(n){ return '<button class="chip'+(S.spOp===n?' on':'')+'" onclick="S.spOp=this.dataset.n;renderStpLive()" data-n="'+esc(n)+'">'+(pr.indexOf(n)>=0?'✓ ':'')+esc(n)+'</button>'; }).join('')+'</div>'+
     (pr.length?'<div class="rsub" style="margin-top:4px">✓ = marked present in today\'s attendance</div>':'<div class="rsub" style="margin-top:4px">Nobody is marked present in attendance yet — pick a name or type one.</div>')+
     '<input class="inp" id="spOpX" placeholder="Someone else — type the name" style="margin-top:8px" value="'+(S.spOp&&opts.indexOf(S.spOp)<0?esc(S.spOp):'')+'">'+
@@ -3460,7 +3470,7 @@ function stpStartCard(){ var P=S.stp, pr=P.present||[], opts=pr.slice();
     '<button class="save" id="spStartB" onclick="stpStart()">Start shift '+P.cur.s+'</button></div>'; }
 function stpStart(){ var x=($('spOpX')||{}).value||''; var op=x.trim()||S.spOp||''; if(!op) return toast('Pick the operator'); stpDo('stpStartShift',[op,S.spSL==null?'':S.spSL],'spStartB','Start shift'); S.spSL=null; }
 function stpShiftBar(){ var P=S.stp, sh=P.shift;
-  return '<div class="card spbar"><span class="pill ok">Shift '+sh.s+' on</span><div class="rmain"><div class="rname">'+esc(sh.op)+'</div><div class="rsub">Started '+spT12(sh.start)+(sh.startBy&&sh.startBy!==sh.op?' by '+esc(sh.startBy):'')+' · ends '+spT12(spShiftEnd(sh.day,sh.s))+'</div></div>'+
+  return '<div class="card spbar"><span class="pill ok">Shift '+sh.s+' on</span><div class="rmain"><div class="rname">'+esc(sh.op)+'</div><div class="rsub">Started '+spT12(sh.start)+(sh.startBy&&sh.startBy!==sh.op?' by '+esc(sh.startBy):'')+' · '+spDur(spMin(stpNow())-spMin(sh.start))+' so far</div></div>'+
     '<button class="btn2" onclick="stpChangeOp()">Change</button></div>'; }
 function spShiftEnd(day,s){ return s===1?day+' 14:00':s===2?day+' 21:00':isoAdd(day,1)+' 07:00'; }
 function stpChangeOp(){ var P=S.stp, opts=(P.present||[]).slice(); (P.staff||[]).forEach(function(n){ if(opts.indexOf(n)<0) opts.push(n); });
@@ -3495,8 +3505,6 @@ function spLiveRefresh(){ var P=S.stp; if(S.tab!=='stp'||(S.sv||'live')!=='live'
   var oc=document.querySelector('.spoht'); if(oc) oc.outerHTML=stpOhtCard(); }
 /* one tap = ON/OFF straight away. The screen changes at once; the server saves it in the background (one at a time, in order). */
 function stpTap(k){ var P=S.stp, e=spEq(k), on=spOn(k);
-  if (stpNow()>=spShiftEnd(P.cur.day,P.cur.s)) { toast('New shift has started — loading'); S.stp=null; return renderStp(); }
-  if (!P.shift) { toast('Start the shift first'); var b=$('spStartB'); if(b) b.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if (S.spPend&&S.spPend[k]) return;
   if (k==='SP1'||k==='SP2') on=spOn('SP1')||spOn('SP2');
   var act=e.valve?(on?'CLOSE':'OPEN'):(on?'OFF':'ON');
@@ -3575,9 +3583,9 @@ function stpWorkSave(){ stpDo('stpWorkSave',[{k:$('swK').value,date:$('swD').val
 function stpTimeline(ev,live){ var adm=isMgr()&&S.isAdmin;
   var list=ev.slice().reverse();
   return '<div class="card sptl"><div class="tname">'+(live?'Today\'s entries':'Entries')+'</div>'+(list.length?list.map(function(e){ var on=e.a==='ON'||e.a==='OPEN';
-    return '<div class="sptlr"><b>'+spT12(e.t)+'</b><span class="spa '+(on?'on':'off')+'">'+e.a+'</span><div class="rmain"><div class="rname">'+esc(e.eq)+(e.use?' <span class="rsub">→ '+esc(e.use)+'</span>':'')+'</div><div class="rsub">'+esc(e.op)+(e.by&&e.by!==e.op?' · entered by '+esc(e.by):'')+(e.min!==''&&!on?' · ran '+spDur(e.min):'')+(e.why?' · '+esc(e.why):'')+(e.src&&e.src!=='App'?' · '+esc(e.src):'')+'</div></div>'+
-      (adm?'<button class="spx" onclick="stpDelEv(\''+e.id+'\')" aria-label="Delete">×</button>':'')+'</div>'; }).join(''):'<div class="rsub" style="padding:8px 0">Nothing yet</div>')+'</div>'; }
-function stpDelEv(id){ if(!confirm('Delete this entry? Running hours and the live status are worked out again.')) return; call('stpEventDel',stpArgs().concat([id,S.stp.day]),stpGot); }
+    return '<div class="sptlr"><b>'+spT12(e.t)+'</b><span class="spa '+(on?'on':'off')+'">'+e.a+'</span><div class="rmain"><div class="rname">'+esc(e.eq)+(e.use?' <span class="rsub">→ '+esc(e.use)+'</span>':'')+'</div><div class="rsub">'+esc(e.op)+(e.by&&e.by!==e.op?' · entered by '+esc(e.by):'')+(e.min!==''&&!on?' · ran '+spDur(e.min):'')+(e.why?' · '+esc(e.why):'')+(e.src&&e.src!=='App'?' · '+esc(e.src):'')+(/Edited by/.test(e.note||'')?' <span class="sptag">edited</span>':e.src==='Added by manager'?' <span class="sptag">added later</span>':'')+(e.note==='No shift open'?' · no shift open':'')+'</div></div>'+
+      (adm?'<button class="spedit" onclick="spEvEditAsk(\''+e.id+'\')">Edit</button>':'')+'</div>'; }).join(''):'<div class="rsub" style="padding:8px 0">Nothing yet</div>')+'</div>'; }
+function stpDelEv(id){ var why=prompt('Delete this entry? Running hours and the live status are worked out again.\n\nReason (required):'); if(why==null) return; if(!why.trim()) return toast('Write the reason'); closeSheet(); call('stpEventDel',stpArgs().concat([id,S.stp.day,why.trim()]),stpGot,function(e){ toast((e&&e.message)||'Could not delete'); }); }
 /* ---------------------------------------------------------------- live map (same drawing as the preview) */
 function stpMap(){ var P=S.stp, on=spOn, st=P.state||{}, rw=st.RW||{}, rwA=on('RW')&&rw.use!==P.uses[1], rwS=on('RW')&&rw.use===P.uses[1];
   var bl=on('B1')||on('B2')||on('B3'), fp=on('F1')||on('F2'), oh=on('OH1')||on('OH2');
@@ -3646,11 +3654,12 @@ function stpDayBody(ev,before,shifts,check,d,nowDt){ var P=S.stp, iv=spIntervals
   P.eq.forEach(function(e){ var l=iv[e.k]||[]; if(!l.length) return; var tot=l.reduce(function(a,b){return a+b.mins},0);
     var split=''; if(e.use){ var at=0,sl=0; l.forEach(function(r){ if(r.use===P.uses[1]) sl+=r.mins; else at+=r.mins; }); split=' <span class="rsub">(AT '+spHM(at)+' · SL '+spHM(sl)+')</span>'; }
     rows+='<tr><td><b>'+esc(e.n)+'</b></td><td>'+l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.lvOn!==''&&r.lvOn!=null?' ('+r.lvOn+'%)':'')+(r.onBy?' <i>'+spIni(r.onBy)+'</i>':''))+' → '+(r.still?(nowDt?'running':'after 7 am'):spT12(r.off)+(r.lvOff!==''&&r.lvOff!=null?' ('+r.lvOff+'%)':'')+(r.offBy?' <i>'+spIni(r.offBy)+'</i>':''))+(e.use&&r.use?' <span class="spdest'+(r.use===P.uses[1]?' sew':'')+'">'+(r.use===P.uses[1]?'SL':'AT')+'</span>':''); }).join('<br>')+'</td><td class="num">'+spHM(tot)+split+'</td></tr>'; });
-  var sh=[1,2,3].map(function(s){ var r=shifts.filter(function(x){return x.s===s})[0];
-    return '<tr><td>Shift '+s+'<div class="rsub">'+P.shiftNames[s]+'</div></td><td>'+(r?esc(r.op):'—')+'</td><td>'+(r&&r.f0!==''?r.f0:'—')+' → '+(r&&r.f1!==''?r.f1:'—')+'</td><td class="num">'+(r&&r.water!==''?r.water+' m³':'—')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh+' kWh':'—')+'</td><td>'+(r?(r.status==='Signed'?'<span class="pill ok">'+esc(r.sign)+'</span>':r.status==='Open'?'<span class="pill blue">On now</span>':'<span class="pill bad">Not signed</span>'):'')+'</td></tr>'; }).join('');
+  var adm=isMgr()&&S.isAdmin, dsh=spDayShifts(shifts);
+  var sh=(dsh.length?dsh:[null]).map(function(r,i){ if(!r) return '<tr><td colspan="6" class="rsub">No shifts this day</td></tr>';
+    return '<tr><td>Shift '+(i+1)+'<div class="rsub">'+spShiftTimes(r)+'</div>'+(/Edited by|Added later/.test(r.note||'')?'<span class="sptag">'+(/Added later/.test(r.note)?'added later':'edited')+'</span>':'')+(adm?'<button class="spedit" onclick="spShiftEditAsk(\''+esc(r.key)+'\')">Edit</button>':'')+'</td><td>'+(r?esc(r.op):'—')+'</td><td>'+(r&&r.f0!==''?r.f0:'—')+' → '+(r&&r.f1!==''?r.f1:'—')+'</td><td class="num">'+(r&&r.water!==''?r.water+' m³':'—')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh+' kWh':'—')+'</td><td>'+(r?(r.status==='Signed'?'<span class="pill ok">'+esc(r.sign)+'</span>':r.status==='Open'?'<span class="pill blue">On now</span>':'<span class="pill bad">Not signed</span>'):'')+'</td></tr>'; }).join('');
   var c=check||{};
   return '<div class="card"><div class="tname">Motors &amp; valves</div>'+(rows?'<div class="sptbw"><table class="sptb"><tr><th>Equipment</th><th>ON → OFF (initials)</th><th>Hours</th></tr>'+rows+'</table></div>':'<div class="rsub" style="padding:6px 0">No motor or valve entries this day</div>')+'</div>'+
-    '<div class="card"><div class="tname">Shifts</div><div class="sptbw"><table class="sptb"><tr><th>Shift</th><th>Operator</th><th>Flow meter</th><th>Water</th><th>Energy</th><th>Sign</th></tr>'+sh+'</table></div></div>'+
+    '<div class="card"><div class="tname">Shifts</div><div class="sptbw"><table class="sptb"><tr><th>Shift</th><th>Operator</th><th>Flow meter</th><th>Water</th><th>Energy</th><th>Sign</th></tr>'+sh+'</table></div>'+(adm?'<button class="btn2 full spaddm" onclick="spShiftAddAsk(\''+d+'\')">＋ Add a missed shift</button>':'')+'</div>'+spEditsCard(P.edits)+
     '<div class="card"><div class="tname">Daily checks</div><div class="kv"><b>MLSS</b><span>'+(c.mlss?esc(c.mlss)+' ml/L':'—')+'</span><b>Bar screen chamber cleaned</b><span>'+(c.bar||'—')+'</span><b>Chemical added</b><span>'+esc(c.chem||'—')+'</span><b>Chemicals used<div class="spfrom">from STP stock</div></b><span>'+spChemTxt(P.chem)+'</span><b>Sludge removed</b><span>'+(c.sludge||'—')+'</span><b>Remarks</b><span>'+esc(c.rem||'—')+'</span></div></div>'; }
 function stpCal(){ var P=S.stp, ym=(S.scal||P.day.slice(0,7)), D=(S.stpMon&&S.stpMon.ym===ym)?S.stpMon.days:null;
   if(!D){ var fromP=P.days||{}; if(Object.keys(fromP).some(function(k){return k.slice(0,7)===ym}) || ym===P.cur.day.slice(0,7)) D=fromP;
@@ -3668,7 +3677,7 @@ function stpMissedForm(){ var P=S.stp;
     '<div class="field"><div class="label">Motor / valve</div><select class="inp" id="smK" onchange="$(\'smUw\').style.display=this.value===\'RW\'?\'block\':\'none\'">'+P.eq.map(function(e){return '<option value="'+e.k+'">'+esc(e.n)+'</option>'}).join('')+'</select></div>'+
     '<div class="field two"><div><div class="label">Action</div><select class="inp" id="smA"><option value="ON">ON / OPEN</option><option value="OFF">OFF / CLOSE</option></select></div><div><div class="label">Date &amp; time</div><input class="inp" type="datetime-local" id="smT" value="'+P.day+'T07:00" max="'+stpNow().replace(' ','T')+'"></div></div>'+
     '<div class="field" id="smUw" style="display:'+(P.eq[0].k==='RW'?'block':'none')+'"><div class="label">Raw water to</div><select class="inp" id="smU">'+P.uses.map(function(u){return '<option>'+esc(u)+'</option>'}).join('')+'</select></div>'+
-    '<div class="field"><div class="label">Note</div><input class="inp" id="smN" placeholder="why it was missed"></div><label class="spck"><input type="checkbox" id="smP"> Entered from a paper record</label>'+
+    '<div class="field"><div class="label">Reason (required)</div><input class="inp" id="smN" placeholder="why it is added later"></div><label class="spck"><input type="checkbox" id="smP"> Entered from a paper record</label>'+
     '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="smB" onclick="stpMissedGo()">Add entry</button></div>'); }
 function stpMissedGo(){ var k=$('smK').value, e=spEq(k), a=$('smA').value; if(e.valve) a=a==='ON'?'OPEN':'CLOSE';
   stpDo('stpAddMissed',[{k:k,a:a,dt:$('smT').value,use:$('smU').value,note:$('smN').value,paper:$('smP').checked}],'smB','Add entry'); }
@@ -3722,8 +3731,8 @@ function stpPrintDay(R,d,ev,before,sh,ck,head){ var iv=spIntervals(ev,before,d,R
   R.eq.forEach(function(e){ var l=iv[e.k]||[], tot=l.reduce(function(a,b){return a+b.mins},0), split='';
     if(e.use&&l.length){ var at=0,sl=0; l.forEach(function(r){ if(r.use===uses[1]) sl+=r.mins; else at+=r.mins; }); split='<br><i>AT '+spHM(at)+' · SL '+spHM(sl)+'</i>'; }
     rows+='<tr><td>'+esc(e.n)+(e.hp?' <i>'+e.hp+'</i>':'')+'</td><td>'+(l.length?l.map(function(r){ return (r.pre?'before 7 am':spT12(r.on)+(r.lvOn!==''&&r.lvOn!=null?' ['+r.lvOn+'%]':'')+(r.onBy?' ('+spIni(r.onBy)+')':''))+' → '+(r.still?'running':spT12(r.off)+(r.lvOff!==''&&r.lvOff!=null?' ['+r.lvOff+'%]':'')+(r.offBy?' ('+spIni(r.offBy)+')':''))+(e.use&&r.use?' '+(r.use===uses[1]?'SL':'AT'):''); }).join('<br>'):'—')+'</td><td class="num">'+(l.length?spHM(tot)+split:'—')+'</td></tr>'; });
-  var srows=[1,2,3].map(function(s){ var r=sh.filter(function(x){return x.s===s})[0];
-    return '<tr><td>Shift '+s+'<br><i>'+R.shiftNames[s]+'</i></td><td>'+(r?esc(r.op):'')+'</td><td class="num">'+(r&&r.f0!==''?r.f0:'')+'</td><td class="num">'+(r&&r.f1!==''?r.f1:'')+'</td><td class="num">'+(r&&r.water!==''?r.water:'')+'</td><td class="num">'+(r&&r.e0!==''?r.e0:'')+'</td><td class="num">'+(r&&r.e1!==''?r.e1:'')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh:'')+'</td><td>'+(r?(r.status==='Signed'?esc(r.sign)+'<br><i>'+spT12(r.closed)+'</i>':r.status==='Open'?'on now':'not signed'):'')+'</td></tr>'; }).join('');
+  var dsh=spDayShifts(sh), srows=(dsh.length?dsh:[null]).map(function(r,i){ if(!r) return '<tr><td colspan="10">No shifts this day</td></tr>';
+    return '<tr><td>Shift '+(i+1)+(/Edited by|Added later/.test(r.note||'')?' *':'')+'<br><i>'+spShiftTimes(r)+'</i></td><td>'+(r?esc(r.op):'')+'</td><td class="num">'+(r&&r.f0!==''?r.f0:'')+'</td><td class="num">'+(r&&r.f1!==''?r.f1:'')+'</td><td class="num">'+(r&&r.water!==''?r.water:'')+'</td><td class="num">'+(r&&r.e0!==''?r.e0:'')+'</td><td class="num">'+(r&&r.e1!==''?r.e1:'')+'</td><td class="num">'+(r&&r.kwh!==''?r.kwh:'')+'</td><td>'+(r?(r.status==='Signed'?esc(r.sign)+'<br><i>'+spT12(r.closed)+'</i>':r.status==='Open'?'on now':'not signed'):'')+'</td></tr>'; }).join('');
   var c=ck||{}, paper=ev.some(function(e){return e.src==='Entered from paper record'});
   return '<div class="spp">'+head('STP Daily Log Book',fmtD(d)+' '+d.slice(0,4)+'<br><i>7 am to 7 am next day</i>')+
     '<div class="sph2">Motors &amp; valves — ON / OFF times (operator initials) and running hours</div><table class="spt"><tr><th style="width:30%">Equipment</th><th>ON → OFF</th><th style="width:16%">Hours (h:mm)</th></tr>'+rows+'</table>'+
@@ -3731,6 +3740,7 @@ function stpPrintDay(R,d,ev,before,sh,ck,head){ var iv=spIntervals(ev,before,d,R
     '<div class="sph2">Shifts — water treated and energy</div><table class="spt"><tr><th>Shift</th><th>Operator</th><th>Flow start (m³)</th><th>Flow end (m³)</th><th>Water (m³)</th><th>Energy start</th><th>Energy end</th><th>kWh</th><th>Sign</th></tr>'+srows+'</table>'+
     '<div class="sph2">Daily checks</div><table class="spt"><tr><th>MLSS (ml/L)</th><th>Bar screen chamber cleaned</th><th>Chemical added</th><th>Chemicals used (from STP stock)</th><th>Sludge removed</th><th>Remarks</th></tr><tr><td>'+esc(c.mlss||'')+'</td><td>'+(c.bar||'')+'</td><td>'+esc(c.chem||'')+'</td><td>'+spChemTxt(R.chem&&R.chem[d],'','<br>')+'</td><td>'+(c.sludge||'')+'</td><td>'+esc(c.rem||'')+'</td></tr></table>'+
     (function(){ var t=(R.tank||[]).filter(function(x){return x.day===d}); return t.length?'<div class="sph2">Overhead tank readings</div><div class="sptk">'+t.map(function(x){ return spT12(x.t)+' <b>'+x.lvl+'%</b> <i>('+esc(x.src)+(x.by?' · '+esc(spIni(x.by)):'')+')</i>'; }).join(' · ')+'</div>':''; })()+
+    (function(){ var E=(R.edits||[]).filter(function(x){return x.day===d}); return E.length?'<div class="sph2">Corrections made later (* above)</div><table class="spt"><tr><th>When</th><th>By</th><th>What</th><th>Before</th><th>After</th><th>Reason</th></tr>'+E.map(function(x){ return '<tr><td>'+esc(x.at)+'</td><td>'+esc(x.by)+'</td><td>'+esc(x.what+' · '+x.item)+'</td><td>'+esc(x.before)+'</td><td>'+esc(x.after)+'</td><td>'+esc(x.why)+'</td></tr>'; }).join('')+'</table>':''; })()+
     (paper?'<div class="spnote">Some entries on this page were entered from the paper log book.</div>':'')+
     '<div class="spsig"><span>Operator</span><span>Facility Manager</span></div></div>'; }
 window.addEventListener('afterprint', function(){ if(/iPhone|iPad|iPod/.test(navigator.userAgent)) return; setTimeout(function(){ var el=$('stpPrint'); if(el) el.remove(); document.body.classList.remove('stpmode'); }, 1500); });
@@ -3879,6 +3889,50 @@ function spcCard(){ var C=S.spc, m=S.spcM||'w', per=S.spcP||'d', k=S.spcK||'all'
   return h+'<div class="spcbox">'+tip+svg+'</div>'+(m==='w'?'<div class="rsub">From the flow meter readings at shift close.</div>':m==='kwh'?'<div class="rsub">From the energy meter readings at shift close.</div>':m==='run'?'<div class="rsub">Counted when a motor is switched OFF.</div>':m==='oh'?'<div class="rsub">Average of the meter readings that day.</div>':'');
 }
 function spcRe(){ var c=$('spcCard'); if(c) c.innerHTML=spcCard(); }
+
+/* ---------------------------------------------------------------- v6.4 shifts by real time + manager corrections */
+function spDayShifts(l){ return (l||[]).slice().sort(function(a,b){ return (a.start||'')<(b.start||'')?-1:(a.start||'')>(b.start||'')?1:a.s-b.s; }); }
+function spShiftTimes(r){ return (r.start?spT12(r.start):'?')+' – '+(r.closed?spT12(r.closed)+(r.closed.slice(0,10)!==(r.start||'').slice(0,10)?' (next day)':''):(r.status==='Open'?'on now':'?')); }
+function spDtLocal(dt){ return dt?dt.replace(' ','T'):''; }
+function spEvEditAsk(id){ var P=S.stp, e=(P.events||[]).filter(function(x){return x.id===id})[0]; if(!e) return;
+  var eq=spEq(e.k), acts=eq&&eq.valve?['OPEN','CLOSE']:['ON','OFF'];
+  openSheet('<h3>Edit entry</h3><div class="rsub">'+esc(e.eq)+' '+e.a+' at '+spT12(e.t)+' · '+fmtD(e.t.slice(0,10))+'</div>'+
+    '<div class="field two"><div><div class="label">Date &amp; time</div><input class="inp" type="datetime-local" id="seT" value="'+spDtLocal(e.t)+'" max="'+spDtLocal(stpNow())+'"></div>'+
+    '<div><div class="label">Action</div><select class="inp" id="seA">'+acts.map(function(a){return '<option'+(a===e.a?' selected':'')+'>'+a+'</option>'}).join('')+'</select></div></div>'+
+    '<div class="field"><div class="label">Motor / valve</div><select class="inp" id="seK">'+P.eq.filter(function(q){return !!q.valve===!!(eq&&eq.valve)}).map(function(q){return '<option value="'+q.k+'"'+(q.k===e.k?' selected':'')+'>'+esc(q.n)+'</option>'}).join('')+'</select></div>'+
+    '<div class="field"><div class="label">Reason (required)</div><input class="inp" id="seR" placeholder="e.g. staff tapped late"></div>'+
+    '<div class="sphint">Saved with your name and the time. The old value is kept in the edit history and the PDF shows it.</div>'+
+    '<div class="btns"><button class="btn2 spdel" onclick="stpDelEv(\''+e.id+'\')">Delete</button><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="seB" onclick="spEvEditGo(\''+e.id+'\')">Save</button></div>'); }
+function spEvEditGo(id){ var r=$('seR').value.trim(); if(!r) return toast('Write the reason');
+  stpDo('stpEventEdit',[id,{dt:$('seT').value,a:$('seA').value,k:$('seK').value,reason:r}],'seB','Save'); }
+function spShiftForm(t,r,d){ var v=function(x){ return x===''||x==null?'':x; };
+  return '<h3>'+t+'</h3><div class="field"><div class="label">Operator</div><input class="inp" id="ssO" value="'+esc(r?r.op:'')+'"></div>'+
+    '<div class="field two"><div><div class="label">Started</div><input class="inp" type="datetime-local" id="ssT0" value="'+(r?spDtLocal(r.start):d+'T07:00')+'"></div><div><div class="label">Closed</div><input class="inp" type="datetime-local" id="ssT1" value="'+(r?spDtLocal(r.closed):d+'T14:00')+'"></div></div>'+
+    '<div class="field two"><div><div class="label">Flow start (m³)</div><input class="inp" inputmode="decimal" id="ssF0" value="'+v(r&&r.f0)+'"></div><div><div class="label">Flow close (m³)</div><input class="inp" inputmode="decimal" id="ssF1" value="'+v(r&&r.f1)+'"></div></div>'+
+    '<div class="field two"><div><div class="label">Energy start (kWh)</div><input class="inp" inputmode="decimal" id="ssE0" value="'+v(r&&r.e0)+'"></div><div><div class="label">Energy close (kWh)</div><input class="inp" inputmode="decimal" id="ssE1" value="'+v(r&&r.e1)+'"></div></div>'+
+    '<div class="field"><div class="label">Reason (required)</div><input class="inp" id="ssR" placeholder="e.g. meter misread / from paper register"></div>'+
+    '<div class="sphint">Water and kWh are worked out again. Saved with your name; the old values are kept in the edit history.</div>'; }
+function spShiftVals(){ return { op:$('ssO').value, start:$('ssT0').value, closed:$('ssT1').value, f0:$('ssF0').value, f1:$('ssF1').value, e0:$('ssE0').value, e1:$('ssE1').value, reason:$('ssR').value.trim() }; }
+function spShiftEditAsk(key){ var r=(S.stp.shifts||[]).filter(function(x){return x.key===key})[0]; if(!r) return;
+  openSheet(spShiftForm('Edit shift',r,r.day)+'<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="ssB" onclick="spShiftEditGo(\''+esc(key)+'\')">Save</button></div>'); }
+function spShiftEditGo(key){ var m=spShiftVals(); if(!m.reason) return toast('Write the reason'); var r=(S.stp.shifts||[]).filter(function(x){return x.key===key})[0];
+  if(r&&r.status==='Open'&&m.closed===spDtLocal(r.closed)) delete m.closed; if(!m.closed) delete m.closed;
+  stpDo('stpShiftEdit',[key,m],'ssB','Save'); }
+function spShiftAddAsk(d){ openSheet(spShiftForm('Add a missed shift',null,d)+'<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="ssB" onclick="spShiftAddGo()">Add shift</button></div>'); }
+function spShiftAddGo(){ var m=spShiftVals(); if(!m.reason) return toast('Write the reason'); if(!m.op.trim()) return toast('Type the operator'); stpDo('stpShiftAdd',[m],'ssB','Add shift'); }
+function spEditsCard(E){ if(!E||!E.length) return '';
+  return '<div class="card"><div class="tname">Corrections made later</div><div class="rsub">Kept for the record — who changed what, and why</div>'+E.map(function(x){
+    return '<div class="sped"><div><b>'+esc(x.what)+' · '+esc(x.item)+'</b><span>'+esc(x.by)+' · '+esc(x.at)+'</span></div>'+(x.before?'<div class="rsub">Before: '+esc(x.before)+'</div>':'')+(x.after?'<div class="rsub">After: '+esc(x.after)+'</div>':'')+'<div class="rsub"><i>'+esc(x.why)+'</i></div></div>'; }).join('')+'</div>'; }
+/* v6.4 Meters page: edit a reading (Admin) */
+function mtrEditAsk(id){ var x=((S.mr||{}).list||[]).filter(function(r){return r.id===id})[0]; if(!x) return;
+  openSheet('<h3>Edit reading</h3><div class="rsub">'+esc(mtrTitle(S.mr.meter))+' · '+fmtD(x.date)+'</div>'+
+    '<div class="field two"><div><div class="label">Date</div><input class="inp" type="date" id="meD" value="'+x.date+'" max="'+S.data.todayIso+'"></div><div><div class="label">Time</div><input class="inp" id="meT" value="'+esc(x.time||'')+'" placeholder="e.g. 9:15 am"></div></div>'+
+    '<div class="field"><div class="label">Reading</div><input class="inp" inputmode="decimal" id="meV" value="'+x.reading+'"></div>'+
+    '<div class="field"><div class="label">Reason (required)</div><input class="inp" id="meR" placeholder="e.g. typed wrong"></div>'+
+    '<div class="sphint">The water and days columns are worked out again. Saved with your name; the old value is kept in the note and the edit history.</div>'+
+    '<div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" id="meB" onclick="mtrEditGo(\''+esc(id)+'\')">Save</button></div>'); }
+function mtrEditGo(id){ var r=$('meR').value.trim(); if(!r) return toast('Write the reason'); btnBusy('meB','Saving…');
+  call('editMeterReading',[S.pin,S.who,S.apin,id,S.mr.meter,S.mr.ym,{date:$('meD').value,time:$('meT').value,reading:$('meV').value,reason:r}],function(d){ closeSheet(); S.mr=d; toast(d.msg); renderMeterRep(); refreshAll(); },failBtn('meB','Save')); }
 /* ---------------------------------------------------------------- STP 3D view (manager only) — drawn on a canvas, live from the log */
 var SP3={};
 function stp3dStop(){ if(SP3.raf) cancelAnimationFrame(SP3.raf); SP3.raf=0; clearInterval(SP3.poll); }
