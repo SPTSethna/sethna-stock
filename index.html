@@ -676,6 +676,22 @@ html.hid *{animation-play-state:paused!important}
 .hlbar{height:6px;border-radius:4px;background:rgba(15,61,70,.10);overflow:hidden;margin-top:5px}.hlbar i{display:block;height:100%;border-radius:4px;background:#2E7D52}
 .hlbar i.w{background:#C9A24C}.hlbar i.b{background:#C0392B}
 .hlnote{font-size:13px;line-height:1.45;color:var(--muted);margin:2px 6px 0}
+/* v6.5 alerts */
+.alhome{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit}
+.albell{font-size:24px}.almain{flex:1;display:flex;flex-direction:column}.almain b{font-size:15px}.almain span{font-size:12.5px;color:var(--muted)}
+.alcount{background:#C0392B;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:2px 9px}.alchev{font-size:22px;color:var(--muted)}
+.alon .save{margin-top:12px;height:48px;background:#C9A24C;color:#0F3D46}.al-why{margin-top:10px;padding:9px 11px;border-radius:12px;background:rgba(201,162,76,.13);color:#8A5A12}
+.alrow .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-right:4px}.alrow .dot.r{background:#C0392B}.alrow .dot.y{background:#C9A24C}.alrow .dot.g{background:#2E7D52}.altime{text-align:right;white-space:nowrap;margin-left:8px}
+.alst{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.alrw{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid rgba(15,61,70,.08)}.alrw:first-of-type{border-top:0}
+.alins{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.alin{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;background:rgba(15,61,70,.05);border-radius:10px;padding:4px 8px}
+.alin input{font:inherit;font-size:13px;border:1px solid rgba(15,61,70,.18);border-radius:8px;padding:4px 6px;background:#fff;color:#0F3D46}.alin input.aln{width:52px}
+.alsw{position:relative;flex:none;width:44px;height:26px;margin-top:2px}.alsw input{opacity:0;width:0;height:0}.alsw i{position:absolute;inset:0;border-radius:13px;background:#c4ccca;transition:.2s}
+.alsw i:after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.alsw input:checked+i{background:#2E7D52}.alsw input:checked+i:after{left:21px}
+.alsel{max-width:46%;height:40px;font-size:13px}
+@media (prefers-color-scheme:dark){.alin input{background:#13303a;color:#E9EFEE;border-color:rgba(255,255,255,.15)}.al-why{color:#E2BE6A}}
+.alrow .rname{white-space:normal;line-height:1.3}.alins .chip{font-size:12px;padding:5px 10px;min-height:0}
+.allater{display:block;margin:8px auto 0;background:none;border:0;font:inherit;font-size:12.5px;color:var(--muted);text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -922,7 +938,7 @@ function renderHome(){
   $('view').innerHTML =
     '<div class="gsearch">'+svg('search',1.8).replace('<svg','<svg width="20" height="20"')+'<input id="gq" placeholder="Search any item…" oninput="S.gq=this.value;drawGlobal()" value="'+esc(S.gq||'')+'"></div>'+
     '<div id="gres"></div><div id="homeBody"><div class="hcolL">'+
-    soonHtml()+
+    soonHtml()+alHomeCard()+
     (usual.length ? '<div class="h2">Your usual</div><div class="uchips">'+usual.map(function(u){
         return '<button class="uchip" onclick="openItem(\''+jsq(u.cat)+'\',\''+jsq(u.n)+'\')">'+itemIco(u.cat,u.n,15)+esc(u.n)+'</button>'; }).join('')+'</div>' : '')+
     problemsBanner()+
@@ -1154,6 +1170,7 @@ function renderAdmin(){
   if (S.av==='wm') return renderWm();
   if (S.av==='vch') return renderVch();
   if (S.av==='health') return renderHealth();
+  if (S.av==='alerts') return renderAlAdmin();
   var low=[], due=[], attn=[], t=S.data.todayIso, soon=isoAdd(t,30);
   S.data.cats.forEach(function(c){ c.items.forEach(function(it){
     if (!c.asset && (it.st==='LOW'||it.st==='OUT')) low.push({c:c,it:it});
@@ -1191,7 +1208,7 @@ function renderAdmin(){
     '<div class="h2">Service due</div>'+li(due,function(x){ return '<div class="row"><div class="rmain"><div class="rname">'+esc(x.it.n)+' <span class="rsub">· '+esc(x.c.name)+'</span></div><div class="rsub '+(x.over?'late':'')+'">'+(x.over?'Overdue since ':'Due ')+esc(x.it.due)+'</div></div><span class="pill '+(x.over?'bad':'warn')+'">'+(x.over?'Overdue':'Soon')+'</span></div>'; })+
     '<div class="h2">Repair / not working</div>'+li(attn,function(x){ return '<div class="row"><div class="rmain"><div class="rname">'+esc(x.it.n)+' <span class="rsub">· '+esc(x.c.name)+'</span></div><div class="rsub">'+(x.it.rep?x.it.rep+' in repair':'')+(x.it.rep&&x.it.cond?' · ':'')+esc(x.it.cond)+'</div></div><span class="pill bad">Attention</span></div>'; })+
     '<div class="h2">Today — entries by staff ('+st.todayCount+')</div>'+(tb?'<div class="list">'+tb+'</div>':'<div class="card empty">No entries yet today.</div>')+
-    '<div class="lock"><button class="more" onclick="S.hl=null;S.av=\'health\';renderAdmin();window.scrollTo(0,0)">App health</button> <button class="more" onclick="adminLock()">Lock admin on this phone</button></div>';
+    '<div class="lock"><button class="more" onclick="S.hl=null;S.av=\'health\';renderAdmin();window.scrollTo(0,0)">App health</button> <button class="more" onclick="S.alAdm=null;S.av=\'alerts\';renderAdmin();window.scrollTo(0,0)">🔔 Alerts</button> <button class="more" onclick="adminLock()">Lock admin on this phone</button></div>';
 }
 function idx(c){ return S.data.cats.indexOf(c); }
 function loadSpend(){ if (S.spendLoading) return; S.spendLoading=true;
@@ -2968,7 +2985,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.4';
+var APP_VER='6.5';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -4126,6 +4143,86 @@ function perfInit(){ if(perfInit.d) return; perfInit.d=1;
   var scan=function(){ var l=document.querySelectorAll('#top,.spmap'); for(var i=0;i<l.length;i++) if(!l[i].__io){ l[i].__io=1; io.observe(l[i]); } };
   scan(); new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',perfInit); else perfInit();
+/* ---------------------------------------------------------------- v6.5 alerts (notifications) — add-on */
+var AL_FB='https://www.gstatic.com/firebasejs/10.12.2/';
+function alCan(){ return !hasServer && 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window; }
+function alIOSBrowser(){ return /iPhone|iPad/.test(navigator.userAgent) && !window.navigator.standalone; }
+function alDev(){ var u=navigator.userAgent; return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows desktop':/Mac/.test(u)?'Mac desktop':'Device'; }
+function alId(){ try{ return localStorage.getItem('spt_al_id')||''; }catch(e){ return ''; } }
+function alHomeCard(){ if(hasServer) return '';
+  if(alId() && typeof Notification!=='undefined' && Notification.permission==='granted'){
+    if(S.alN==null&&!S.alBusy){ S.alBusy=1; call('alertList',[S.pin,S.who,S.apin||''],function(r){ S.al=r; S.alN=r.open; S.alBusy=0; var c=$('alHome'); if(c) c.outerHTML=alHomeCard(); },function(){ S.alBusy=0; }); }
+    return '<button class="card alhome" id="alHome" onclick="go(\'alerts\')"><span class="albell">🔔</span><span class="almain"><b>Alerts</b><span>'+(S.alN?S.alN+' need action':'All clear · tap to see recent alerts')+'</span></span>'+(S.alN?'<span class="alcount">'+S.alN+'</span>':'')+'<span class="alchev">›</span></button>'; }
+  try{ if(+localStorage.getItem('spt_al_hide')>Date.now()) return ''; }catch(e){}
+  var why=!alCan()?(alIOSBrowser()?'On iPhone: tap Share → <b>Add to Home Screen</b>, then open the app from that icon.':'Open this app in <b>Chrome</b> (⋮ → Install app) to turn on alerts.'):'';
+  return '<div class="card alon" id="alHome"><div class="tname">🔔 Alerts on this '+(/desktop/.test(alDev())?'computer':'phone')+'</div><div class="rsub">Get a ring and vibration when a motor is left running, work is given to you, or a reading is due — even when the app is closed.</div>'+
+    (why?'<div class="rsub al-why">'+why+'</div>':'<button class="save" id="alOnB" onclick="alTurnOn()">Turn on alerts</button><div class="rsub" style="margin-top:8px">Your '+(/desktop/.test(alDev())?'browser':'phone')+' will ask <b>“Allow notifications?”</b> — tap <b>Allow</b>.</div>')+'<button class="allater" onclick="alLater()">Not now</button></div>'; }
+function alLater(){ try{ localStorage.setItem('spt_al_hide',String(Date.now()+7*864e5)); }catch(e){} var c=$('alHome'); if(c) c.outerHTML=''; toast('Hidden for 7 days — turn on alerts any time from the 🔔 page'); }
+function alLoad(src){ return new Promise(function(ok,no){ if(document.querySelector('script[src="'+src+'"]')) return ok(); var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=function(){ no(new Error('Could not load the alert service — check the internet')); }; document.head.appendChild(s); }); }
+function alCall(fn,args){ return new Promise(function(ok,no){ call(fn,args,ok,no); }); }
+function alTurnOn(){ var b=$('alOnB'); if(b){ b.disabled=true; b.textContent='Turning on…'; }
+  var fail=function(e){ toast((e&&e.message)||'Could not turn on alerts'); if(b){ b.disabled=false; b.textContent='Turn on alerts'; } };
+  Promise.resolve(Notification.requestPermission()).then(function(p){ if(p!=='granted') throw new Error('Notifications were not allowed — allow them in the phone settings, then try again');
+    return alCall('alertCfg',[S.pin]); }).then(function(cfg){ if(!cfg.ok) throw new Error('Alerts are not set up yet — the manager must finish the Firebase step');
+    S.alCfg=cfg; return alLoad(AL_FB+'firebase-app-compat.js').then(function(){ return alLoad(AL_FB+'firebase-messaging-compat.js'); }); })
+  .then(function(){ if(!firebase.apps.length) firebase.initializeApp(S.alCfg.web); return navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }); })
+  .then(function(reg){ return firebase.messaging().getToken({vapidKey:S.alCfg.vapid, serviceWorkerRegistration:reg}); })
+  .then(function(tok){ if(!tok) throw new Error('This phone did not give a notification ID — try again'); return alCall('alertRegister',[S.pin,S.who,S.apin||'',tok,alDev()]); })
+  .then(function(r){ try{ localStorage.setItem('spt_al_id',r.id); }catch(e){} toast(r.msg); S.alN=null; var c=$('alHome'); if(c) c.outerHTML=alHomeCard(); })
+  .catch(fail); }
+function alTest(id){ toast('Sending…'); call('alertTest',[S.pin,S.who,S.apin||'',id||alId()],function(r){ toast(r.msg); }); }
+var AL_ICON={motor:'🔴',ohnear:'⚠️',ohlow:'💧',shift:'⏱',kwh:'⚡',chem:'🧪',work:'🛠',low:'📦',noused:'📦',events:'📅',mtr:'📟',att:'🧾',taken:'📤',problems:'⚠️',req:'📝',dec:'📝',amc:'🔧',service:'🔧',projects:'📋',payments:'💳',wm:'🚰',summary:'🌙'};
+function alOpen(l){ var m={stp:function(){openStp();},work:function(){go('work');},req:function(){go('work');},low:function(){openLow('low');},recent:function(){go('recent');},entry:function(){go('entry');},cal:function(){go('cal');},prj:function(){openPrj();}}; (m[l]||function(){ go(S.isAdmin?'admin':'alerts'); })(); window.scrollTo(0,0); }
+function renderAlerts(){ var A=S.al;
+  if(!A){ $('view').innerHTML='<div class="card center"><div class="spin"></div>Loading alerts…</div>'; call('alertList',[S.pin,S.who,S.apin||''],function(r){ S.al=r; S.alN=r.open; if(S.tab==='alerts') renderAlerts(); }); return; }
+  var row=function(a){ return '<button class="row alrow" onclick="alOpen(\''+esc(a.link)+'\')"><span class="dot '+(a.status==='Open'?'r':a.level==='Urgent'?'g':'y')+'"></span><div class="rmain"><div class="rname">'+(/^[\u2600-\u27BF\uD83C-\uDBFF]/.test(a.title)?'':(AL_ICON[a.type]||'🔔')+' ')+esc(a.title)+'</div><div class="rsub">'+esc(a.body)+(a.n>1?' · sent '+a.n+'×':'')+'</div></div><span class="rsub altime">'+spT12(a.at)+(a.at.slice(0,10)!==S.data.todayIso?'<br>'+fmtD(a.at.slice(0,10),false):'')+'</span></button>'; };
+  var open=A.list.filter(function(a){return a.status==='Open'}), rest=A.list.filter(function(a){return a.status!=='Open'});
+  $('view').innerHTML='<div class="h2">🔔 Alerts</div>'+(!alId()&&!hasServer?(function(){ try{ localStorage.removeItem('spt_al_hide'); }catch(e){} return alHomeCard(); })():'')+(open.length?'<div class="rsub" style="margin:0 6px 6px;font-weight:700;letter-spacing:.1em">NEEDS ACTION</div><div class="list">'+open.map(row).join('')+'</div>':'<div class="card empty">Nothing needs action right now ✓</div>')+
+    '<div class="rsub" style="margin:14px 6px 6px;font-weight:700;letter-spacing:.1em">LAST 3 DAYS</div>'+(rest.length?'<div class="list">'+rest.map(row).join('')+'</div>':'<div class="card empty">No alerts in the last 3 days.</div>')+
+    (alId()?'<div class="lock"><button class="more" onclick="alTest()">Send a test alert to this '+(/desktop/.test(alDev())?'computer':'phone')+'</button> <button class="more" onclick="S.al=null;renderAlerts()">Refresh</button></div>':'');
+}
+(function(){ var r0=render; render=function(){ if(S.tab==='alerts'){ var v=$('view'); v.classList.remove('anim'); void v.offsetWidth; v.classList.add('anim'); return renderAlerts(); } return r0.apply(this,arguments); }; })();
+(function(){ var h=String(location.hash||''); if(!/^#al=/.test(h)) return; var l=h.slice(4); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+  var n=0, t=setInterval(function(){ if(S.data&&S.who){ clearInterval(t); alOpen(l); } else if(++n>60) clearInterval(t); },500); })();
+if(!hasServer&&'serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',function(e){ if(e.data&&e.data.al){ S.alN=null; S.al=null; if(S.tab==='alerts') renderAlerts(); alOpen(e.data.al); } });
+
+/* ---- Admin → Alerts */
+var AL_ROWS=[['STP & motors',[['motor','Motor not turned off in time','Staff every 2 min · you after 2 reminders'],['ohlow','Overhead tank low (20% / 00%)','STP staff + you'],['shift','STP shift left open','After the hours below · STP staff + you',{hrs:'Hours'}],['kwh','Energy reading missing at shift close','The person who closed it + you'],['chem','STP chemicals not used today','Hypoclhoride + TCCA · Bio Culture every 3 months',{t:'By'}]]],
+  ['Staff & work',[['work','Work assigned / overdue','The person assigned + you · overdue list at',{t:'At'}],['att','Attendance not entered','Supervisors + you',{t:'By'}],['mtr','Morning meter readings (DG + Cauvery)','Staff + you',{t:'By'}],['low','Low stock (no price)','Staff + you · also right after a stock entry',{t:'Daily at'}],['noused','No “Used” stock entry today','Staff + you',{t:'At'}],['events','Events','Everyone · that morning and the evening before',{t:'Morning',eve:'Evening'}]]],
+  ['Only you',[['taken','Items taken from store','Every Used / Given Out entry'],['problems','Problems not fixed','After the hours below',{hrs:'Hours'}],['req','Requests','New requests to you · decision to the person'],['amc','AMC visits','Days before',{t:'At',days:'Days'}],['service','Service due (STP periodic works + maintenance)','',{t:'At'}],['projects','Projects due','',{t:'At'}],['payments','Payments pending','No amounts are shown',{t:'At'}],['wm','Flat water meters','Upload reminder + not-working list after upload',{t:'Remind at'}],['summary','Evening summary','',{t:'At'}]]]];
+var AL_MOT=[['RW','Raw water'],['SP1','Sludge 1'],['SP2','Sludge 2'],['OH','Overhead (if no level)'],['F1','Filter 1'],['F2','Filter 2'],['DP','Dosing'],['GP','Garden'],['B1','Blower 1'],['B2','Blower 2'],['B3','Blower 3']];
+function renderAlAdmin(){ var A=S.alAdm;
+  if(!A){ $('view').innerHTML=backAdmin('home','Admin')+'<div class="card center"><div class="spin"></div>Loading alert settings…</div>'; call('alertAdmin',[S.pin,S.apin],function(r){ S.alAdm=r; if(S.tab==='admin'&&S.av==='alerts') renderAlAdmin(); }); return; }
+  var c=A.cfg, sw=function(k){ return '<label class="alsw"><input type="checkbox" id="alc_'+k+'"'+(c[k].on?' checked':'')+'><i></i></label>'; };
+  var inp=function(k,f,l){ return '<span class="alin">'+l+' <input id="alc_'+k+'_'+f+'" value="'+esc(c[k][f])+'" '+(/^(t|eve|from|to)$/.test(f)?'type="time"':'inputmode="numeric" class="aln"')+'></span>'; };
+  var st='<div class="card"><div class="tname">Status</div>'+
+    '<div class="alst"><span class="pill '+(A.fcm.sa&&A.fcm.web?'ok':'bad')+'">'+(A.fcm.sa&&A.fcm.web?'✓ Firebase connected':'✗ Firebase not set up')+'</span><span class="pill '+(A.timer?'ok':'warn')+'">'+(A.timer?'✓ Alert timer on':'Timer off')+'</span></div>'+
+    (A.lastRun?'<div class="rsub">Last check: '+esc(A.lastRun)+'</div>':'')+(A.lastErr?'<div class="rsub" style="color:var(--bad)">Last problem: '+esc(A.lastErr)+'</div>':'')+
+    '<div class="btns" style="margin-top:10px">'+(A.timer?'<button class="btn2" onclick="alAdm(\'alertStop\',[])">Stop timer</button>':'<button class="btn2 pri" onclick="alAdm(\'alertSetup\',[])">Turn on alert timer</button>')+'<button class="btn2" onclick="alTest(\'all\')">Send test to all</button></div></div>';
+  var sets=AL_ROWS.map(function(g){ return '<div class="card"><div class="tname">'+g[0]+'</div>'+g[1].map(function(r){ var k=r[0], ex=r[3]||{};
+    return '<div class="alrw"><div class="rmain"><div class="rname">'+r[1]+'</div>'+(r[2]?'<div class="rsub">'+r[2]+'</div>':'')+
+      (Object.keys(ex).length?'<div class="alins">'+Object.keys(ex).map(function(f){ return inp(k,f,ex[f]); }).join('')+'</div>':'')+
+      (k==='motor'?'<div class="rsub" style="margin-top:6px">Limits in minutes (0 = no alert). Overhead pumps use the tank level noted at ON.</div><div class="alins">'+AL_MOT.map(function(m){ return '<span class="alin">'+m[1]+' <input class="aln" inputmode="numeric" id="alm_'+m[0]+'" value="'+(c.motor.lim[m[0]]||0)+'"></span>'; }).join('')+'</div>':'')+
+      '</div>'+sw(k)+'</div>'; }).join('')+'</div>'; }).join('');
+  var quiet='<div class="card"><div class="tname">Night</div><div class="rsub">Between these times, day-shift staff get only urgent alerts for motors they switched on. Night-shift staff (from attendance) and you get everything.</div><div class="alins">'+inp('quiet','from','From')+inp('quiet','to','To')+'</div>'+
+    '<div class="rsub" style="margin-top:6px">On night shift tonight: <b>'+(A.night.length?A.night.map(esc).join(', '):'nobody marked yet')+'</b></div></div>';
+  var save='<button class="save" id="alSaveB" onclick="alSaveCfg()">Save alert settings</button>';
+  var GN={stp:'STP',work:'Work & stock',read:'Readings & attendance'};
+  var devs='<div class="card"><div class="tname">Phones & computers with alerts</div>'+(A.devs.length?A.devs.map(function(d){
+    return '<div class="alrw"><div class="rmain"><div class="rname">'+esc(d.name)+(d.role==='admin'?' <span class="pill ok">Admin · everything</span>':'')+'</div><div class="rsub">'+esc(d.dev)+' · last seen '+esc(d.seen||d.added||'')+(d.status!=='On'?' · <b style="color:var(--bad)">not reachable</b>':'')+'</div>'+
+      (d.role!=='admin'?'<div class="alins">'+Object.keys(GN).map(function(g){ return '<button class="chip'+(d.groups.indexOf(g)>=0?' on':'')+'" onclick="alGrp(\''+d.id+'\',\''+g+'\')">'+GN[g]+'</button>'; }).join('')+'</div>':'')+
+      '</div><button class="spedit" onclick="if(confirm(\'Remove this device? It will get no more alerts.\'))alAdm(\'alertSaveDevice\',[\''+d.id+'\',{remove:1}])">Remove</button></div>'; }).join(''):'<div class="rsub">No phones yet — each person opens the app and taps “Turn on alerts”.</div>')+'</div>';
+  var names='<div class="card"><div class="tname">Match app names to attendance</div><div class="rsub">Once only — so the app knows who is on night shift.</div>'+A.staff.map(function(n){
+    return '<div class="alrw"><div class="rmain"><div class="rname">'+esc(n)+'</div></div><select class="inp alsel" data-n="'+esc(n)+'"><option value="">'+(A.att.indexOf(n)>=0?'Same name':'— pick —')+'</option>'+A.att.map(function(a){ return '<option'+(A.names[n]===a?' selected':'')+'>'+esc(a)+'</option>'; }).join('')+'</select></div>'; }).join('')+
+    '<button class="btn2 full" style="margin-top:10px" onclick="alSaveNames()">Save names</button></div>';
+  $('view').innerHTML=backAdmin('home','Admin')+'<div class="h2">Alerts</div>'+st+sets+quiet+save+devs+names;
+}
+function alAdm(fn,args){ toast('Saving…'); call(fn,[S.pin,S.apin].concat(args),function(r){ S.alAdm=r; toast(r.msg||'Saved ✓'); renderAlAdmin(); },function(e){ toast((e&&e.message)||'Could not save'); }); }
+function alGrp(id,g){ var d=S.alAdm.devs.filter(function(x){return x.id===id})[0]; if(!d) return; var gs=d.groups.slice(), i=gs.indexOf(g); if(i>=0) gs.splice(i,1); else gs.push(g); alAdm('alertSaveDevice',[id,{groups:gs}]); }
+function alSaveCfg(){ var c={}; AL_ROWS.forEach(function(g){ g[1].forEach(function(r){ var k=r[0], o={on:$('alc_'+k).checked}; ['t','eve','hrs','days'].forEach(function(f){ var el=$('alc_'+k+'_'+f); if(el) o[f]=el.value; }); c[k]=o; }); });
+  c.motor.lim={}; AL_MOT.forEach(function(m){ c.motor.lim[m[0]]=$('alm_'+m[0]).value; }); c.quiet={from:$('alc_quiet_from').value,to:$('alc_quiet_to').value};
+  btnBusy('alSaveB'); call('alertSaveCfg',[S.pin,S.apin,c],function(r){ S.alAdm=r; toast(r.msg); renderAlAdmin(); },failBtn('alSaveB','Save alert settings')); }
+function alSaveNames(){ var m={}; [].forEach.call(document.querySelectorAll('.alsel'),function(s){ if(s.value) m[s.getAttribute('data-n')]=s.value; }); alAdm('alertSaveNames',[m]); }
 
 /* ------------------------------------------------------------ start */
 function start(){
