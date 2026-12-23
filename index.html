@@ -733,6 +733,33 @@ input[type=datetime-local].inp{min-width:0;width:100%;max-width:100%;box-sizing:
 
 /* v6.7 header logo: gold, no white box */
 .brandrow .mono{border:0!important;box-shadow:none!important;background-size:contain!important;filter:drop-shadow(0 0 8px rgba(226,190,106,.35))}
+/* v6.8 SOS, offline, party hall, renewals */
+.sosfab{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#F0574A,#B0271D);color:#fff;font:800 17px Poppins,sans-serif;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(240,87,74,.22),0 8px 20px rgba(0,0,0,.35);z-index:40;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sosfab:active{transform:scale(.94)}
+@media (min-width:900px){.sosfab{bottom:28px;right:28px}}
+.offban{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 10px);z-index:41;border:0;border-radius:999px;padding:10px 16px;background:#22313A;color:#fff;font:600 13px Poppins,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.3);max-width:calc(100% - 120px);cursor:pointer}
+.sosg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sosg button{border-radius:18px;padding:16px 10px;text-align:center;font:600 14px Poppins,sans-serif;border:1.5px solid rgba(15,61,70,.14);background:var(--card,#fff);color:inherit;cursor:pointer}
+.sosg button i{display:block;font-style:normal;font-size:30px;margin-bottom:6px}.sosg button small{display:block;font:500 11px Poppins,sans-serif;opacity:.7;margin-top:3px}
+.sosg button.x{border-color:#D23B2F;background:rgba(210,59,47,.08);color:#B0271D}
+.sospick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sospick button{padding:10px 15px;border-radius:999px;border:1.5px solid rgba(201,162,76,.6);background:transparent;font:600 14px Poppins,sans-serif;color:inherit;cursor:pointer}
+.sospick button.on{background:#0F3D46;border-color:#0F3D46;color:#fff}
+.sosHold{position:relative;overflow:hidden;width:100%;margin-top:16px;height:64px;border-radius:32px;border:0;background:#D23B2F;color:#fff;font:800 17px Poppins,sans-serif;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sosHold span{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.28)}.sosHold.off{background:#b9c3c2;pointer-events:none}
+.sosnums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.sosnum{display:block;padding:11px 10px;border-radius:12px;background:rgba(15,61,70,.07);font:600 13px Poppins,sans-serif;color:inherit;text-decoration:none}
+.soslive{border:2px solid #D23B2F}
+.sosresp{display:flex;gap:8px;margin-top:12px}.sosresp button{flex:1;padding:13px;border-radius:14px;font:700 14px Poppins,sans-serif;cursor:pointer;border:1.5px solid rgba(127,140,141,.5);background:transparent;color:inherit}
+.sosresp .g{background:#2E7D52;border-color:#2E7D52;color:#fff}.sosresp .on{box-shadow:0 0 0 3px rgba(46,125,82,.35)}.sosresp .n.on{background:rgba(127,140,141,.2)}
+.hcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:8px}.hcal .h{font:700 11px Poppins,sans-serif;opacity:.55;padding:4px 0}
+.hcal button{border:0;background:transparent;color:inherit;padding:8px 0;border-radius:10px;font:500 13px Poppins,sans-serif;cursor:pointer}.hcal button.p{background:#0F3D46;color:#E2BE6A;font-weight:700}.hcal button.r{box-shadow:inset 0 0 0 2px #D23B2F}.hcal button.t{outline:1.5px solid #C9A24C}
+.bk{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-top:1px solid rgba(15,61,70,.08);background:transparent;color:inherit;text-align:left;cursor:pointer}.card .bk:first-of-type{border-top:0}
+.bk .d{flex:none;width:52px;text-align:center;border-radius:12px;background:#0F3D46;color:#E2BE6A;padding:6px 0;font:700 18px Poppins,sans-serif;line-height:1.1}.bk .d small{display:block;font:600 9.5px Poppins,sans-serif;color:#fff;letter-spacing:.06em}
+.bk .d.r{background:#D23B2F;color:#fff}.bk .d.o{background:#E8A33D;color:#fff}
+.bk .m{flex:1;min-width:0}.bk .m b{display:block;font:600 14.5px Poppins,sans-serif}.bk .m>span{display:block;font-size:12.5px;opacity:.7}
+.pill2{flex:none;font:700 11px Poppins,sans-serif;padding:4px 10px;border-radius:999px;background:#FFF3D6;color:#8a6410}.pill2.ok{background:#E3F3EA;color:#2E7D52}.pill2.r{background:#FDECEA;color:#B0271D}
+.rbar{display:block;height:6px;border-radius:3px;background:rgba(127,140,141,.2);margin-top:6px;overflow:hidden}.rbar i{display:block;height:100%;background:#2E7D52}.rbar i.r{background:#D23B2F}.rbar i.o{background:#E8A33D}
+.hck{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:6px}.hck input{width:18px;height:18px;accent-color:#C9A24C}
+@media (prefers-color-scheme:dark){.sosnum{background:rgba(255,255,255,.07)}.sosg button.x{color:#FF8A80}.pill2{background:rgba(232,163,61,.18);color:#F2C374}.pill2.ok{background:rgba(46,125,82,.25);color:#8FD6AB}.pill2.r{background:rgba(210,59,47,.25);color:#FF9A90}}
 </style>
 </head>
 <body>
@@ -956,6 +983,7 @@ function render(){
   if (S.tab==='prj') return renderPrj();
   if (S.tab==='stp') return renderStp();
   if (S.tab==='pmp') return renderPmp();
+  if (S.tab==='sos') return renderSos();
   if (!S.cat) return renderHome();
   if (!S.item) return renderItems();
   return renderEntry();
@@ -1215,6 +1243,9 @@ function renderAdmin(){
   if (S.av==='alerts') return renderAlAdmin();
   if (S.av==='pmp') return renderPmpAdmin();
   if (S.av==='clr') return renderClr();
+  if (S.av==='hall') return renderHall();
+  if (S.av==='ren') return renderRen();
+  if (S.av==='sosadm') return renderSosAdmin();
   var low=[], due=[], attn=[], t=S.data.todayIso, soon=isoAdd(t,30);
   S.data.cats.forEach(function(c){ c.items.forEach(function(it){
     if (!c.asset && (it.st==='LOW'||it.st==='OUT')) low.push({c:c,it:it});
@@ -1245,6 +1276,9 @@ function renderAdmin(){
       '<button class="action" onclick="openStp()"><span class="ico">'+svg('drop')+'</span>STP log book</button>'+
       '<button class="action" onclick="openStp(\'3d\')"><span class="ico">'+svg('building')+'</span>STP 3D view</button>'+
       '<button class="action" onclick="pmSetup()"><span class="ico">'+svg('well')+'</span>Pumps &amp; borewells</button>'+
+      '<button class="action" onclick="S.hall=null;S.av=\'hall\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('cal')+'</span>Party hall</button>'+
+      '<button class="action" onclick="S.ren=null;S.av=\'ren\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('doc')+'</span>Renewals &amp; expiry</button>'+
+      '<button class="action" onclick="S.sosD=null;S.av=\'sosadm\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('alert')+'</span>SOS &amp; numbers</button>'+
       '<button class="action" onclick="S.av=\'events\';renderAdmin()"><span class="ico">'+svg('star')+'</span>Events</button>'+
       '<button class="action" onclick="S.av=\'recent\';renderAdmin()"><span class="ico">'+svg('list')+'</span>Recent entries</button>'+
       '<button class="action" onclick="refresh()"><span class="ico">'+svg('recycle')+'</span>Refresh data</button></div>'+
@@ -3031,7 +3065,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.7';
+var APP_VER='6.8';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -4209,12 +4243,13 @@ function perfInit(){ if(perfInit.d) return; perfInit.d=1;
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',perfInit); else perfInit();
 /* ---------------------------------------------------------------- v6.5 alerts (notifications) — add-on */
 var AL_FB='https://www.gstatic.com/firebasejs/10.12.2/';
-function alCan(){ return !hasServer && 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window; }
+function sfApp(){ try{ return !!(window.SFNative&&SFNative.isApp()); }catch(e){ return false; } }
+function alCan(){ if(sfApp()) return true; return !hasServer && 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window; }
 function alIOSBrowser(){ return /iPhone|iPad/.test(navigator.userAgent) && !window.navigator.standalone; }
-function alDev(){ var u=navigator.userAgent; return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows desktop':/Mac/.test(u)?'Mac desktop':'Device'; }
+function alDev(){ if(sfApp()) return 'Android app'; var u=navigator.userAgent; return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows desktop':/Mac/.test(u)?'Mac desktop':'Device'; }
 function alId(){ try{ return localStorage.getItem('spt_al_id')||''; }catch(e){ return ''; } }
 function alHomeCard(){ if(hasServer) return '';
-  if(alId() && typeof Notification!=='undefined' && Notification.permission==='granted'){
+  if(alId() && (sfApp() || (typeof Notification!=='undefined' && Notification.permission==='granted'))){
     if(S.alN==null) alBellLoad();
     return ''; }
   try{ if(+localStorage.getItem('spt_al_hide')>Date.now()) return ''; }catch(e){}
@@ -4225,6 +4260,7 @@ function alLater(){ try{ localStorage.setItem('spt_al_hide',String(Date.now()+7*
 function alLoad(src){ return new Promise(function(ok,no){ if(document.querySelector('script[src="'+src+'"]')) return ok(); var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=function(){ no(new Error('Could not load the alert service — check the internet')); }; document.head.appendChild(s); }); }
 function alCall(fn,args){ return new Promise(function(ok,no){ call(fn,args,ok,no); }); }
 function alTurnOn(){ var b=$('alOnB'); if(b){ b.disabled=true; b.textContent='Turning on…'; }
+  if(sfApp()) return sfTurnOn(b);
   var fail=function(e){ toast((e&&e.message)||'Could not turn on alerts'); if(b){ b.disabled=false; b.textContent='Turn on alerts'; } };
   Promise.resolve(Notification.requestPermission()).then(function(p){ if(p!=='granted') throw new Error('Notifications were not allowed — allow them in the phone settings, then try again');
     return alCall('alertCfg',[S.pin]); }).then(function(cfg){ if(!cfg.ok) throw new Error('Alerts are not set up yet — the manager must finish the Firebase step');
@@ -4236,7 +4272,7 @@ function alTurnOn(){ var b=$('alOnB'); if(b){ b.disabled=true; b.textContent='Tu
   .catch(fail); }
 function alTest(id,u){ toast('Sending…'); call('alertTest',[S.pin,S.who,S.apin||'',id||alId(),u?1:0],function(r){ toast(r.msg); if(S.tab==='admin'&&S.av==='alerts'){ S.alAdm=null; renderAlAdmin(); } }); }
 var AL_ICON={pump:'🔴',pumpnear:'⚠️',ohlvl:'💧',motor:'🔴',ohnear:'⚠️',ohlow:'💧',shift:'⏱',kwh:'⚡',chem:'🧪',work:'🛠',low:'📦',noused:'📦',events:'📅',mtr:'📟',att:'🧾',taken:'📤',problems:'⚠️',req:'📝',dec:'📝',amc:'🔧',service:'🔧',projects:'📋',payments:'💳',wm:'🚰',summary:'🌙'};
-function alOpen(l){ if(/^ring:/.test(l||'')){ var p=l.split(':'); return alRingAsk(p[1],p[2]); } var m={stp:function(){openStp();},work:function(){go('work');},req:function(){go('work');},low:function(){openLow('low');},recent:function(){go('recent');},entry:function(){go('entry');},cal:function(){go('cal');},prj:function(){openPrj();},pmp:function(){openPmp();}}; (m[l]||function(){ go(S.isAdmin?'admin':'alerts'); })(); window.scrollTo(0,0); }
+function alOpen(l){ if(l==='sosnew') return sosStart(); if(/^sos:/.test(l||'')) return sosOpen(l.slice(4)); if(l==='hall'||l==='ren'){ go('admin'); if(!S.isAdmin) return; S.av=l; return renderAdmin(); } if(/^ring:/.test(l||'')){ var p=l.split(':'); return alRingAsk(p[1],p[2]); } var m={stp:function(){openStp();},work:function(){go('work');},req:function(){go('work');},low:function(){openLow('low');},recent:function(){go('recent');},entry:function(){go('entry');},cal:function(){go('cal');},prj:function(){openPrj();},pmp:function(){openPmp();}}; (m[l]||function(){ go(S.isAdmin?'admin':'alerts'); })(); window.scrollTo(0,0); }
 function renderAlerts(){ var A=S.al;
   if(!A){ $('view').innerHTML='<div class="card center"><div class="spin"></div>Loading alerts…</div>'; call('alertList',[S.pin,S.who,S.apin||'',alId()],function(r){ S.al=r; S.alN=r.open; alBellUpd(); if(S.tab==='alerts') renderAlerts(); }); return; }
   var row=function(a){ return '<button class="row alrow" onclick="alOpen(\''+esc(a.link)+'\')"><span class="dot '+(a.status==='Open'?'r':a.level==='Urgent'?'g':'y')+'"></span><div class="rmain"><div class="rname">'+(/^[\u2600-\u27BF\uD83C-\uDBFF]/.test(a.title)?'':(AL_ICON[a.type]||'🔔')+' ')+esc(a.title)+'</div><div class="rsub">'+esc(a.body)+(a.n>1?' · sent '+a.n+'×':'')+'</div></div><span class="rsub altime">'+spT12(a.at)+(a.at.slice(0,10)!==S.data.todayIso?'<br>'+fmtD(a.at.slice(0,10),false):'')+'</span><span class="alx" role="button" aria-label="Clear" onclick="event.stopPropagation();alClr(\''+a.id+'\')">✕</span></button>'; };
@@ -4477,6 +4513,209 @@ function clrGo(keys){ var p=$('clrP').value.trim(), t=$('clrT').value.trim();
     if(S.tab==='admin'&&S.av==='clr') renderClr();
     openSheet('<h3>Done ✓</h3><div class="rsub">'+r.done.map(function(d){ return esc(d.n)+': '+d.rows+' rows'; }).join('<br>')+'</div><div class="btns"><a class="btn2" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open backup</a><button class="btn2 pri" onclick="closeSheet()">OK</button></div>'); },
     function(){ b.disabled=false; b.textContent='Delete'; }); }
+
+/* ================================================================ v6.8 add-ons: Android app bridge, offline entries, SOS, party hall, renewals */
+/* ---- Android app (Sethna Facility): alerts register with the app's own alarm ID; widget gets the server address + PIN */
+function sfTurnOn(b){ var n=0, fail=function(m){ toast(m); if(b){ b.disabled=false; b.textContent='Turn on alerts'; } };
+  (function wait(){ var tok=''; try{ tok=SFNative.getToken()||''; }catch(e){}
+    if(!tok){ if(++n>20) return fail('The app did not get an alert ID yet — check the internet and try again'); return setTimeout(wait,500); }
+    call('alertRegister',[S.pin,S.who,S.apin||'',tok,'Android app'],function(r){ try{ localStorage.setItem('spt_al_id',r.id); localStorage.setItem('spt_al_tok',tok); }catch(e){} toast(r.msg); S.alN=null; var c=$('alHome'); if(c) c.outerHTML=alHomeCard(); alBellLoad(); },function(e){ fail((e&&e.message)||'Could not turn on alerts'); }); })(); }
+function sfAutoReg(){ if(!sfApp()||!S.pin||!S.who||!alId()) return; var t='', old=''; try{ t=SFNative.getToken()||''; old=localStorage.getItem('spt_al_tok')||''; }catch(e){}
+  if(!t||t===old) return;                                   // the phone got a new alert ID → register it again quietly
+  call('alertRegister',[S.pin,S.who,S.apin||'',t,'Android app'],function(r){ try{ localStorage.setItem('spt_al_id',r.id); localStorage.setItem('spt_al_tok',t); }catch(e){} },function(){}); }
+function sfAuth(){ if(!sfApp()||!S.pin) return; try{ SFNative.setAuth(window.SPT_API||'',S.pin); }catch(e){} }
+(function(){ var o=showWho; showWho=function(){ var r=o.apply(this,arguments); try{ sfAuth(); sosFabShow(); setTimeout(sfAutoReg,3000); }catch(e){} return r; }; })();
+
+/* ---- offline: motor / pump ON-OFF, tank levels, daily checks and shift start/close are kept on the phone and sent later with their real time */
+var OFFQ_FN=['stpToggle','pmpToggle','stpNoteLevel','stpSaveCheck','stpStartShift','stpCloseShift','stpOhNotFull'];
+function offQ(){ try{ return JSON.parse(localStorage.getItem('spt_offq')||'[]')||[]; }catch(e){ return []; } }
+function offQSet(q){ try{ localStorage.setItem('spt_offq',JSON.stringify(q)); }catch(e){} offBanner(); }
+function offNow(){ var d=new Date(), p=function(n){ return ('0'+n).slice(-2); }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+function offBanner(){ var q=offQ(), b=$('offBan');
+  if(!q.length){ if(b) b.remove(); return; }
+  if(!b){ document.body.insertAdjacentHTML('beforeend','<button id="offBan" class="offban" onclick="offFlush(true)"></button>'); b=$('offBan'); }
+  b.innerHTML='📴 '+q.length+' entr'+(q.length===1?'y':'ies')+' waiting to send'+(navigator.onLine?' · tap to send now':' · no signal'); }
+apiCall=function(fn,args,ok,fail,tries,at){
+  var queueIt=function(){ var q=offQ(); q.push({fn:fn,args:args,at:offNow()}); offQSet(q); toast('📴 No signal — saved on this phone. It will be sent automatically ✓'); };
+  if(!at && navigator.onLine===false && OFFQ_FN.indexOf(fn)>=0) return queueIt();
+  var body=at?{fn:fn,args:args||[],at:at}:{fn:fn,args:args||[]};
+  fetch(window.SPT_API,{method:'POST',body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(j&&j.ok) ok(j.data); else fail({message:(j&&j.error)||'Server error'}); })
+    .catch(function(){
+      if((tries||0)<1) return setTimeout(function(){ apiCall(fn,args,ok,fail,1,at); },1200);
+      if(!at && OFFQ_FN.indexOf(fn)>=0) return queueIt();
+      fail({message:navigator.onLine?'Could not reach the server — try again':'No internet connection', net:1});
+    });
+};
+var OFF_BUSY=0;
+function offFlush(byTap){ var q=offQ(); if(!q.length||OFF_BUSY||!window.SPT_API) return; if(navigator.onLine===false){ if(byTap) toast('Still no signal — it will send when the signal is back'); return; }
+  OFF_BUSY=1; var sent=0, bad=[];
+  (function next(){ var q2=offQ(); if(!q2.length){ OFF_BUSY=0; offBanner();
+      if(sent||bad.length){ toast((sent?'✓ '+sent+' saved entr'+(sent===1?'y':'ies')+' sent':'')+(bad.length?(sent?' · ':'')+bad.length+' could not be saved: '+bad[0]:'')); S.stp=null; try{ if(S.tab==='stp'&&typeof openStp==='function') openStp(); else if(S.tab==='pmp'&&typeof openPmp==='function') openPmp(); }catch(e){} }
+      return; }
+    var it=q2[0];
+    apiCall(it.fn,it.args,function(){ sent++; q2.shift(); offQSet(q2); next(); },function(e){
+      if(e&&e.net){ OFF_BUSY=0; offBanner(); return; }                   // signal gone again → try later
+      bad.push(String((e&&e.message)||'error').replace(/^Error:\s*/,'')); q2.shift(); offQSet(q2); next(); },1,it.at);
+  })(); }
+window.addEventListener('online',function(){ offFlush(); });
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') offFlush(); });
+setInterval(function(){ if(offQ().length) offFlush(); },30000);
+setTimeout(function(){ offBanner(); offFlush(); },2500);
+
+/* ---- SOS */
+var SOS_T={fire:['🔥','Fire',1],med:['🚑','Medical',1],theft:['🥷','Theft',1],lift:['🛗','Lift stuck'],power:['⚡','No electricity'],leak:['💧','Water leak'],sec:['🚗','Security issue','sup'],other:['⚠️','Other']};
+var SOS_ORDER=['fire','med','theft','lift','power','leak','sec','other'];
+var SOS_PL={lift:['Block B/C/D lift','Block A/E lift'],any:['Block A','Block B','Block C','Block D','Block E','Basement','Terrace','STP','Party hall','Gate','Garden']};
+function sosFabShow(){ var f=$('sosFab'), on=!!(S.data&&S.who&&S.pin&&S.tab==='entry'&&!S.cat&&!S.item);
+  if(on&&!f){ document.body.insertAdjacentHTML('beforeend','<button id="sosFab" class="sosfab" aria-label="Emergency SOS" onclick="sosStart()">SOS</button>'); }
+  else if(f) f.style.display=on?'':'none'; }
+(function(){ var v=$('view'); if(v&&window.MutationObserver) new MutationObserver(function(){ sosFabShow(); }).observe(v,{childList:true}); })();
+function sosStart(){ S.sosT=null; S.sosP=''; S.sosNote=''; S.sosId=null; go('sos'); window.scrollTo(0,0); }
+function sosOpen(id){ S.sosId=id; S.sosD=null; go('sos'); window.scrollTo(0,0); }
+function sosLoad(cb){ call('sosGet',[S.pin,S.who,S.apin||'',S.sosId||''],function(r){ S.sosD=r; if(cb) cb(); else if(S.tab==='sos') renderSos(); }); }
+function sosNums(){ return ((S.sosD&&S.sosD.nums)||[{n:'Fire',tel:'101'},{n:'Ambulance',tel:'108'},{n:'Police',tel:'112'}]).map(function(x){ return '<a class="sosnum" href="tel:'+esc(x.tel)+'">📞 '+esc(x.n)+' <b>'+esc(x.tel)+'</b></a>'; }).join(''); }
+function renderSos(){
+  if(!S.sosD){ $('view').innerHTML='<div class="card center"><div class="spin"></div>Loading SOS…</div>'; return sosLoad(); }
+  if(S.sosId) return renderSosLive();
+  var D=S.sosD, back='<button class="back" onclick="'+(S.sosT?'S.sosT=null;renderSos()':'go(\'entry\')')+'">‹</button>';
+  if(!S.sosT){
+    var open=D.list.filter(function(s){ return s.status==='Open'; });
+    $('view').innerHTML='<div class="h2">'+back+' 🆘 Emergency SOS</div>'+
+      (open.length?'<div class="list">'+open.map(sosRow).join('')+'</div>':'')+
+      '<div class="card"><div class="tname">What is happening?</div><div class="sosg">'+SOS_ORDER.map(function(k){ var t=SOS_T[k];
+        return '<button class="'+(t[2]===1?'x':'')+'" onclick="S.sosT=\''+k+'\';S.sosP=\'\';renderSos()"><i>'+t[0]+'</i>'+t[1]+(t[2]===1?'<small>everyone · day &amp; night</small>':k==='lift'?'<small>B/C/D or A/E</small>':k==='sec'?'<small>security supervisor</small>':'')+'</button>'; }).join('')+'</div></div>'+
+      '<div class="card"><div class="tname">Emergency numbers · tap to call</div><div class="sosnums">'+sosNums()+'</div></div>'+
+      (D.list.length>open.length?'<div class="h2" style="font-size:14px">Last 30 days</div><div class="list">'+D.list.filter(function(s){ return s.status!=='Open'; }).slice(0,10).map(sosRow).join('')+'</div>':'');
+    return; }
+  var t=SOS_T[S.sosT], pl=S.sosT==='lift'?SOS_PL.lift:SOS_PL.any;
+  var who=t[2]===1?'Security supervisor, all staff and the Facility Manager — day and night':t[2]==='sup'?'Security supervisor only':(D.night?'Security supervisor now (night) · staff &amp; manager too if nobody answers in 5 min':'Security supervisor, all staff and the Facility Manager');
+  $('view').innerHTML='<div class="h2">'+back+' '+t[0]+' '+t[1]+'</div><div class="card"><div class="tname">'+(S.sosT==='lift'?'Which lift?':'Where?')+'</div><div class="sospick">'+
+    pl.map(function(p){ return '<button class="'+(S.sosP===p?'on':'')+'" onclick="S.sosNote=($(\'sosN\')||{}).value||\'\';S.sosP=\''+p+'\';renderSos()">'+p+'</button>'; }).join('')+'</div>'+
+    '<div class="tname" style="margin-top:14px">Note (optional)</div><input class="inp" id="sosN" maxlength="150" placeholder="'+(S.sosT==='leak'?'e.g. near lift, ceiling dripping':S.sosT==='lift'?'e.g. 2 people inside':'Short note')+'" value="'+esc(S.sosNote||'')+'">'+
+    '<button class="sosHold'+(S.sosP?'':' off')+'" id="sosHold">'+(S.sosP?'HOLD 2 SEC TO SEND SOS':'Choose '+(S.sosT==='lift'?'the lift':'where')+' first')+'<span id="sosFill"></span></button>'+
+    '<div class="rsub" style="margin-top:10px"><b>Goes to:</b> '+who+(D.sup&&D.sup.length?' · supervisor: '+esc(D.sup.join(', ')):'')+'</div></div>'+
+    '<div class="card"><div class="tname">Emergency numbers · tap to call</div><div class="sosnums">'+sosNums()+'</div></div>';
+  if(S.sosP) sosHoldWire($('sosHold')); }
+function sosHoldWire(b){ var tm=null, f=$('sosFill'), stop=function(){ clearTimeout(tm); tm=null; if(f){ f.style.transition='none'; f.style.width='0'; } };
+  var start=function(e){ if(e) e.preventDefault(); if(tm) return; if(f){ f.style.transition='width 2s linear'; f.style.width='100%'; } tm=setTimeout(function(){ tm=null; sosCountdown(); },2000); };
+  b.addEventListener('pointerdown',start); ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ b.addEventListener(ev,function(){ if(tm) stop(); }); });
+  b.addEventListener('contextmenu',function(e){ e.preventDefault(); }); }
+function sosCountdown(){ try{ if(navigator.vibrate) navigator.vibrate(200); }catch(e){} S.sosNote=($('sosN')||{}).value||''; var n=5;
+  openSheet('<h3>Sending SOS in <span id="sosCd">5</span>…</h3><div class="rsub">'+SOS_T[S.sosT][0]+' '+SOS_T[S.sosT][1]+' — '+esc(S.sosP)+'</div><div class="btns"><button class="btn2" onclick="sosCancel()">Cancel</button><button class="btn2 spdel" onclick="sosGo()">Send now</button></div>');
+  S.sosCdT=setInterval(function(){ n--; var c=$('sosCd'); if(c) c.textContent=n; if(n<=0) sosGo(); },1000); }
+function sosCancel(){ clearInterval(S.sosCdT); closeSheet(); toast('SOS cancelled'); }
+function sosGo(){ clearInterval(S.sosCdT); closeSheet();
+  if(navigator.onLine===false) return sosNoNet();
+  toast('Sending SOS…');
+  call('sosSend',[S.pin,S.who,S.apin||'',S.sosT,S.sosP,S.sosNote||''],function(r){ S.sosD=r; S.sosId=r.cur&&r.cur.id; toast(r.msg); renderSos(); window.scrollTo(0,0); },function(e){ if(e&&e.net) return sosNoNet(); onErr(e); }); }
+function sosNoNet(){ var nums=(S.sosD&&S.sosD.nums)||[], m=nums.filter(function(x){ return /manager|supervisor/i.test(x.n); })[0]||nums[3]||null, txt='SOS '+(SOS_T[S.sosT]||['',''])[1]+' — '+S.sosP+' — '+S.who+(S.sosNote?' — '+S.sosNote:'');
+  openSheet('<h3>📴 No internet</h3><div class="rsub">The SOS could not be sent through the app. Call or send an SMS now:</div><div class="sosnums" style="margin-top:12px">'+(m?'<a class="sosnum" href="tel:'+esc(m.tel)+'">📞 Call '+esc(m.n)+'</a><a class="sosnum" href="sms:'+esc(m.tel)+'?body='+encodeURIComponent(txt)+'">💬 SMS '+esc(m.n)+'</a>':'')+sosNums()+'</div><div class="btns"><button class="btn2" onclick="closeSheet()">Close</button></div>'); }
+function sosRow(s){ var t=SOS_T[s.type]||SOS_T.other, g=s.resp.filter(function(r){ return r.a==='going'; }).length;
+  return '<button class="row" onclick="sosOpen(\''+s.id+'\')"><span class="dot '+(s.status==='Open'?'r':'g')+'"></span><div class="rmain"><div class="rname">'+t[0]+' '+t[1]+' — '+esc(s.place)+'</div><div class="rsub">'+esc(s.by)+' · '+spT12(s.at)+(s.at.slice(0,10)!==S.data.todayIso?' '+fmtD(s.at.slice(0,10)):'')+(s.status==='Open'?' · '+g+' going':' · resolved by '+esc(s.resBy))+'</div></div><span class="pill '+(s.status==='Open'?'bad':'ok')+'">'+(s.status==='Open'?'OPEN':'Done')+'</span></button>'; }
+function renderSosLive(){ var D=S.sosD, s=D.cur||(D.list.filter(function(x){ return x.id===S.sosId; })[0]);
+  if(!s){ $('view').innerHTML='<div class="card empty">SOS not found</div>'; return; }
+  var t=SOS_T[s.type]||SOS_T.other, mine=s.resp.filter(function(r){ return r.n===S.who; })[0], open=s.status==='Open';
+  $('view').innerHTML='<div class="h2"><button class="back" onclick="S.sosId=null;S.sosT=null;renderSos()">‹</button> '+t[0]+' SOS · '+t[1]+'</div>'+
+    '<div class="card'+(open?' soslive':'')+'"><div class="tname" style="'+(open?'color:#C0392B':'')+'">'+t[0]+' '+t[1].toUpperCase()+' — '+esc(s.place)+'</div><div class="rsub">Sent by '+esc(s.by)+' · '+spT12(s.at)+(s.note?' · “'+esc(s.note)+'”':'')+(s.to==='sup'?' · sent to the security supervisor'+(s.esc?' · then everyone at '+spT12(s.esc):''):'')+'</div>'+
+    (open?'<div class="sosresp"><button class="g'+(mine&&mine.a==='going'?' on':'')+'" onclick="sosAns(\'going\')">✓ I\'m going</button><button class="n'+(mine&&mine.a==='cant'?' on':'')+'" onclick="sosAns(\'cant\')">Can\'t come</button></div>':'')+
+    '<div class="rsub" style="margin-top:12px;line-height:1.8"><b>Responding</b><br>'+(s.resp.length?s.resp.map(function(r){ return (r.a==='going'?'🟢 ':'⚪ ')+esc(r.n)+' — '+(r.a==='going'?'going':'can\'t come')+' · '+spT12(r.t); }).join('<br>'):'Nobody yet')+'</div>'+
+    (open?'<button class="save" style="margin-top:12px" onclick="sosResolveAsk()">Mark resolved…</button>':'<div class="rsub" style="margin-top:10px">✓ Resolved by '+esc(s.resBy)+' · '+spT12(s.resAt)+(s.resNote?' · '+esc(s.resNote):'')+'</div>')+'</div>'+
+    '<div class="card"><div class="tname">Emergency numbers · tap to call</div><div class="sosnums">'+sosNums()+'</div></div>';
+  clearTimeout(S.sosRT); if(open) S.sosRT=setTimeout(function(){ if(S.tab==='sos'&&S.sosId===s.id) sosLoad(); },15000); }
+function sosAns(a){ call('sosRespond',[S.pin,S.who,S.apin||'',S.sosId,a],function(r){ S.sosD=r; toast(r.msg); renderSos(); }); }
+function sosResolveAsk(){ openSheet('<h3>Mark this SOS resolved?</h3><div class="field"><div class="label">What happened (optional)</div><input class="inp" id="sosRN" maxlength="200" placeholder="e.g. lift reset, people out safely"></div><div class="btns"><button class="btn2" onclick="closeSheet()">Cancel</button><button class="btn2 pri" onclick="sosResolveGo()">Resolved ✓</button></div>'); }
+function sosResolveGo(){ var n=$('sosRN').value; closeSheet(); call('sosResolve',[S.pin,S.who,S.apin||'',S.sosId,n],function(r){ S.sosD=r; toast(r.msg); renderSos(); }); }
+function renderSosAdmin(){ var D=S.sosD;
+  if(!D){ $('view').innerHTML=backAdmin('home','Admin')+'<div class="card center"><div class="spin"></div>Loading…</div>'; S.sosId=null; return sosLoad(function(){ if(S.tab==='admin'&&S.av==='sosadm') renderSosAdmin(); }); }
+  var nums=D.nums.slice(); while(nums.length<8) nums.push({n:'',tel:''});
+  $('view').innerHTML=backAdmin('home','Admin')+'<div class="h2">🆘 SOS &amp; emergency numbers</div>'+
+    '<div class="card"><div class="tname">Security supervisor (from attendance)</div><div class="rsub">'+(D.sup.length?esc(D.sup.join(', ')):'Nobody marked “Security Supervisor” in Attendance Staff')+' · gets every SOS, day and night. When he leaves, add the Left date in attendance as usual.</div></div>'+
+    '<div class="card"><div class="tname">Emergency numbers (tap-to-call on the SOS screen)</div>'+nums.map(function(x,i){ return '<div class="field two"><div><input class="inp" id="snn'+i+'" placeholder="Name e.g. Lift AMC" value="'+esc(x.n)+'"></div><div><input class="inp" id="snt'+i+'" inputmode="tel" placeholder="Number" value="'+esc(x.tel)+'"></div></div>'; }).join('')+
+    '<button class="save" onclick="sosNumsSave()">Save numbers</button><div class="rsub" style="margin-top:6px">Put the Facility Manager first with “Manager” in the name — it is used for “Call / SMS” when there is no internet.</div></div>'+
+    '<div class="h2" style="font-size:14px">SOS log · last 30 days</div>'+(D.list.length?'<div class="list">'+D.list.map(sosRow).join('')+'</div>':'<div class="card empty">No SOS in the last 30 days.</div>'); }
+function sosNumsSave(){ var l=[]; for(var i=0;i<8;i++){ var n=$('snn'+i), t=$('snt'+i); if(n&&t&&n.value.trim()&&t.value.trim()) l.push({n:n.value.trim(),tel:t.value.trim()}); }
+  call('sosSetNums',[S.pin,S.apin,l],function(r){ S.sosD.nums=r.nums; toast(r.msg); renderSosAdmin(); }); }
+
+/* ---- Party hall bookings (manager only) */
+function t12(v){ if(!v) return ''; var h=+v.slice(0,2), m=v.slice(3,5); return ((h%12)||12)+':'+m+(h<12?' am':' pm'); }
+function hallLoad(cb){ call('hallList',[S.pin,S.apin],function(r){ S.hall=r; if(cb) cb(); }); }
+function renderHall(){ if(!S.hall){ $('view').innerHTML=backAdmin('home','Admin')+'<div class="card center"><div class="spin"></div>Loading bookings…</div>'; return hallLoad(function(){ if(S.av==='hall') renderHall(); }); }
+  var H=S.hall, t=H.today, m=S.hallM||t.slice(0,7), y=+m.slice(0,4), mo=+m.slice(5,7), first=m+'-01', d0=new Date(Date.UTC(y,mo-1,1)), off=(d0.getUTCDay()+6)%7, days=new Date(Date.UTC(y,mo,0)).getUTCDate();
+  var by={}; H.list.forEach(function(b){ if(b.status==='Booked') (by[b.date]=by[b.date]||[]).push(b); });
+  var cells=''; for(var i=0;i<off;i++) cells+='<div></div>';
+  for(var d=1;d<=days;d++){ var iso=m+'-'+('0'+d).slice(-2), bk=by[iso]||[], cl=bk.some(function(b){ return b.clash; });
+    cells+='<button class="'+(bk.length?'p':'')+(cl?' r':'')+(iso===t?' t':'')+'" onclick="'+(bk.length?'hallEdit(\''+bk[0].id+'\')':'hallNew(\''+iso+'\')')+'">'+d+'</button>'; }
+  var up=H.list.filter(function(b){ return b.date>=t||(b.depPaid&&!b.refunded); });
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  $('view').innerHTML=backAdmin('home','Admin')+'<div class="h2">🎉 Party hall</div>'+
+    '<div class="card"><div class="mhead"><button class="back" onclick="S.hallM=hallMv(-1);renderHall()">‹</button><b>'+MN[mo-1]+' '+y+'</b><button class="back" onclick="S.hallM=hallMv(1);renderHall()">›</button></div>'+
+    '<div class="hcal">'+['M','T','W','T','F','S','S'].map(function(w){ return '<div class="h">'+w+'</div>'; }).join('')+cells+'</div>'+
+    (H.list.some(function(b){ return b.clash; })?'<div class="rsub" style="margin-top:8px;color:#C0392B">🔴 Two bookings overlap — check the ones marked Clash</div>':'')+'</div>'+
+    '<div class="card"><div class="tname">Upcoming'+(up.length?' ('+up.length+')':'')+'</div>'+(up.length?up.map(hallRow).join(''):'<div class="rsub" style="padding:10px 0">No bookings yet.</div>')+
+    '<button class="save" style="margin-top:12px" onclick="hallNew()">+ New booking</button><div class="rsub" style="margin-top:8px">Only you can see this · housekeeping only get “clean the hall” reminders (date and time)</div></div>'; }
+function hallMv(n){ var m=S.hallM||S.hall.today.slice(0,7), y=+m.slice(0,4), mo=+m.slice(5,7)+n; while(mo<1){ mo+=12; y--; } while(mo>12){ mo-=12; y++; } return y+'-'+('0'+mo).slice(-2); }
+function hallRow(b){ var pill=b.status==='Cancelled'?['','Cancelled']:b.clash?['r','Clash']:b.depPaid&&!b.refunded&&b.date<S.hall.today?['','Refund pending']:(b.ch!==''&&!b.chPaid)?['','Charges due']:b.depPaid?['ok','Deposit paid']:['','Booked'];
+  var dd=b.date.slice(8,10).replace(/^0/,''), mn=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][+b.date.slice(5,7)-1];
+  return '<button class="bk" onclick="hallEdit(\''+b.id+'\')"><span class="d">'+dd+'<small>'+mn+'</small></span><span class="m"><b>'+esc(b.flat)+' · '+esc(b.name)+'</b><span>'+t12(b.from)+'–'+t12(b.to)+(b.purpose?' · '+esc(b.purpose):'')+'</span></span><span class="pill2 '+pill[0]+'">'+pill[1]+'</span></button>'; }
+function hallNew(date){ hallForm({date:date||'',from:'18:00',to:'22:00',flat:'',name:'',purpose:'',ch:'',chPaid:false,dep:'',depPaid:false,refunded:'',note:'',status:'Booked'}); }
+function hallEdit(id){ var b=S.hall.list.filter(function(x){ return x.id===id; })[0]; if(b) hallForm(b); }
+function hallForm(b){ S.hb=b;
+  openSheet('<h3>'+(b.id?'Hall booking':'New hall booking')+'</h3>'+
+    '<div class="field two"><div><div class="label">Flat</div><input class="inp" id="hbF" value="'+esc(b.flat)+'" placeholder="B-704" autocapitalize="characters"></div><div><div class="label">Resident</div><input class="inp" id="hbN" value="'+esc(b.name)+'" placeholder="Name"></div></div>'+
+    '<div class="field"><div class="label">Date</div><input class="inp" type="date" id="hbD" value="'+esc(b.date)+'"></div>'+
+    '<div class="field two"><div><div class="label">From</div><input class="inp" type="time" id="hbA" value="'+esc(b.from)+'"></div><div><div class="label">To</div><input class="inp" type="time" id="hbB" value="'+esc(b.to)+'"></div></div>'+
+    '<div class="field"><div class="label">Purpose</div><input class="inp" id="hbP" value="'+esc(b.purpose)+'" placeholder="Birthday, pooja, meeting…"></div>'+
+    '<div class="field two"><div><div class="label">Charges ₹</div><input class="inp" id="hbC" inputmode="numeric" value="'+esc(b.ch)+'"><label class="hck"><input type="checkbox" id="hbCP"'+(b.chPaid?' checked':'')+'> paid</label></div>'+
+    '<div><div class="label">Deposit ₹</div><input class="inp" id="hbE" inputmode="numeric" value="'+esc(b.dep)+'"><label class="hck"><input type="checkbox" id="hbEP"'+(b.depPaid?' checked':'')+'> paid</label></div></div>'+
+    '<div class="field"><div class="label">Deposit refunded on (leave empty if not yet)</div><input class="inp" type="date" id="hbR" value="'+esc(b.refunded)+'"></div>'+
+    '<div class="field"><div class="label">Note</div><input class="inp" id="hbX" value="'+esc(b.note)+'"></div>'+
+    (b.id?'<label class="hck" style="margin:4px 0 8px"><input type="checkbox" id="hbZ"'+(b.status==='Cancelled'?' checked':'')+'> Booking cancelled</label>':'')+
+    '<div class="rsub">Reminders: you 1 day before · housekeeping “clean the hall” 1 day before</div>'+
+    '<div class="btns">'+(b.id?'<button class="btn2 spdel" onclick="hallDelAsk()">Delete</button>':'<button class="btn2" onclick="closeSheet()">Cancel</button>')+'<button class="btn2 pri" id="hbS" onclick="hallSaveGo()">Save</button></div>'); }
+function hallSaveGo(){ var v=function(i){ return ($(i)||{}).value||''; }, ck=function(i){ return !!($(i)&&$(i).checked); };
+  var b={id:S.hb.id||'',flat:v('hbF'),name:v('hbN'),date:v('hbD'),from:v('hbA'),to:v('hbB'),purpose:v('hbP'),ch:v('hbC'),chPaid:ck('hbCP'),dep:v('hbE'),depPaid:ck('hbEP'),refunded:v('hbR'),note:v('hbX'),status:ck('hbZ')?'Cancelled':'Booked'};
+  var s=$('hbS'); s.disabled=true; s.textContent='Saving…';
+  call('hallSave',[S.pin,S.who,S.apin,b],function(r){ closeSheet(); S.hall=r; toast(r.msg); if(S.tab==='admin'&&S.av==='hall') renderHall(); else if(S.tab==='cal') renderCal(); },function(e){ s.disabled=false; s.textContent='Save'; onErr(e); }); }
+function hallDelAsk(){ if(!confirm('Delete this booking?')) return; call('hallDel',[S.pin,S.apin,S.hb.id],function(r){ closeSheet(); S.hall=r; toast(r.msg); if(S.av==='hall') renderHall(); }); }
+
+/* ---- Renewals & expiry (manager only) */
+function renLoad(cb){ call('renList',[S.pin,S.apin],function(r){ S.ren=r; if(cb) cb(); }); }
+function renderRen(){ if(!S.ren){ $('view').innerHTML=backAdmin('home','Admin')+'<div class="card center"><div class="spin"></div>Loading…</div>'; return renLoad(function(){ if(S.av==='ren') renderRen(); }); }
+  var L=S.ren.list;
+  $('view').innerHTML=backAdmin('home','Admin')+'<div class="h2">📅 Renewals &amp; expiry</div><div class="card">'+(L.length?L.map(renRow).join(''):'<div class="rsub" style="padding:8px 0">Add licences, certificates, insurance and AMC contracts. The app reminds you 30, 7 and 1 day before they expire.</div>')+
+    '<button class="save" style="margin-top:12px" onclick="renForm({})">+ Add renewal</button><div class="rsub" style="margin-top:8px">Ideas: lift licence (each lift), fire NOC, building insurance, DG pollution certificate, STP consent (KSPCB), water tests, AMC contracts</div></div>'; }
+function renRow(r){ var d=r.days, c=d==null?'':d<=7?'r':d<=30?'o':'', big=d==null?'–':d<0?'!':d>90?Math.round(d/30):d, sm=d==null?'':d<0?'EXPIRED':d>90?'MONTHS':d===1?'DAY':'DAYS';
+  var pct=d==null?0:Math.max(4,Math.min(100,100-d/3.65));
+  return '<button class="bk" onclick="renForm(S.ren.list.filter(function(x){return x.id===\''+r.id+'\';})[0])"><span class="d '+c+'">'+big+'<small>'+sm+'</small></span><span class="m"><b>'+esc(r.item)+'</b><span>Expires '+fmtDN(r.exp)+(r.auth?' · '+esc(r.auth):'')+'</span><i class="rbar"><i class="'+c+'" style="width:'+pct+'%"></i></i></span></button>'; }
+function renForm(r){ S.rn=r||{};
+  openSheet('<h3>'+(r.id?esc(r.item):'Add renewal')+'</h3>'+
+    '<div class="field"><div class="label">What is it</div><input class="inp" id="rnI" value="'+esc(r.item||'')+'" placeholder="e.g. Lift licence — B/C/D"></div>'+
+    '<div class="field"><div class="label">Authority / vendor</div><input class="inp" id="rnA" value="'+esc(r.auth||'')+'" placeholder="e.g. Electrical Inspectorate"></div>'+
+    '<div class="field"><div class="label">Expires on</div><input class="inp" type="date" id="rnE" value="'+esc(r.exp||'')+'"></div>'+
+    '<div class="field"><div class="label">Note</div><input class="inp" id="rnN" value="'+esc(r.note||'')+'" placeholder="policy no., file location…"></div>'+
+    (r.id?'<div class="rsub">'+(r.last?'Last renewed '+fmtDN(r.last)+' · ':'')+'Reminders 30, 7 and 1 day before</div>':'')+
+    '<div class="btns">'+(r.id?'<button class="btn2 spdel" onclick="renDelAsk()">Remove</button><button class="btn2" onclick="renRenewAsk()">✓ Renewed</button>':'<button class="btn2" onclick="closeSheet()">Cancel</button>')+'<button class="btn2 pri" onclick="renSaveGo()">Save</button></div>'); }
+function renSaveGo(){ var v=function(i){ return ($(i)||{}).value||''; };
+  call('renSave',[S.pin,S.who,S.apin,{id:S.rn.id||'',item:v('rnI'),auth:v('rnA'),exp:v('rnE'),note:v('rnN')}],function(r){ closeSheet(); S.ren=r; toast(r.msg); if(S.av==='ren') renderRen(); }); }
+function renRenewAsk(){ openSheet('<h3>Renewed ✓</h3><div class="rsub">'+esc(S.rn.item)+' — what is the new expiry date?</div><div class="field"><input class="inp" type="date" id="rnNE"></div><div class="btns"><button class="btn2" onclick="renForm(S.rn)">Back</button><button class="btn2 pri" onclick="renRenewGo()">Save</button></div>'); }
+function renRenewGo(){ call('renRenewed',[S.pin,S.who,S.apin,S.rn.id,$('rnNE').value],function(r){ closeSheet(); S.ren=r; toast(r.msg); if(S.av==='ren') renderRen(); }); }
+function renDelAsk(){ if(!confirm('Remove this from the renewals list?')) return; call('renDel',[S.pin,S.apin,S.rn.id],function(r){ closeSheet(); S.ren=r; toast(r.msg); if(S.av==='ren') renderRen(); }); }
+
+/* ---- Calendar: hall bookings and renewals on the manager's calendar */
+instances=(function(o){ return function(from,to){ var out=o(from,to); if(!S.isAdmin||!S.apin) return out; var t=S.data.todayIso;
+  if(S.hall) S.hall.list.forEach(function(b){ if(b.status!=='Booked'||b.date<from||b.date>to) return;
+    out.push({kind:'hall',id:b.id,title:'🎉 Party hall · '+b.flat,sub:t12(b.from)+'–'+t12(b.to)+(b.purpose?' · '+b.purpose:''),start:b.date,end:b.date,status:b.date<t?'Done':b.date===t?'Ongoing':'Pending',staff:[],clash:b.clash}); });
+  if(S.ren) S.ren.list.forEach(function(r){ if(!r.exp||r.exp<from||r.exp>to) return;
+    out.push({kind:'ren',id:r.id,title:'📅 '+r.item+' expires',sub:r.auth||'',start:r.exp,end:r.exp,status:r.exp<t?'Overdue':r.exp===t?'Ongoing':'Pending',staff:[]}); });
+  return out; }; })(instances);
+instRow=(function(o){ return function(x){ if(x.kind!=='hall'&&x.kind!=='ren') return o(x); S.inst.push(x); var i=S.inst.length-1;
+  return '<button class="job'+(x.status==='Overdue'?' over':'')+(x.status==='Done'?' isdone':'')+'" onclick="openInst('+i+')"><span class="bar" style="background:'+(x.kind==='hall'?'#8E6BBF':'#C0392B')+'"></span><div class="rmain"><div class="rname">'+esc(x.title)+'</div><div class="rsub">'+fmtD(x.start)+(x.sub?' · '+esc(x.sub):'')+'</div></div><span class="pill '+(x.clash?'bad':x.kind==='hall'?'gold':x.status==='Overdue'?'bad':'neutral')+'">'+(x.clash?'Clash':x.kind==='hall'?'Hall':'Renewal')+'</span></button>'; }; })(instRow);
+openInst=(function(o){ return function(i){ var x=S.inst[i]; if(x&&x.kind==='hall') return hallEdit(x.id); if(x&&x.kind==='ren') return renForm(S.ren.list.filter(function(r){ return r.id===x.id; })[0]||{}); return o(i); }; })(openInst);
+renderCal=(function(o){ return function(){ var r=o.apply(this,arguments);
+  if(S.isAdmin&&S.apin&&!S.calX){ S.calX=1; var n=0, done=function(){ if(++n===2&&S.tab==='cal') o(); }; hallLoad(done); renLoad(done); }
+  return r; }; })(renderCal);
 /* ============================================================ v6.6 phone BACK button / back swipe
    Android back (button or swipe) and the browser ← now step back inside the app:
    a pop-up open → it closes · an inner page → the page before · the first page → "Press back again to close".
