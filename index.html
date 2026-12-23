@@ -3065,7 +3065,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.8';
+var APP_VER='6.8.1';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -4465,7 +4465,7 @@ function alBellPut(){ if(hasServer||!S.who) return; var h=$('hello'); if(!h||$('
   h.insertAdjacentHTML('beforeend','<button class="albl" id="alBell" aria-label="Alerts" onclick="alBellGo()">'+AL_BELL+'<b id="alBellN" style="display:none"></b></button>'); alBellUpd();
   if(S.alN==null) alBellLoad(); }
 function alBellUpd(){ var b=$('alBellN'); if(!b) return; var n=+S.alN||0; b.textContent=n>9?'9+':String(n); b.style.display=n?'':'none'; }
-function alBellLoad(){ if(hasServer||!S.who||!S.pin||S.alBusy) return; S.alBusy=1; S.alAt=Date.now();
+function alBellLoad(){ if(hasServer||!S.who||S.alBusy) return; S.alBusy=1; S.alAt=Date.now();
   call('alertList',[S.pin,S.who,S.apin||'',alId()],function(r){ S.alBusy=0; S.al=r; S.alN=r.open; alBellUpd(); if(S.tab==='alerts') renderAlerts(); },function(){ S.alBusy=0; }); }
 function alBellGo(){ S.al=null; go('alerts'); window.scrollTo(0,0); }
 (function(){ var o=showWho; showWho=function(){ var r=o.apply(this,arguments); try{ alBellPut(); }catch(e){} return r; }; })();
@@ -4520,10 +4520,10 @@ function sfTurnOn(b){ var n=0, fail=function(m){ toast(m); if(b){ b.disabled=fal
   (function wait(){ var tok=''; try{ tok=SFNative.getToken()||''; }catch(e){}
     if(!tok){ if(++n>20) return fail('The app did not get an alert ID yet — check the internet and try again'); return setTimeout(wait,500); }
     call('alertRegister',[S.pin,S.who,S.apin||'',tok,'Android app'],function(r){ try{ localStorage.setItem('spt_al_id',r.id); localStorage.setItem('spt_al_tok',tok); }catch(e){} toast(r.msg); S.alN=null; var c=$('alHome'); if(c) c.outerHTML=alHomeCard(); alBellLoad(); },function(e){ fail((e&&e.message)||'Could not turn on alerts'); }); })(); }
-function sfAutoReg(){ if(!sfApp()||!S.pin||!S.who||!alId()) return; var t='', old=''; try{ t=SFNative.getToken()||''; old=localStorage.getItem('spt_al_tok')||''; }catch(e){}
+function sfAutoReg(){ if(!sfApp()||!S.who||!alId()) return; var t='', old=''; try{ t=SFNative.getToken()||''; old=localStorage.getItem('spt_al_tok')||''; }catch(e){}
   if(!t||t===old) return;                                   // the phone got a new alert ID → register it again quietly
   call('alertRegister',[S.pin,S.who,S.apin||'',t,'Android app'],function(r){ try{ localStorage.setItem('spt_al_id',r.id); localStorage.setItem('spt_al_tok',t); }catch(e){} },function(){}); }
-function sfAuth(){ if(!sfApp()||!S.pin) return; try{ SFNative.setAuth(window.SPT_API||'',S.pin); }catch(e){} }
+function sfAuth(){ if(!sfApp()||!S.who) return; try{ SFNative.setAuth(window.SPT_API||'',S.pin||''); }catch(e){} }
 (function(){ var o=showWho; showWho=function(){ var r=o.apply(this,arguments); try{ sfAuth(); sosFabShow(); setTimeout(sfAutoReg,3000); }catch(e){} return r; }; })();
 
 /* ---- offline: motor / pump ON-OFF, tank levels, daily checks and shift start/close are kept on the phone and sent later with their real time */
@@ -4568,7 +4568,7 @@ setTimeout(function(){ offBanner(); offFlush(); },2500);
 var SOS_T={fire:['🔥','Fire',1],med:['🚑','Medical',1],theft:['🥷','Theft',1],lift:['🛗','Lift stuck'],power:['⚡','No electricity'],leak:['💧','Water leak'],sec:['🚗','Security issue','sup'],other:['⚠️','Other']};
 var SOS_ORDER=['fire','med','theft','lift','power','leak','sec','other'];
 var SOS_PL={lift:['Block B/C/D lift','Block A/E lift'],any:['Block A','Block B','Block C','Block D','Block E','Basement','Terrace','STP','Party hall','Gate','Garden']};
-function sosFabShow(){ var f=$('sosFab'), on=!!(S.data&&S.who&&S.pin&&S.tab==='entry'&&!S.cat&&!S.item);
+function sosFabShow(){ var f=$('sosFab'), on=!!(S.data&&S.who&&S.tab==='entry'&&!S.cat&&!S.item);
   if(on&&!f){ document.body.insertAdjacentHTML('beforeend','<button id="sosFab" class="sosfab" aria-label="Emergency SOS" onclick="sosStart()">SOS</button>'); }
   else if(f) f.style.display=on?'':'none'; }
 (function(){ var v=$('view'); if(v&&window.MutationObserver) new MutationObserver(function(){ sosFabShow(); }).observe(v,{childList:true}); })();
