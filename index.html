@@ -786,6 +786,7 @@ input[type=datetime-local].inp{min-width:0;width:100%;max-width:100%;box-sizing:
 #stpPrint .tg.on{background:#E3F2E6;color:#1E6B34}#stpPrint .tg.off{background:#FBE5E3;color:#A3271D}
 #stpPrint .rr{color:#A3271D}
 #stpPrint .spnote{border:0!important;background:none!important;padding:0!important;font-weight:400!important;margin-top:4px}
+.sptl .sptly{margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
@@ -3091,7 +3092,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.9';
+var APP_VER='6.9.1';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -4784,7 +4785,23 @@ function stpHoHtml(){ var P=S.stp, L=P&&P.ho; if(!L||!L.length) return '';
     (fin.length?'<div class="hlab">AT HANDOVER</div><div class="rsub">'+fin.join(' · ')+'</div>':'')+'</div>'; }
 function stpHoPut(){ var o=$('spHo'); if(o) o.remove(); if(S.tab!=='stp'||(S.sv||'live')!=='live') return; var h=stpHoHtml(); if(!h) return;
   var t=document.querySelector('#view .sptabs'); if(t) t.insertAdjacentHTML('afterend',h); }
-renderStpLive=(function(o){ return function(){ var r=o.apply(this,arguments); try{ stpHoPut(); }catch(e){} return r; }; })(renderStpLive);
+/* 6.9.1: the big handover card is replaced by "Last 24 hours" in the entries list at the bottom of Live */
+function stpPrevLoad(){ var P=S.stp; if(!P||!P.cur) return; var pd=isoAdd(P.cur.day,-1), c=S.stpPrev;
+  if(c&&c.day===pd&&Date.now()-c.at<120000) return; if(S.stpPrevBusy) return; S.stpPrevBusy=1;
+  call('stpGet',stpArgs().concat([pd]),function(r){ S.stpPrevBusy=0; S.stpPrev={day:pd,at:Date.now(),ev:(r&&r.day===pd&&r.events)||[]};
+    var tl=document.querySelector('#view .sptl'); if(tl&&S.tab==='stp'&&(S.sv||'live')==='live'&&S.stp) tl.outerHTML=stpTimeline(S.stp.events,true); },function(){ S.stpPrevBusy=0; }); }
+renderStpLive=(function(o){ return function(){ var r=o.apply(this,arguments); try{ stpPrevLoad(); }catch(e){} return r; }; })(renderStpLive);
+stpTimeline=(function(o){ return function(ev,live){
+  if(!live) return o.apply(this,arguments);
+  var P=S.stp, c=S.stpPrev, pd=P&&P.cur?isoAdd(P.cur.day,-1):'', cut='';
+  try{ var n=P.now, t=new Date(Date.UTC(+n.slice(0,4),+n.slice(5,7)-1,+n.slice(8,10),+n.slice(11,13),+n.slice(14,16))-864e5); cut=t.toISOString().slice(0,16).replace('T',' '); }catch(e){}
+  var prev=c&&c.day===pd?c.ev.filter(function(e){ return !cut||e.t>=cut; }):[];
+  var h=o.call(this,ev,true).replace("Today's entries",'Last 24 hours');
+  if(!ev.length) h=h.replace('>Nothing yet<','>Nothing yet today<');
+  if(prev.length){ var y=o.call(this,prev,false).replace(/<button class="spedit"[^>]*>Edit<\/button>/g,'');
+    var rows=y.slice(y.indexOf('</div>')+6, y.lastIndexOf('</div>'));
+    h=h.slice(0,h.lastIndexOf('</div>'))+'<div class="sptly">Before 7 am · night &amp; yesterday</div>'+rows+'</div>'; }
+  return h; }; })(stpTimeline);
 
 /* ---------------- Clean daily log page (landscape) — used by the day PDF and the yearly book */
 function spTag(a){ var on=a==='ON'||a==='OPEN'; return '<span class="tg '+(on?'on':'off')+'">'+esc(a)+'</span>'; }
