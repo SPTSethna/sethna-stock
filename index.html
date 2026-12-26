@@ -787,6 +787,27 @@ input[type=datetime-local].inp{min-width:0;width:100%;max-width:100%;box-sizing:
 #stpPrint .rr{color:#A3271D}
 #stpPrint .spnote{border:0!important;background:none!important;padding:0!important;font-weight:400!important;margin-top:4px}
 .sptl .sptly{margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tmchip{display:inline-flex;align-items:center;gap:6px;font:600 11px Poppins,sans-serif;padding:3px 10px;border-radius:20px;margin-left:8px;vertical-align:middle;letter-spacing:.02em}
+.tmchip.live{background:rgba(46,160,90,.16);color:#2E9B57}.tmchip.live i{width:7px;height:7px;border-radius:50%;background:#4CC27A;box-shadow:0 0 0 3px rgba(76,194,122,.25)}
+.tmchip.chk{background:rgba(230,150,40,.16);color:#D08A22}.tmchip.off{background:rgba(140,140,140,.16);color:var(--muted)}
+@media (prefers-color-scheme:dark){.tmchip.live{color:#4CC27A}}
+.tmrow{display:flex;gap:16px;align-items:center;margin-top:8px}.tmsvg{flex:none;color:var(--text)}
+.tminf{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.tmpct{font:700 40px var(--serif);line-height:1;color:#C9A85C}.tmpct.low{color:#E0603C}
+.tml1{font-weight:600;font-size:14px}
+.tmwarn{padding:10px 12px;border-radius:12px;background:rgba(230,150,40,.10);border:1px solid rgba(230,150,40,.35);font-size:13px;line-height:1.45}
+.tmoff{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--line);font-size:13px;line-height:1.45}
+.tmauto{margin-top:10px;text-align:center}
+.tmwave{animation:tmw 6s linear infinite}.tmwave2{animation:tmw 9s linear infinite reverse}
+@keyframes tmw{from{transform:translateX(0)}to{transform:translateX(-38px)}}
+.tmsvg.full .tmrim{filter:drop-shadow(0 0 4px rgba(76,194,122,.8))}
+@media (prefers-reduced-motion:reduce){.tmwave,.tmwave2{animation:none}}
+.tmhs{display:flex;justify-content:space-between;align-items:center;gap:10px}.tmhs .tmchip{margin-left:0;font-size:12.5px;padding:5px 12px}
+.tmgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tmgrid div{background:var(--line);border-radius:12px;padding:9px 11px}
+.tmgrid span{display:block;font-size:11px;color:var(--muted)}.tmgrid b{font-size:15px}
+.tmac{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.tmac div{text-align:center;border-radius:10px;padding:6px 0;background:var(--line)}
+.tmac div.w{background:rgba(62,142,208,.25)}.tmac span{display:block;font-size:10.5px;color:var(--muted)}.tmac b{font-size:13px}
+.tmev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.tmev span{color:var(--muted);font-size:12px}.tmev i{grid-column:1/-1;color:var(--sub);font-style:normal;font-size:12px}
 </style>
 </head>
 <body>
@@ -1273,6 +1294,7 @@ function renderAdmin(){
   if (S.av==='hall') return renderHall();
   if (S.av==='ren') return renderRen();
   if (S.av==='sosadm') return renderSosAdmin();
+  if (S.av==='tankm') return renderTankAdmin();
   var low=[], due=[], attn=[], t=S.data.todayIso, soon=isoAdd(t,30);
   S.data.cats.forEach(function(c){ c.items.forEach(function(it){
     if (!c.asset && (it.st==='LOW'||it.st==='OUT')) low.push({c:c,it:it});
@@ -1306,6 +1328,7 @@ function renderAdmin(){
       '<button class="action" onclick="S.hall=null;S.av=\'hall\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('cal')+'</span>Party hall</button>'+
       '<button class="action" onclick="S.ren=null;S.av=\'ren\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('doc')+'</span>Renewals &amp; expiry</button>'+
       '<button class="action" onclick="S.sosD=null;S.av=\'sosadm\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('alert')+'</span>SOS &amp; numbers</button>'+
+      '<button class="action" onclick="S.tmH=null;S.av=\'tankm\';renderAdmin();window.scrollTo(0,0)"><span class="ico">'+svg('drop')+'</span>Tank meter</button>'+
       '<button class="action" onclick="S.av=\'events\';renderAdmin()"><span class="ico">'+svg('star')+'</span>Events</button>'+
       '<button class="action" onclick="S.av=\'recent\';renderAdmin()"><span class="ico">'+svg('list')+'</span>Recent entries</button>'+
       '<button class="action" onclick="refresh()"><span class="ico">'+svg('recycle')+'</span>Refresh data</button></div>'+
@@ -3092,7 +3115,7 @@ var WX_LAT=13.0256, WX_LNG=77.6510;
 function drawDate(){ var w=S.wx, fest=festival(); $('today').innerHTML=esc(S.data.today)+(fest&&fest.greet?' · '+esc(fest.greet):'')+(w&&w.temp!=null?'<span class="tchip" onclick="wxInfo()" style="cursor:pointer">'+wxIcon(w)+Math.round(w.temp)+'°C</span>':''); }
 // The forecast code can say "showers" for the hour even when it is sunny right now,
 // so rain is shown only when rain is actually falling (measured in the last 15 minutes).
-var APP_VER='6.9.1';
+var APP_VER='7.0';
 function realCode(c){ var code=+c.weather_code||0, pr=+c.precipitation||0, cc=c.cloud_cover==null?50:+c.cloud_cover;
   if (pr>=0.5 && cc>=60) return wxRain(code)?code:61;             // only real, steady rain
   if (wxRain(code)) return cc>=80?3:cc>=40?2:1;
@@ -4858,6 +4881,80 @@ stpPrintDay=function(R,d,ev,before,sh,ck,head){
     '<div class="spsig"><span>Operator(s)</span><span>Facility Manager</span></div></div>'; };
 /* the daily log and the yearly book print in landscape; the periodic works register stays portrait */
 stpPrintOut=(function(o){ return function(html){ var r=o.apply(this,arguments); try{ if(/sppL/.test(html)){ setPage('landscape'); var el=$('stpPrint'); if(el) el.classList.add('land'); } }catch(e){} return r; }; })(stpPrintOut);
+/* ===================================================================== v7.0 — overhead tank level meter (Option C: rooftop tank on the building) */
+function tmS(){ return (S.stp&&S.stp.tm)||null; }
+function tmMins(){ var T=tmS(); if(!T||T.mins==null) return null; return T.mins+Math.floor((Date.now()-(S.stpT0||Date.now()))/60000); }
+function tmAgo(m){ return m==null?'':m<1?'just now':m===1?'1 min ago':m<60?m+' min ago':Math.floor(m/60)+' h '+(m%60)+' m ago'; }
+function tmLitres(p){ return '≈ '+Math.round(35000*p/100).toLocaleString('en-IN')+' L of 35,000 L'; }
+/* the drawing: gold line-art water tank on the building; the water moves gently */
+function tmTankSvg(p,mode){ /* mode: 'ok' | 'off' | 'chk' */
+  var top=14, h=86, wy=p==null?top+h:top+h*(1-Math.max(0,Math.min(100,p))/100), low=p!=null&&p<=20, full=p!=null&&p>=100;
+  var c1=low?'#F6A04D':'#6FD0F5', c2=low?'#C2412D':'#145C9A', rim=full&&mode==='ok'?'#4CC27A':'#C9A85C', id='tm'+Math.random().toString(36).slice(2,7);
+  var wave=function(y,a){ var d='M0 '+y; for(var x=0;x<=152;x+=19) d+=' Q '+(x+9.5)+' '+(y+((x/19)%2?a:-a))+' '+(x+19)+' '+y; return d+' V 120 H 0 Z'; };
+  var water=p==null||mode==='chk'?'':'<g clip-path="url(#'+id+'c)"><g class="tmwave"><path d="'+wave(wy,3.2)+'" fill="url(#'+id+'g)" opacity="'+(mode==='off'?.55:1)+'"/></g><g class="tmwave2"><path d="'+wave(wy+2,2.4)+'" fill="'+c1+'" opacity=".3"/></g></g>';
+  return '<svg class="tmsvg'+(full&&mode==='ok'?' full':'')+'" width="120" height="165" viewBox="0 0 120 165" aria-hidden="true"><defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient><clipPath id="'+id+'c"><rect x="22" y="14" width="76" height="86" rx="6"/></clipPath></defs>'+
+    '<rect x="22" y="14" width="76" height="86" rx="6" fill="rgba(255,255,255,.04)"/>'+water+
+    [1,2,3,4].map(function(i){ var y=100-86*i/5; return '<line x1="22" x2="98" y1="'+y+'" y2="'+y+'" stroke="currentColor" stroke-opacity=".16" stroke-dasharray="3 3"/>'; }).join('')+
+    '<rect class="tmrim" x="22" y="14" width="76" height="86" rx="6" fill="none" stroke="'+rim+'" stroke-width="2"/><path d="M18 14 H102" stroke="'+rim+'" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M30 100 V112 M90 100 V112 M30 112 H90" stroke="#C9A85C" stroke-width="2"/><rect x="14" y="112" width="92" height="50" fill="none" stroke="#C9A85C" stroke-opacity=".55" stroke-width="1.5"/>'+
+    [0,1,2,3,4,5].map(function(i){ return '<rect x="'+(22+i*14)+'" y="120" width="8" height="8" fill="none" stroke="#C9A85C" stroke-opacity=".5"/><rect x="'+(22+i*14)+'" y="136" width="8" height="8" fill="none" stroke="#C9A85C" stroke-opacity=".5"/>'; }).join('')+
+    (mode==='chk'?'<text x="60" y="66" text-anchor="middle" font-size="30" font-weight="700" fill="#F0A23C" font-family="Poppins,sans-serif">?</text>':p!=null?'<text x="60" y="64" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".6" font-family="Playfair Display,Georgia,serif">'+(mode==='off'?'~':'')+p+'%</text>':'')+'</svg>'; }
+
+/* the meter's level wins while it is live; otherwise the old way (last reading + estimate) */
+spOhtNow=(function(o){ return function(){ var T=tmS(); if(T&&T.ok&&T.lvl!=null){ var run=['OH1','OH2'].filter(spOn)[0]; return {pct:T.lvl,est:false,at:T.at,run:run,live:true}; } return o.apply(this,arguments); }; })(spOhtNow);
+
+stpOhtCard=function(){ var O=S.stp.oht||{}, L=O.last, now=spOhtNow(), F=(O.fills||[]).slice(0,5), A=O.avg||{}, T=tmS();
+  var run=['OH1','OH2'].filter(spOn)[0], on=T&&T.on, live=on&&T.live, chk=live&&T.status==='CHECK', off=on&&!T.live, ok=live&&T.ok;
+  var badge=!on?'':ok?'<span class="tmchip live"><i></i>LIVE METER</span>':chk?'<span class="tmchip chk">⚠ CHECK METER</span>':'<span class="tmchip off">METER OFFLINE</span>';
+  var h='<div class="card spoht"><div class="tname">Overhead tank '+badge+'</div>';
+  if(chk) h+='<div class="tmrow">'+tmTankSvg(null,'chk')+'<div class="tminf"><div class="tmwarn"><b>Level meter reading doesn’t make sense</b>'+(T.why?' ('+esc(T.why)+')':'')+'. No number is shown.<br>Look at the Seagull meter in the basement office and tap the level when you switch a pump.</div></div></div>';
+  else if(now){ var nxt=now.pct<100?Math.min(100,now.pct+20):null;
+    h+='<div class="tmrow">'+tmTankSvg(now.pct,ok?'ok':(now.est?'off':'ok'))+'<div class="tminf"><div class="tmpct'+(now.pct<=20?' low':'')+'">'+(now.est?'~':'')+now.pct+'%</div><div class="tml1">'+tmLitres(now.pct)+'</div>'+
+      '<div class="rsub">'+(ok?'level meter · checked '+tmAgo(tmMins()):now.est?'estimate · last reading '+L.lvl+'% at '+spT12(L.t):'meter reading at '+spT12(L.t)+(L.t.slice(0,10)!==stpNow().slice(0,10)?' · '+fmtD(L.t.slice(0,10)):''))+'</div>';
+    if(run){ var av=A[run], left=av?Math.ceil((100-now.pct)/20)*av.per20:0;
+      h+='<div class="sprun">● '+esc(spEq(run).n)+' filling'+(ok?(nxt?' → next step '+nxt+'%':' · FULL — switch OFF'):(av&&now.pct<100?' · usually full in about '+spDur(left):''))+'</div>'; }
+    h+='</div></div>'; }
+  else h+='<div class="rsub">No level yet. When an overhead tank pump is switched ON or OFF, tap the level shown on the meter (00 · 20 · 40 · 60 · 80 · 100).</div>';
+  if(off) h+='<div class="tmoff">The meter has not sent anything for 15+ minutes'+(T.seen?' (last '+spT12(T.seen)+')':'')+'. Until it comes back, tap the level as before when switching a pump.</div>';
+  var ks=Object.keys(A); if(ks.length) h+='<div class="spohta">'+ks.map(function(k){ return '<span><b>'+esc(spEq(k).n.replace('Overhead tank pump','OH pump'))+'</b> about '+spDur(A[k].per20)+' per 20% <i>('+A[k].n+' fill'+(A[k].n>1?'s':'')+')</i></span>'; }).join('')+'</div>';
+  var td=spOhtToday(); if(ok) td=td.replace(/<button class="btn2 full spnote"[^>]*>[^<]*<\/button>/,'<div class="rsub tmauto">Level comes from the meter automatically — no tapping needed</div>');
+  h+=td;
+  if(F.length) h+='<div class="label" style="margin-top:10px">Last fills</div>'+F.map(function(f){ return '<div class="spfill"><span>'+fmtD(f.day,false)+' · '+spT12(f.on)+'</span><b>'+f.from+'% → '+f.to+'%</b><span>'+spDur(f.min)+' · '+f.k.replace('OH','OH ')+'</span></div>'; }).join('');
+  return h+'</div>'; };
+
+/* live map: "Overhead tank · 80% LIVE" */
+stpMap=(function(o){ return function(){ var r=o.apply(this,arguments), T=tmS(); if(T&&T.ok&&T.lvl!=null) r=r.replace('Overhead tank · '+T.lvl+'%','Overhead tank · '+T.lvl+'% LIVE'); return r; }; })(stpMap);
+
+/* pump ON/OFF: take the level from the meter, no question */
+spOhtAsk=(function(o){ return function(k,act){ var T=tmS(); if(T&&T.ok&&T.lvl!=null){ toast('Tank level from the meter: '+T.lvl+'%'); return spGo(k,act,{lvl:T.lvl}); } return o.apply(this,arguments); }; })(spOhtAsk);
+
+/* refresh while the STP Live screen is open: every minute a tiny check; a full reload only when the level or status changed */
+function tmPoll(){ if(S.tab!=='stp'||(S.sv||'live')!=='live'||!S.stp||!S.stp.tm||!S.stp.tm.on||document.hidden||S.tmBusy) return;
+  S.tmBusy=1; call('tankNow',stpArgs(),function(t){ S.tmBusy=0; var o=S.stp&&S.stp.tm; if(!o||!S.stp) return;
+    var changed=t.lvl!==o.lvl||t.status!==o.status||t.live!==o.live;
+    if(changed){ call('stpGet',stpArgs(),function(r){ if(S.tab==='stp'&&(S.sv||'live')==='live'&&!document.querySelector('.sheet.show,#sheet.show')){ S.stp=r; S.stpT0=Date.now(); renderStp(); } }); return; }
+    S.stp.tm=t; S.stpT0=Date.now(); var c=document.querySelector('#view .spoht'); if(c) c.outerHTML=stpOhtCard(); },function(){ S.tmBusy=0; }); }
+if(!window.__tmTimer) window.__tmTimer=setInterval(tmPoll,60000);
+
+/* alert link → admin page */
+alOpen=(function(o){ return function(l){ if(l==='tankm'){ go('admin'); if(!S.isAdmin) return; S.tmH=null; S.av='tankm'; return renderAdmin(); } return o.apply(this,arguments); }; })(alOpen);
+
+/* ---------------- Admin › Tank meter (only the manager) */
+function renderTankAdmin(){ var H=S.tmH;
+  var top=backAdmin('home','Admin')+'<div class="h2">💧 Tank meter</div><div class="rsub" style="margin:-4px 2px 10px">Overhead tank level meter (ESP32 beside the Seagull)</div>';
+  if(!H){ $('view').innerHTML=top+'<div class="card center"><div class="spin"></div>Loading…</div>'; call('tankHealth',[S.pin,S.apin],function(r){ S.tmH=r; if(S.av==='tankm') renderTankAdmin(); },function(e){ $('view').innerHTML=top+'<div class="card">'+esc((e&&e.message)||e)+'</div>'; }); return; }
+  var T=H.live||{}, st=!H.setup?'Not set up':!T.on?'Waiting for the first message':!T.live?'OFFLINE':T.status==='OK'?'Live · OK':'Check meter';
+  var cls=!H.setup||!T.on?'':!T.live?'off':T.status==='OK'?'live':'chk';
+  var h=top+'<div class="card"><div class="tmhs"><span class="tmchip '+cls+'">'+(cls==='live'?'<i></i>':'')+esc(st)+'</span><button class="btn2" onclick="S.tmH=null;renderTankAdmin()">Refresh</button></div>'+
+    '<div class="tmgrid"><div><span>Level</span><b>'+(T.ok?T.lvl+'%':T.last!=null?'('+T.last+'%)':'—')+'</b></div><div><span>Last message</span><b>'+(T.seen?spT12(T.seen)+' · '+tmAgo(T.mins):'—')+'</b></div>'+
+    '<div><span>Wi-Fi signal</span><b>'+(H.rssi!==''&&H.rssi!=null?H.rssi+' dBm '+(H.rssi>=-67?'(good)':H.rssi>=-78?'(ok)':'(weak)'):'—')+'</b></div><div><span>Level changes today</span><b>'+H.changesToday+'</b></div></div>';
+  if(H.ac&&H.ac.length) h+='<div class="label" style="margin-top:12px">Sensor values (below 250 = in water)</div><div class="tmac">'+[20,40,60,80,100].map(function(v,i){ var a=H.ac[i]; return '<div class="'+(a!==''&&a<250?'w':'')+'"><span>'+v+'</span><b>'+(a===''||a==null?'—':a)+'</b></div>'; }).join('')+'</div>';
+  if(T.why) h+='<div class="tmwarn" style="margin-top:10px">'+esc(T.why)+'</div>';
+  h+='</div>';
+  if(!H.setup) h+='<div class="card"><div class="tname">How to set up</div><div class="rsub">Apps Script › Project Settings › Script Properties › Add <b>TANK_KEY</b> with your own long secret. Type the same key in the ESP32 program. Never put it in GitHub or the Sheet.</div></div>';
+  h+='<div class="card"><div class="tname">Recent warnings</div>'+(H.events.length?H.events.map(function(e){ return '<div class="tmev"><span>'+(e.t?fmtD(e.t.slice(0,10),false)+' · '+spT12(e.t):'')+'</span><b>'+esc(e.kind)+'</b><i>'+esc(e.note||'')+'</i></div>'; }).join(''):'<div class="rsub">No warnings</div>')+
+    '<div class="rsub" style="margin-top:10px">'+H.total+' automatic readings kept in “STP Tank Levels”. Delete old ones in Admin › Clear old records › Tank meter readings.</div></div>';
+  $('view').innerHTML=h; }
 /* ============================================================ v6.6 phone BACK button / back swipe
    Android back (button or swipe) and the browser ← now step back inside the app:
    a pop-up open → it closes · an inner page → the page before · the first page → "Press back again to close".
